@@ -930,7 +930,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a5ce7615371538c4fb761855f3d61591, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoatController
-  boatMesh: {fileID: 332860507}
+  boatMesh: {fileID: 0}
   moveSpeed: 5
   turnSpeed: 90
   acceleration: 5
