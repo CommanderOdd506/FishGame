@@ -10,10 +10,12 @@ public class BoatController : MonoBehaviour
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private float turnSpeed = 90f;
     [SerializeField] private float acceleration = 20f;
+    [SerializeField] private float turnAcceleration = 20f;
 
     private IInputSource inputSource;
     private Rigidbody body;
     private float currentSpeed;
+    private float currentTurn;
 
     private void Awake()
     {
@@ -32,8 +34,19 @@ public class BoatController : MonoBehaviour
     //use move x to rotate the boat mesh which is also the boats forward reference point
     private void TurnBoat(float turnInput)
     {
-        float turnAmount = turnInput * turnSpeed * Time.deltaTime;
-        boatMesh.Rotate(0f, turnAmount, 0f);
+
+        if (turnInput != 0)
+        {
+            currentTurn = turnInput * turnSpeed * Time.deltaTime;
+
+        }
+        else
+        {
+
+            currentTurn = Mathf.MoveTowards(currentTurn, 0, turnAcceleration * Time.deltaTime);
+        }
+        currentTurn = Mathf.Clamp(currentTurn, -turnSpeed, turnSpeed);
+        boatMesh.Rotate(0f, currentTurn, 0f);
     }
 
     //move player base object based on the y of the move input
