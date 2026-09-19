@@ -16,6 +16,8 @@ public class KeyboardMouseInputSource : MonoBehaviour, IInputSource
         if (keyboard.dKey.isPressed) move.x += 1f;
         if (keyboard.aKey.isPressed) move.x -= 1f;
 
+        state.Interact = keyboard.spaceKey.wasPressedThisFrame;
+        state.StartFishing = keyboard.eKey.wasPressedThisFrame;
         state.Move = move.normalized;
         return state;
     }

@@ -34,19 +34,18 @@ public class BoatController : MonoBehaviour
     //use move x to rotate the boat mesh which is also the boats forward reference point
     private void TurnBoat(float turnInput)
     {
-
         if (turnInput != 0)
         {
-            currentTurn = turnInput * turnSpeed * Time.deltaTime;
-
+            // instant, full control while steering
+            currentTurn = turnInput * turnSpeed; // deg/sec
         }
         else
         {
-
-            currentTurn = Mathf.MoveTowards(currentTurn, 0, turnAcceleration * Time.deltaTime);
+            // drift back to 0 when released
+            currentTurn = Mathf.MoveTowards(currentTurn, 0f, turnAcceleration * Time.deltaTime);
         }
-        currentTurn = Mathf.Clamp(currentTurn, -turnSpeed, turnSpeed);
-        boatMesh.Rotate(0f, currentTurn, 0f);
+
+        boatMesh.Rotate(0f, currentTurn * Time.deltaTime, 0f);
     }
 
     //move player base object based on the y of the move input

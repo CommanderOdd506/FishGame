@@ -8,4 +8,6 @@ public interface IInputSource
 public struct InputState
 {
     public Vector2 Move;
+    public bool Interact;
+    public bool StartFishing;
 }
