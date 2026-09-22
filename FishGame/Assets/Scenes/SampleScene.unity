@@ -190,7 +190,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishingHotspot
   myRenderer: {fileID: 2100060814}
   fish:
-  - {fileID: 0}
+  - {fileID: 11400000, guid: a029ec5acb58a374b981362020a670e7, type: 2}
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -641,7 +641,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 500, y: 100}
+  m_SizeDelta: {x: 600, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &458939979
 MonoBehaviour:
@@ -1232,7 +1232,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 470, y: 80}
+  m_SizeDelta: {x: 580, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1606016576
 MonoBehaviour:
@@ -1269,54 +1269,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1606016574}
   m_CullTransparentMesh: 1
---- !u!1 &1651610251
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1651610253}
-  - component: {fileID: 1651610252}
-  m_Layer: 0
-  m_Name: FishingManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1651610252
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1651610251}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 54e0cfa1f44cf6e40886558e402f5349, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FishingManager
-  mingameObject: {fileID: 0}
-  fish: []
-  fishChance: 0
-  quickTimeUI: {fileID: 0}
---- !u!4 &1651610253
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1651610251}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -9.30941, y: -0, z: -2.30665}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1747731293
 GameObject:
   m_ObjectHideFlags: 0
@@ -1535,6 +1487,7 @@ GameObject:
   - component: {fileID: 2119669741}
   - component: {fileID: 2119669737}
   - component: {fileID: 2119669743}
+  - component: {fileID: 2119669746}
   - component: {fileID: 2119669745}
   - component: {fileID: 2119669744}
   m_Layer: 0
@@ -1726,10 +1679,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 54e0cfa1f44cf6e40886558e402f5349, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FishingManager
+  inventory: {fileID: 2119669746}
   mingameObject: {fileID: 2119669744}
-  fish: []
+  fish:
+  - {fileID: 11400000, guid: a029ec5acb58a374b981362020a670e7, type: 2}
   fishChance: 0
   quickTimeUI: {fileID: 339455650}
+--- !u!114 &2119669746
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2119669736}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c57b65e4ac636dc4395f1e54bbc6bd24, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FishInventory
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1740,6 +1707,5 @@ SceneRoots:
   - {fileID: 2119669740}
   - {fileID: 1552357412}
   - {fileID: 122538510}
-  - {fileID: 1651610253}
   - {fileID: 1215729619}
   - {fileID: 1132173076}

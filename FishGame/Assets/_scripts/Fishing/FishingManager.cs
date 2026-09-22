@@ -4,6 +4,7 @@ public class FishingManager : MonoBehaviour
 {
     public static FishingManager instance;
 
+    public FishInventory inventory;
     public MonoBehaviour mingameObject;
 
     private IInputSource inputSource;
@@ -13,6 +14,8 @@ public class FishingManager : MonoBehaviour
 
     public GameObject quickTimeUI;
     public IFishingMinigame minigame;
+
+    FishingHotspot currentHotspot;
 
     bool isFishing;
     bool canFish;
@@ -70,6 +73,7 @@ public class FishingManager : MonoBehaviour
         if (conclusion)
         {
             Debug.Log("Success");
+            inventory.TryAddFish(currentHotspot.fish[Random.Range(0, currentHotspot.fish.Length - 1)], FishVariant.Normal, 1);
         }
         else
         {
@@ -78,13 +82,18 @@ public class FishingManager : MonoBehaviour
         StopFishing();
         minigame.Finished -= HandleMinigameCompletion;
     }
-    public void SetHotspot(bool playerCollided)
+    public void SetHotspot(bool playerCollided, FishingHotspot hotspot)
     {
         canFish = playerCollided;
         if (!playerCollided)
         {
             StopFishing();
             minigame.Abort();
+            currentHotspot = null;
+        }
+        else
+        {
+            currentHotspot = hotspot;
         }
     }
 }

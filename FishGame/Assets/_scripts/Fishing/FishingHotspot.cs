@@ -17,7 +17,7 @@ public class FishingHotspot : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            FishingManager.instance.SetHotspot(true);
+            FishingManager.instance.SetHotspot(true, this);
             myRenderer.material.color = Color.green;
         }
     }
@@ -26,7 +26,7 @@ public class FishingHotspot : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            FishingManager.instance.SetHotspot(false);
+            FishingManager.instance.SetHotspot(false, this);
             myRenderer.material.color = Color.red;
         }
     }

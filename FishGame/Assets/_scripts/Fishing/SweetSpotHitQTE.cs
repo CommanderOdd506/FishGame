@@ -32,7 +32,8 @@ public class SweetSpotHitQTE : MonoBehaviour, IFishingMinigame
         RandomizeSweetSpot();
         gameUI.SetActive(true);
         reticle.localPosition = new Vector3(0, 0, 0);
-        bool directionRight = true;
+        directionRight = true;
+        targetBound = gameBounds;
     }
 
     void StopMinigame()
@@ -73,6 +74,8 @@ public class SweetSpotHitQTE : MonoBehaviour, IFishingMinigame
     // Update is called once per frame
     void Update()
     {
+        if (!gameActive) return;
+
         InputState input = inputSource.ReadInput();
 
 

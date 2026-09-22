@@ -3,5 +3,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Fish Data", menuName = "Fish Data")]
 public class FishData : ScriptableObject
 {
+    public string name;
     public int price;
+    public int stackAmount = 4;
 }
