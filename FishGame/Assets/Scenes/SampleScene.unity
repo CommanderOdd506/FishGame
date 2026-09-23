@@ -747,7 +747,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FishingManager
   inventory: {fileID: 2119669746}
-  mingameObject: {fileID: 0}
+  inputObject: {fileID: 2119669747}
+  mingameObject: {fileID: 1265005579}
   quickTimeUI: {fileID: 339455650}
 --- !u!4 &1265005578
 Transform:

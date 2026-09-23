@@ -7,7 +7,7 @@ public class FishingManager : MonoBehaviour
     [Header("Inventory")]
     public FishInventory inventory;
 
-
+    public MonoBehaviour inputObject;
     private IInputSource inputSource;
 
     [Header("Minigame")]
@@ -33,7 +33,7 @@ public class FishingManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
-        inputSource = GetComponent<IInputSource>();
+        inputSource = (IInputSource)inputObject;
         minigame = (IFishingMinigame)mingameObject;
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
