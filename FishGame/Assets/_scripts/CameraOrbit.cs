@@ -1,0 +1,32 @@
+using UnityEngine;
+
+// Goes on the player root, next to BoatController.
+// Rotates the camera pivot using input.Look to orbit the camera around the boat.
+public class CameraOrbit : MonoBehaviour
+{
+    [SerializeField] private Transform cameraPivot;
+    [SerializeField] private float sensitivity = 1f;
+
+    private IInputSource inputSource;
+    private float yaw;
+    private float pitch;
+
+    private void Awake()
+    {
+        inputSource = GetComponent<IInputSource>();
+
+        // Start from however the pivot is rotated in the scene so it doesn't snap
+        Vector3 startAngles = cameraPivot.localEulerAngles;
+        yaw = startAngles.y;
+        pitch = startAngles.x;
+    }
+
+    private void LateUpdate()
+    {
+        InputState input = inputSource.ReadInput();
+
+        yaw += input.Look.x * sensitivity;
+
+        cameraPivot.localRotation = Quaternion.Euler(pitch, yaw, 0f);
+    }
+}
