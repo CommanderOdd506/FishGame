@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class SweetSpotHitQTE : MonoBehaviour, IFishingMinigame
 {
@@ -14,6 +15,7 @@ public class SweetSpotHitQTE : MonoBehaviour, IFishingMinigame
     public RectTransform gameBackground;
     float gameBounds = 20f;
     public GameObject gameUI;
+    public Button fishingButton;
 
     bool gameActive;
     bool directionRight;
@@ -26,6 +28,8 @@ public class SweetSpotHitQTE : MonoBehaviour, IFishingMinigame
         targetBound = gameBounds;
         gameUI.SetActive(false);
     }
+
+
     public void StartMinigame()
     {
         gameActive = true;
@@ -34,12 +38,14 @@ public class SweetSpotHitQTE : MonoBehaviour, IFishingMinigame
         reticle.localPosition = new Vector3(0, 0, 0);
         directionRight = true;
         targetBound = gameBounds;
+        fishingButton.onClick.AddListener(HandleFishingButtonClicked);
     }
 
     void StopMinigame()
     {
         gameActive = false;
         gameUI.SetActive(false);
+        fishingButton.onClick.RemoveListener(HandleFishingButtonClicked);
 
     }
 
@@ -72,6 +78,21 @@ public class SweetSpotHitQTE : MonoBehaviour, IFishingMinigame
 
     }
     // Update is called once per frame
+
+
+    public void HandleFishingButtonClicked()
+    {
+        if (InSweetSpot())
+        {
+            EndMinigame(true);
+            RandomizeSweetSpot();
+        }
+        else
+        {
+            EndMinigame(false);
+        }
+    }
+
     void Update()
     {
         if (!gameActive) return;
@@ -81,15 +102,7 @@ public class SweetSpotHitQTE : MonoBehaviour, IFishingMinigame
 
         if (input.Interact)
         {
-            if (InSweetSpot())
-            {
-                EndMinigame(true);
-                RandomizeSweetSpot();
-            }
-            else
-            {
-                EndMinigame(false);
-            }
+            HandleFishingButtonClicked();
         }
 
         if (reticle.localPosition.x >= gameBounds || reticle.localPosition.x <= -gameBounds)

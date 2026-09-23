@@ -1,19 +1,23 @@
 using UnityEngine;
-
+using System;
 public class FishingManager : MonoBehaviour
 {
     public static FishingManager instance;
 
+    [Header("Inventory")]
     public FishInventory inventory;
-    public MonoBehaviour mingameObject;
+
 
     private IInputSource inputSource;
 
-    public FishData[] fish;
-    public int fishChance;
-
+    [Header("Minigame")]
+    public MonoBehaviour mingameObject;
     public GameObject quickTimeUI;
     public IFishingMinigame minigame;
+
+    //Events
+    public event Action EnteredHotspot;
+    public event Action LeftHotspot;
 
     FishingHotspot currentHotspot;
 
@@ -56,9 +60,9 @@ public class FishingManager : MonoBehaviour
         }
 
     }
-    void StartFishing()
+    public void StartFishing()
     {
-        if (!isFishing)
+        if (!isFishing && canFish)
         {
             isFishing = true;
             minigame.StartMinigame();
@@ -73,7 +77,7 @@ public class FishingManager : MonoBehaviour
         if (conclusion)
         {
             Debug.Log("Success");
-            inventory.TryAddFish(currentHotspot.fish[Random.Range(0, currentHotspot.fish.Length - 1)], FishVariant.Normal, 1);
+            inventory.TryAddFish(currentHotspot.fish[UnityEngine.Random.Range(0, currentHotspot.fish.Length - 1)], FishVariant.Normal, 1);
         }
         else
         {
@@ -85,14 +89,17 @@ public class FishingManager : MonoBehaviour
     public void SetHotspot(bool playerCollided, FishingHotspot hotspot)
     {
         canFish = playerCollided;
+        // left
         if (!playerCollided)
         {
+            LeftHotspot?.Invoke();
             StopFishing();
             minigame.Abort();
             currentHotspot = null;
         }
-        else
+        else // entered
         {
+            EnteredHotspot?.Invoke();
             currentHotspot = hotspot;
         }
     }
