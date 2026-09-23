@@ -10,6 +10,7 @@ public class ActionInputSource : MonoBehaviour, IInputSource
     private void Awake()
     {
         controls = new PlayerControls();
+        swipeArea = FindObjectOfType<TouchSwipeArea>();
     }
 
     private void OnEnable()
