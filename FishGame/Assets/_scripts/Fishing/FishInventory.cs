@@ -1,7 +1,6 @@
-using NUnit.Framework;
-using UnityEngine;
 using System.Collections.Generic;
-using static UnityEditor.UIElements.ToolbarMenu;
+using UnityEngine;
+
 public class FishInventory : MonoBehaviour
 {
     List<Fish> inventory = new List<Fish>();
@@ -15,7 +14,7 @@ public class FishInventory : MonoBehaviour
             fish.count += amount;
             return true;
         }
-        else if(inventory.Count < inventoryCap && amount <= fishData.stackAmount)
+        else if (inventory.Count < inventoryCap && amount <= fishData.stackAmount)
         {
             Debug.Log("Inventory Did not contain " + fishData.name + ", " + amount + " have been added to make " + amount);
             Fish newFish = new Fish(fishData, variant, amount);
