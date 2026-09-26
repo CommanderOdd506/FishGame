@@ -56,7 +56,7 @@ public class BoatController : MonoBehaviour
 
         // delay speed change for intertia
         currentSpeed = Mathf.MoveTowards(currentSpeed, targetSpeed, acceleration * Time.deltaTime);
-        body.linearVelocity = boatMesh.forward * currentSpeed;
+        body.linearVelocity = -boatMesh.forward * currentSpeed;
         transform.position = new Vector3(transform.position.x, startingYPosition, transform.position.z);
     }
 }
