@@ -651,15 +651,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 72def2b7f425c174aad6850307c617ab, type: 3}
       propertyPath: m_LocalScale.x
-      value: 10
+      value: 12.740001
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 72def2b7f425c174aad6850307c617ab, type: 3}
       propertyPath: m_LocalScale.y
-      value: 10
+      value: 12.740001
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 72def2b7f425c174aad6850307c617ab, type: 3}
       propertyPath: m_LocalScale.z
-      value: 10
+      value: 12.740001
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 72def2b7f425c174aad6850307c617ab, type: 3}
       propertyPath: m_LocalPosition.x
@@ -667,7 +667,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 72def2b7f425c174aad6850307c617ab, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.094
+      value: 0.24
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 72def2b7f425c174aad6850307c617ab, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2602,7 +2602,7 @@ Light:
   serializedVersion: 13
   m_Type: 1
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 2
+  m_Intensity: 0.96
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -3637,7 +3637,7 @@ Light:
   serializedVersion: 13
   m_Type: 1
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 2
+  m_Intensity: 0.49
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -7103,7 +7103,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bab560b27e94ba44fb72dfb0a4784a26, type: 2}
+  - {fileID: 2100000, guid: 537d28e2d7bfac8458f13d83a1157d9e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
