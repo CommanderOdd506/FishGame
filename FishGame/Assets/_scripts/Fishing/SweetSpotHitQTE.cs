@@ -16,10 +16,12 @@ public class SweetSpotHitQTE : MonoBehaviour, IFishingMinigame
     float gameBounds = 20f;
     public GameObject gameUI;
     public Button fishingButton;
+    public int hitsToWin = 3;
 
     bool gameActive;
     bool directionRight;
     float targetBound;
+    int hits;
 
     void Start()
     {
@@ -39,6 +41,7 @@ public class SweetSpotHitQTE : MonoBehaviour, IFishingMinigame
         directionRight = true;
         targetBound = gameBounds;
         fishingButton.onClick.AddListener(HandleFishingButtonClicked);
+        hits = 0;
     }
 
     void StopMinigame()
@@ -84,7 +87,12 @@ public class SweetSpotHitQTE : MonoBehaviour, IFishingMinigame
     {
         if (InSweetSpot())
         {
-            EndMinigame(true);
+            hits++;
+            if (hits >= hitsToWin)
+            {
+                EndMinigame(true);
+            }
+
             RandomizeSweetSpot();
         }
         else
