@@ -1,5 +1,5 @@
-using UnityEngine;
 using System;
+using UnityEngine;
 public class FishingManager : MonoBehaviour
 {
     public static FishingManager instance;
@@ -35,11 +35,7 @@ public class FishingManager : MonoBehaviour
         }
         inputSource = (IInputSource)inputObject;
         minigame = (IFishingMinigame)mingameObject;
-    }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-
+        inventory = new FishInventory();
     }
 
     // Update is called once per frame
@@ -102,5 +98,10 @@ public class FishingManager : MonoBehaviour
             EnteredHotspot?.Invoke();
             currentHotspot = hotspot;
         }
+    }
+
+    public FishInventory GetFishInventory()
+    {
+        return inventory;
     }
 }

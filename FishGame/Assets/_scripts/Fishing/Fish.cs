@@ -1,10 +1,6 @@
-using UnityEngine;
-
 public enum FishVariant { Normal, Rare }
 public class Fish
 {
-
-
     public FishData data;
     public FishVariant variant;
     public int count;

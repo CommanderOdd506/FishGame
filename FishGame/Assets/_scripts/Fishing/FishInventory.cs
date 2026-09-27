@@ -1,10 +1,12 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
-
-public class FishInventory : MonoBehaviour
+public class FishInventory
 {
     List<Fish> inventory = new List<Fish>();
-    int inventoryCap = 5;
+    public int inventoryCap = 5;
+
+    public event Action<FishInventory> OnChanged;
     public bool TryAddFish(FishData fishData, FishVariant variant, int amount = 1)
     {
         Fish fish = TryGetFish(fishData, variant, amount);
@@ -12,6 +14,7 @@ public class FishInventory : MonoBehaviour
         {
             Debug.Log("Inventory Already contained " + fish.count + " " + fishData.name + ", " + amount + " have been added to make " + (fish.count + amount));
             fish.count += amount;
+            OnChanged?.Invoke(this);
             return true;
         }
         else if (inventory.Count < inventoryCap && amount <= fishData.stackAmount)
@@ -19,6 +22,7 @@ public class FishInventory : MonoBehaviour
             Debug.Log("Inventory Did not contain " + fishData.name + ", " + amount + " have been added to make " + amount);
             Fish newFish = new Fish(fishData, variant, amount);
             inventory.Add(newFish);
+            OnChanged?.Invoke(this);
             return true;
         }
         return false;
@@ -36,6 +40,14 @@ public class FishInventory : MonoBehaviour
                 return inventory[i];
             }
         }
+        return null;
+    }
+
+    public Fish GetFishByIndex(int index)
+    {
+        if (index > -1 && inventory.Count > index)
+            return inventory[index];
+
         return null;
     }
 }

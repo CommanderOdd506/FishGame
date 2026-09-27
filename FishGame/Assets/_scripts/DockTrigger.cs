@@ -1,8 +1,10 @@
 using UnityEngine;
-
+using UnityEngine.Events;
 public class DockTrigger : MonoBehaviour
 {
     public Renderer myRenderer;
+
+    public UnityEvent playerDocked;
 
     private IInputSource inputSource;
     private bool playerCollided;
@@ -18,6 +20,7 @@ public class DockTrigger : MonoBehaviour
         if (playerCollided && input.Interact)
         {
             Debug.Log("Player Tried Docking");
+            playerDocked?.Invoke();
         }
     }
 

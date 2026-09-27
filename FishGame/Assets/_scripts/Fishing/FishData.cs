@@ -6,4 +6,5 @@ public class FishData : ScriptableObject
     public string name;
     public int price;
     public int stackAmount = 4;
+    public Sprite image;
 }

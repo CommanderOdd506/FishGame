@@ -1,0 +1,63 @@
+using System.Collections.Generic;
+using UnityEngine;
+public class InventoryGridView : MonoBehaviour
+{
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    FishInventory inventory;
+    public FishData testFish;
+    public Transform slotGridParent;
+    public int maxInventorySize = 20;
+    public GameObject inventorySlotPrefab;
+
+    List<InventorySlot> slots = new List<InventorySlot>();
+    void Start()
+    {
+        inventory = FishingManager.instance.GetFishInventory();
+        inventory.OnChanged += DisplayInventoryGrid;
+
+        //instantiate slot pool
+        for (int i = 0; i < maxInventorySize; i++)
+        {
+            GameObject newSlot = Instantiate(inventorySlotPrefab, slotGridParent);
+            InventorySlot inventorySlot = newSlot.GetComponent<InventorySlot>();
+            slots.Add(inventorySlot);
+        }
+        DisplayInventoryGrid(inventory);
+    }
+
+    private void OnDestroy()
+    {
+        inventory.OnChanged -= DisplayInventoryGrid;
+    }
+
+    public void DisplayInventoryGrid(FishInventory inventory)
+    {
+        for (int i = 0; i < maxInventorySize; i++)
+        {
+            if (i < inventory.inventoryCap)
+            {
+                Fish displayFish = inventory.GetFishByIndex(i);
+
+                if (displayFish != null)
+                {
+                    slots[i].Draw(SlotState.Occupied, displayFish);
+                }
+                else
+                {
+                    slots[i].Draw(SlotState.Empty);
+                }
+
+            }
+            else
+            {
+                slots[i].Draw(SlotState.Locked);
+            }
+        }
+    }
+    // Update is called once per frame
+    void Update()
+    {
+
+    }
+}

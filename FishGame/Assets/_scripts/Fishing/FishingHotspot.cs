@@ -11,8 +11,6 @@ public class FishingHotspot : MonoBehaviour
         myRenderer.material.color = Color.red;
     }
 
-    // 2. Change the color directly
-
     private void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.CompareTag("Player"))
