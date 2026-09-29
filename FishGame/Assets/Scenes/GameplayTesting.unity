@@ -607,7 +607,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishingManager
   inputObject: {fileID: 2119669747}
   mingameObject: {fileID: 1265005579}
-  quickTimeUI: {fileID: 339455650}
 --- !u!4 &1265005578
 Transform:
   m_ObjectHideFlags: 0
@@ -889,25 +888,30 @@ MonoBehaviour:
   myRenderer: {fileID: 1662385488}
   playerDocked:
     m_PersistentCalls:
-      m_Calls: []
---- !u!1 &1689309298 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8752439074455248538, guid: 9aced0d3e00d61c42a71edd6e62784f2, type: 3}
+      m_Calls:
+      - m_Target: {fileID: 1689309316}
+        m_TargetAssemblyTypeName: ShopUI, Assembly-CSharp
+        m_MethodName: ToggleShopPanel
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &1689309316 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6502178962597895135, guid: 9aced0d3e00d61c42a71edd6e62784f2, type: 3}
   m_PrefabInstance: {fileID: 1921028396349635235}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1689309304
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1689309298}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2865fab05e205f24da2447ef86bee8a0, type: 3}
+  m_Script: {fileID: 11500000, guid: bee0cfa160f709442b55926daa7b3fc1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FishingStartUIButton
-  fishingButton: {fileID: 2003955383}
+  m_EditorClassIdentifier: Assembly-CSharp::ShopUI
 --- !u!1 &1747731293
 GameObject:
   m_ObjectHideFlags: 0
@@ -1021,17 +1025,12 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2003955383 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8418239612948390663, guid: 9aced0d3e00d61c42a71edd6e62784f2, type: 3}
-  m_PrefabInstance: {fileID: 1921028396349635235}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &2003955385 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7968162821899374234, guid: 9aced0d3e00d61c42a71edd6e62784f2, type: 3}
   m_PrefabInstance: {fileID: 1921028396349635235}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2003955383}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
@@ -1186,37 +1185,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4685564302030923959, guid: 9aced0d3e00d61c42a71edd6e62784f2, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 6563755897671162627, guid: 9aced0d3e00d61c42a71edd6e62784f2, type: 3}
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    - target: {fileID: 7968162821899374234, guid: 9aced0d3e00d61c42a71edd6e62784f2, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 1265005579}
-    - target: {fileID: 7968162821899374234, guid: 9aced0d3e00d61c42a71edd6e62784f2, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: HandleFishingButtonClicked
-      objectReference: {fileID: 0}
-    - target: {fileID: 7968162821899374234, guid: 9aced0d3e00d61c42a71edd6e62784f2, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: SweetSpotHitQTE, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 8418239612948390663, guid: 9aced0d3e00d61c42a71edd6e62784f2, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8752439074455248538, guid: 9aced0d3e00d61c42a71edd6e62784f2, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1689309304}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9aced0d3e00d61c42a71edd6e62784f2, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

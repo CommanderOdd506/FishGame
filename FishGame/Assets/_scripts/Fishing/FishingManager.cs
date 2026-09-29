@@ -12,7 +12,6 @@ public class FishingManager : MonoBehaviour
 
     [Header("Minigame")]
     public MonoBehaviour mingameObject;
-    public GameObject quickTimeUI;
     public IFishingMinigame minigame;
 
     //Events
