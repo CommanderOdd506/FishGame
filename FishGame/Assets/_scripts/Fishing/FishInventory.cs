@@ -28,6 +28,11 @@ public class FishInventory
         return false;
     }
 
+    public Fish[] GetAllFish()
+    {
+        return inventory.ToArray();
+    }
+
     public Fish TryGetFish(FishData fishData, FishVariant variant, int amount)
     {
         for (int i = 0; i < inventory.Count; i++)
@@ -49,5 +54,12 @@ public class FishInventory
             return inventory[index];
 
         return null;
+    }
+
+    public void RemoveFish(Fish fish, int amount = 1)
+    {
+        if (fish == null || amount < 0) return;
+
+
     }
 }

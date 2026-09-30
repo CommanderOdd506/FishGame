@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 967a2efd902c44443baef4ac565f3fb9, type: 3}
   m_Name: Clown Fish
   m_EditorClassIdentifier: Assembly-CSharp::FishData
-  name: Bass
+  name: Clown Fish
   price: 10
   stackAmount: 4
   image: {fileID: 21300000, guid: 99af741d88d4c704b898f1e03022ff18, type: 3}

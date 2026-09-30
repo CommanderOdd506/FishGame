@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 public class InventoryGridView : MonoBehaviour
@@ -9,6 +10,11 @@ public class InventoryGridView : MonoBehaviour
     public Transform slotGridParent;
     public int maxInventorySize = 20;
     public GameObject inventorySlotPrefab;
+
+    private InventorySlot selectedSlot;
+
+    public event Action<InventorySlot> SlotSelected;
+
 
     List<InventorySlot> slots = new List<InventorySlot>();
     void Start()
@@ -22,6 +28,7 @@ public class InventoryGridView : MonoBehaviour
             GameObject newSlot = Instantiate(inventorySlotPrefab, slotGridParent);
             InventorySlot inventorySlot = newSlot.GetComponent<InventorySlot>();
             slots.Add(inventorySlot);
+            inventorySlot.SlotSelected += UpdateSelectedSlot;
         }
         DisplayInventoryGrid(inventory);
     }
@@ -29,6 +36,11 @@ public class InventoryGridView : MonoBehaviour
     private void OnDestroy()
     {
         inventory.OnChanged -= DisplayInventoryGrid;
+
+        foreach (InventorySlot slot in slots)
+        {
+            slot.SlotSelected -= UpdateSelectedSlot;
+        }
     }
 
     public void DisplayInventoryGrid(FishInventory inventory)
@@ -53,6 +65,16 @@ public class InventoryGridView : MonoBehaviour
             {
                 slots[i].Draw(SlotState.Locked);
             }
+        }
+    }
+
+    private void UpdateSelectedSlot(InventorySlot slot)
+    {
+        selectedSlot = slot;
+        if (slot.fish != null)
+        {
+            SlotSelected?.Invoke(slot);
+            Debug.Log(slot.fish.data.name);
         }
     }
     // Update is called once per frame

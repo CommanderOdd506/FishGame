@@ -1,7 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-
+using System;
 public enum SlotState { Occupied, Empty, Locked }
 public class InventorySlot : MonoBehaviour
 {
@@ -9,9 +9,23 @@ public class InventorySlot : MonoBehaviour
     public TextMeshProUGUI stackCounter;
     public TextMeshProUGUI debugText;
     public Image image;
+    public Fish fish;
 
-    public void Draw(SlotState state, Fish fish = null)
+    private Button button;
+    public event Action<InventorySlot> SlotSelected;
+
+    private void Start()
     {
+        button = GetComponent<Button>();
+        button.onClick.AddListener(OnButtonSelected);
+    }
+
+    public void Draw(SlotState state, Fish fishInput = null)
+    {
+        if (fishInput != null)
+        {
+            fish = fishInput;
+        }
         switch (state)
         {
             case SlotState.Occupied:
@@ -34,6 +48,10 @@ public class InventorySlot : MonoBehaviour
                 image.gameObject.SetActive(false);
                 break;
         }
+    }
 
+    public void OnButtonSelected()
+    {
+        SlotSelected?.Invoke(this);
     }
 }

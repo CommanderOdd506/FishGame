@@ -1,33 +1,26 @@
 using UnityEngine;
 
-public class InventoryUI : MonoBehaviour
+public class InventoryUI : MonoBehaviour,IScreen
 {
-    public MonoBehaviour inputObject;
-    private IInputSource inputSource;
+    [SerializeField] private ScreenID screenID;
+    public ScreenID ScreenID => screenID;
 
     [SerializeField] private GameObject inventoryPanel;
 
     bool panelActive;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+
+
+    //interface 
+
+    public void OnShow()
     {
-        inputSource = (IInputSource)inputObject;
+        panelActive = true;
+        inventoryPanel.SetActive(panelActive);
     }
 
-    // Update is called once per frame
-    void Update()
+    public void OnHide()
     {
-        InputState input = inputSource.ReadInput();
-
-        if (input.OpenInventory)
-        {
-            ToggleInventoryPanel();
-        }
-    }
-
-    public void ToggleInventoryPanel()
-    {
-        panelActive = !panelActive;
+        panelActive = false;
         inventoryPanel.SetActive(panelActive);
     }
 }
