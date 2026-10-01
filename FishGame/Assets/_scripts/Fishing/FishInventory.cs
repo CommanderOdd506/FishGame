@@ -56,10 +56,22 @@ public class FishInventory
         return null;
     }
 
+    public void RemoveAllFish()
+    {
+        inventory.Clear();
+        OnChanged?.Invoke(this);
+    }
+
     public void RemoveFish(Fish fish, int amount = 1)
     {
-        if (fish == null || amount < 0) return;
+        if (fish == null || amount <= 0) return;
 
-
+        fish.count -= amount;
+        if (fish.count <= 0)
+        {
+            fish.count = 0;
+            inventory.Remove(fish);
+        }
+        OnChanged?.Invoke(this);
     }
 }

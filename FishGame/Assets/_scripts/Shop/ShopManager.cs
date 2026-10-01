@@ -2,17 +2,17 @@ using UnityEngine;
 
 public class ShopManager : MonoBehaviour
 {
-    public void SellAllFish(FishInventory inventory)
+    public PlayerWallet playerWallet;
+    public void SellAllFish()
     {
-        if (inventory == null) return;
-
-        Fish[] allFish = inventory.GetAllFish();
+        Fish[] allFish = FishingManager.instance.inventory.GetAllFish();
 
         if (allFish == null) return;
 
-        foreach (var fish in inventory.GetAllFish())
+        foreach (var fish in allFish)
         {
-
+            playerWallet.TryAdd(fish.data.price * fish.count);
+            FishingManager.instance.inventory.RemoveAllFish();
         }
     }
 }

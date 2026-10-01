@@ -72,7 +72,7 @@ public class FishingManager : MonoBehaviour
         if (conclusion)
         {
             Debug.Log("Success");
-            inventory.TryAddFish(currentHotspot.fish[UnityEngine.Random.Range(0, currentHotspot.fish.Length - 1)], FishVariant.Normal, 1);
+            inventory.TryAddFish(currentHotspot.fish[UnityEngine.Random.Range(0, currentHotspot.fish.Length)], FishVariant.Normal, 1);
         }
         else
         {

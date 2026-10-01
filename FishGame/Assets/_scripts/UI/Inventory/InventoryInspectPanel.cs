@@ -3,10 +3,11 @@ using UnityEngine;
 using UnityEngine.UI;
 public class InventoryInspectPanel : MonoBehaviour
 {
-
     public InventoryGridView inventoryGridView;
     public Image inspectImage;
     public TextMeshProUGUI fishName;
+
+    private InventorySlot selectedSlot;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -24,6 +25,22 @@ public class InventoryInspectPanel : MonoBehaviour
             inspectImage.gameObject.SetActive(true);
             inspectImage.sprite = fish.data.image;
             fishName.text = fish.data.name;
+            selectedSlot = inventorySlot;
+        }
+    }
+
+    public void ReleaseFishButton()
+    {
+        if (selectedSlot == null || selectedSlot.fish == null) return;
+
+        Fish fish = selectedSlot.fish;
+        FishingManager.instance.inventory.RemoveFish(fish, 1);
+
+        if (fish.count <= 0)
+        {
+            inspectImage.gameObject.SetActive(false);
+            fishName.text = "";
+            selectedSlot = null;
         }
     }
 }
