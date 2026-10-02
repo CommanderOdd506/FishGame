@@ -70,6 +70,9 @@ public class InventoryGridView : MonoBehaviour
 
     private void UpdateSelectedSlot(InventorySlot slot)
     {
+
+        if (slot == null) return;
+
         selectedSlot = slot;
         if (slot.fish != null)
         {

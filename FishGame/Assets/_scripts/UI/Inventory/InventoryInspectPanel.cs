@@ -36,8 +36,10 @@ public class InventoryInspectPanel : MonoBehaviour
         Fish fish = selectedSlot.fish;
         FishingManager.instance.inventory.RemoveFish(fish, 1);
 
+        //if the fish count is 0, clear the selected slot and hide the inspect panel
         if (fish.count <= 0)
         {
+            selectedSlot.fish = null;
             inspectImage.gameObject.SetActive(false);
             fishName.text = "";
             selectedSlot = null;
