@@ -5,17 +5,15 @@ public class BoatController : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private Transform boatMesh;
-
+    [SerializeField] private Transform cameraTransform;
     [Header("Speeds")]
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private float turnSpeed = 90f;
     [SerializeField] private float acceleration = 20f;
-    [SerializeField] private float turnAcceleration = 20f;
 
     private IInputSource inputSource;
     private Rigidbody body;
     private float currentSpeed;
-    private float currentTurn;
     private float startingYPosition;
     private void Awake()
     {
@@ -28,25 +26,23 @@ public class BoatController : MonoBehaviour
     {
         InputState input = inputSource.ReadInput();
 
-        TurnBoat(input.Move.x);
-        MoveBoat(input.Move.y);
+        TurnBoat(input.Move);
+        MoveBoat(Mathf.Clamp01(input.Move.magnitude));
     }
 
-    //use move x to rotate the boat mesh which is also the boats forward reference point
-    private void TurnBoat(float turnInput)
+    //rotate the boat mesh toward the held direction relative to the camera
+    private void TurnBoat(Vector2 moveInput)
     {
-        if (turnInput != 0)
-        {
-            // instant, full control while steering
-            currentTurn = turnInput * turnSpeed; // deg/sec
-        }
-        else
-        {
-            // drift back to 0 when released
-            currentTurn = Mathf.MoveTowards(currentTurn, 0f, turnAcceleration * Time.deltaTime);
-        }
+        if (moveInput == Vector2.zero) return;
 
-        boatMesh.Rotate(0f, currentTurn * Time.deltaTime, 0f);
+        // flatten camera axes so up on the stick is away from the camera
+        Vector3 camForward = Vector3.ProjectOnPlane(cameraTransform.forward, Vector3.up).normalized;
+        Vector3 camRight = Vector3.ProjectOnPlane(cameraTransform.right, Vector3.up).normalized;
+        Vector3 direction = camForward * moveInput.y + camRight * moveInput.x;
+
+        // mesh faces backwards so look opposite the input
+        Quaternion targetRotation = Quaternion.LookRotation(-direction);
+        boatMesh.rotation = Quaternion.RotateTowards(boatMesh.rotation, targetRotation, turnSpeed * Time.deltaTime);
     }
 
     //move player base object based on the y of the move input
