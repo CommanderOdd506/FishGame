@@ -6,6 +6,8 @@ public class DockTrigger : MonoBehaviour
 
     public UnityEvent playerDocked;
 
+    public GameObject UIButton;
+
     private IInputSource inputSource;
     private bool playerCollided;
     private void Start()
@@ -20,10 +22,16 @@ public class DockTrigger : MonoBehaviour
         if (playerCollided && input.Interact)
         {
             Debug.Log("Player Tried Docking");
-            playerDocked?.Invoke();
+            Dock();
+
         }
     }
 
+    public void Dock()
+    {
+        Debug.Log("Docking");
+        playerDocked?.Invoke();
+    }
     private void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.CompareTag("Player"))
@@ -31,6 +39,7 @@ public class DockTrigger : MonoBehaviour
             myRenderer.material.color = Color.green;
             inputSource = other.GetComponentInParent<IInputSource>();
             playerCollided = true;
+            UIButton.SetActive(true);
         }
     }
 
@@ -41,6 +50,7 @@ public class DockTrigger : MonoBehaviour
             myRenderer.material.color = Color.red;
             inputSource = null;
             playerCollided = false;
+            UIButton.SetActive(false);
         }
     }
 }
