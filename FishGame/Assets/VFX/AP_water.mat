@@ -109,8 +109,8 @@ Material:
     - _EnableExternalAlpha: 0
     - _EnvironmentReflections: 1
     - _FoamNoise1: 10
-    - _FoamRimWidth: 0.03
-    - _FoamWidth: 8.05
+    - _FoamRimWidth: 0.5
+    - _FoamWidth: 0.2
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
@@ -129,8 +129,8 @@ Material:
     - _SrcBlendAlpha: 1
     - _Surface: 1
     - _WaterAlpha: 1
-    - _WaterJanky: 0
-    - _WaterWaveyness: 5
+    - _WaterJanky: 0.0004
+    - _WaterWaveyness: 1
     - _WaveNoise1: 60.52
     - _WaveNoise2: 2.66
     - _WaveScale: 4
@@ -152,8 +152,8 @@ Material:
     - _Flip: {r: 1, g: 1, b: 1, a: 1}
     - _FoamColor: {r: 0.1549929, g: 0.55437464, b: 0.764151, a: 1}
     - _FoamColor1: {r: 0.8788359, g: 0.876246, b: 0.9150943, a: 1}
-    - _FoamColor2: {r: 0.53856647, g: 0.5342649, b: 0.5471698, a: 1}
-    - _FoamColor3: {r: 0, g: 0, b: 0, a: 1}
+    - _FoamColor2: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    - _FoamColor3: {r: 0.5764706, g: 0.5764706, b: 0.6117647, a: 1}
     - _HighlightColor: {r: 0.19971518, g: 0.6130719, b: 0.8301887, a: 1}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
