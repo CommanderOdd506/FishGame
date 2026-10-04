@@ -3636,7 +3636,7 @@
     "m_ShaderOutputName": "Scale",
     "m_StageCapability": 3,
     "m_CustomBinding": "",
-    "m_Value": 3.0,
+    "m_Value": 20.0,
     "m_DefaultValue": 500.0,
     "m_Labels": [],
     "m_LiteralMode": false
@@ -10078,10 +10078,10 @@
     "m_Theme": 1,
     "m_Position": {
         "serializedVersion": "2",
-        "x": -4731.0,
-        "y": 597.0,
-        "width": 3149.0,
-        "height": 1426.0
+        "x": -4731.33349609375,
+        "y": 0.0,
+        "width": 3149.33349609375,
+        "height": 2023.3402099609375
     },
     "m_Group": {
         "m_Id": ""
@@ -11091,10 +11091,10 @@
     "m_Theme": 1,
     "m_Position": {
         "serializedVersion": "2",
-        "x": -4435.33349609375,
-        "y": -2743.333251953125,
-        "width": 3849.775390625,
-        "height": 2642.6962890625
+        "x": -4436.6669921875,
+        "y": -2744.0,
+        "width": 3849.33349609375,
+        "height": 2642.666748046875
     },
     "m_Group": {
         "m_Id": ""
@@ -12704,10 +12704,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -3003.332763671875,
-            "y": -681.3334350585938,
+            "x": -3002.666748046875,
+            "y": -676.6666870117188,
             "width": 209.333251953125,
-            "height": 314.6668395996094
+            "height": 314.66668701171877
         }
     },
     "m_Slots": [
