@@ -37,6 +37,11 @@ public class ActionInputSource : MonoBehaviour, IInputSource
         state.StartFishing = controls.Player.StartFishing.WasPressedThisFrame();
         state.OpenInventory = controls.Player.OpenInventory.WasPressedThisFrame();
 
+        if (controls.Player.Pause.WasPressedThisFrame())
+        {
+            SceneLoader.Instance.ReturnToMainMenu();
+        }
+
         // Stick is a held rate, so it scales with time
         Vector2 stickLook = controls.Player.Look.ReadValue<Vector2>();
         Vector2 lookDegrees = stickLook * stickLookSpeed * Time.deltaTime;

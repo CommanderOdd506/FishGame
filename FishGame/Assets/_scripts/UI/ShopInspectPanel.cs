@@ -43,12 +43,12 @@ public class ShopInspectPanel : MonoBehaviour
         if (selectedSlot == null || selectedSlot.fish == null) return;
 
         Fish fish = selectedSlot.fish;
-        int price = fish.data.price; // grab before removal
+        int price = fish.data.price;
 
         FishingManager.instance.inventory.RemoveFish(fish, 1);
         playerWallet.TryAdd(price);
 
-        if (selectedSlot.fish == null || selectedSlot.fish.count <= 0)
+        if (fish.count <= 0)
             HidePanel();
     }
 
