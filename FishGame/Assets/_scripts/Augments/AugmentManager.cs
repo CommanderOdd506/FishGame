@@ -1,0 +1,50 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public class AugmentManager : MonoBehaviour
+{
+    public static AugmentManager Instance;
+
+    public AugmentBehaviour[] augmentBehaviours;
+    public PlayerWallet playerWallet;
+
+    private Dictionary<AugmentData, AugmentBehaviour> augmentBehavioursDict = new Dictionary<AugmentData, AugmentBehaviour>();
+    private HashSet<AugmentData> unlockedAugments = new HashSet<AugmentData>();
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+        InitializeDictionary();
+    }
+
+    void InitializeDictionary()
+    {
+        foreach (var augment in augmentBehaviours)
+        {
+            if (augmentBehavioursDict.ContainsKey(augment.data))
+            {
+                continue;
+            }
+
+            augmentBehavioursDict.Add(augment.data, augment);
+        }
+    }
+    public void UnlockAugment(AugmentData augmentData)
+    {
+        if (!augmentBehavioursDict.ContainsKey(augmentData)) return;
+        if (augmentBehavioursDict[augmentData].isUnlocked) return;
+
+        if (playerWallet.TrySpend(augmentData.cost))
+        {
+            augmentBehavioursDict[augmentData].Unlock();
+            unlockedAugments.Add(augmentData);
+        }
+    }
+}

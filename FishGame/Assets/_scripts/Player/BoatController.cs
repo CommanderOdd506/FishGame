@@ -7,7 +7,7 @@ public class BoatController : MonoBehaviour
     [SerializeField] private Transform boatMesh;
     [SerializeField] private Transform cameraTransform;
     [Header("Speeds")]
-    [SerializeField] private float moveSpeed = 5f;
+    [SerializeField] private float standardMoveSpeed = 5f;
     [SerializeField] private float turnSpeed = 90f;
     [SerializeField] private float acceleration = 20f;
 
@@ -15,6 +15,10 @@ public class BoatController : MonoBehaviour
     private Rigidbody body;
     private float currentSpeed;
     private float startingYPosition;
+
+    private float moveSpeed;
+    private float boostTimer;
+    private float boostDuration;
     private void Awake()
     {
         inputSource = GetComponent<IInputSource>();
@@ -22,12 +26,25 @@ public class BoatController : MonoBehaviour
         startingYPosition = transform.position.y;
     }
 
+    private void Start()
+    {
+        moveSpeed = standardMoveSpeed;
+    }
     private void Update()
     {
         InputState input = inputSource.ReadInput();
 
         TurnBoat(input.Move);
         MoveBoat(Mathf.Clamp01(input.Move.magnitude));
+
+        if (boostTimer > 0)
+        {
+            boostTimer -= Time.deltaTime;
+            if (boostTimer < 0)
+            {
+                moveSpeed = standardMoveSpeed;
+            }
+        }
     }
 
     //rotate the boat mesh toward the held direction relative to the camera
@@ -54,5 +71,18 @@ public class BoatController : MonoBehaviour
         currentSpeed = Mathf.MoveTowards(currentSpeed, targetSpeed, acceleration * Time.deltaTime);
         body.linearVelocity = -boatMesh.forward * currentSpeed;
         transform.position = new Vector3(transform.position.x, startingYPosition, transform.position.z);
+    }
+
+    public void ActivateBoost(float speed = 10, float duration = 1)
+    {
+        moveSpeed = speed;
+
+        boostTimer = duration;
+        boostDuration = duration;
+    }
+
+    public void TestBoost()
+    {
+        ActivateBoost(50, 2);
     }
 }
