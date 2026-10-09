@@ -36,15 +36,33 @@ public class AugmentManager : MonoBehaviour
             augmentBehavioursDict.Add(augment.data, augment);
         }
     }
-    public void UnlockAugment(AugmentData augmentData)
+    public bool TryUnlockAugment(AugmentData augmentData)
     {
-        if (!augmentBehavioursDict.ContainsKey(augmentData)) return;
-        if (augmentBehavioursDict[augmentData].isUnlocked) return;
+        if (!augmentBehavioursDict.ContainsKey(augmentData)) return false;
+        if (unlockedAugments.Contains(augmentData)) return false;
 
         if (playerWallet.TrySpend(augmentData.cost))
         {
             augmentBehavioursDict[augmentData].Unlock();
             unlockedAugments.Add(augmentData);
+            return true;
         }
+        return false;
+    }
+
+    public bool TryUpgradeAugment(AugmentData augmentData, StatKey statKey)
+    {
+        if (!augmentBehavioursDict.ContainsKey(augmentData)) return false;
+        if (!unlockedAugments.Contains(augmentData)) return false;
+        
+        foreach(var upgrade in augmentData.upgrades)
+        {
+            if (upgrade.key == statKey)
+            {
+                break;
+            }
+        }
+
+        return false;
     }
 }

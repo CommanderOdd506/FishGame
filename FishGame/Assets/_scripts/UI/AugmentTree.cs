@@ -22,6 +22,11 @@ public class AugmentTree : MonoBehaviour
 
         //make node for root
         GameObject rootNode = Instantiate(treeNodePrefab, rootTransform);
+
+        foreach(var upgrade in data.upgrades)
+        {
+
+        }
     }
     // Update is called once per frame
     void Update()

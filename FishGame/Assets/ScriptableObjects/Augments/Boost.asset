@@ -14,7 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AugmentData
   id: dash
   name: Dash
+  description: 
   cost: 10
   type: 0
   upgrades:
   - key: 0
+    statName: Speed
+    description: 
+    levelEntries:
+    - statValue: 0
+      cost: 10
+  - key: 1
+    statName: Duration
+    description: 
+    levelEntries:
+    - statValue: 0
+      cost: 10
