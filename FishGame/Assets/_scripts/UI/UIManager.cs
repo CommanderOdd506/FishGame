@@ -63,7 +63,10 @@ public class UIManager : MonoBehaviour
         }
 
     }
-
-
+    public void ReturnToDock()
+    {
+        Debug.Log("Returning to Dock menu");
+        UIManager.Instance.ShowScreen(ScreenID.Dock);
+    }
 
 }
