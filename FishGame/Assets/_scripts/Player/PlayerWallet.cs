@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class PlayerWallet : MonoBehaviour
 {
-    private int coinAmount;
+    [SerializeField] public int coinAmount;
     public event Action<int> CoinsChanged;
     public int CoinAmount => coinAmount;
     public bool TryAdd(int amount)

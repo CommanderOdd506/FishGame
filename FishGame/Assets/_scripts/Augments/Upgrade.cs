@@ -1,8 +1,6 @@
 using System;
-using System.Runtime.CompilerServices;
-using UnityEngine;
 
-public enum StatKey { BoostSpeed, BoostDuration, RadarRange}
+public enum StatKey { BoostSpeed, BoostDuration, BoostCooldown, RadarRange }
 
 [Serializable]
 public class Upgrade
@@ -16,6 +14,6 @@ public class Upgrade
 [Serializable]
 public struct LevelEntry
 {
-    public int statValue;
+    public float statValue;
     public int cost;
 }

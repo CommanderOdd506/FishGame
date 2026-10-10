@@ -22,11 +22,37 @@ MonoBehaviour:
     statName: Speed
     description: 
     levelEntries:
-    - statValue: 0
+    - statValue: 20
       cost: 10
+    - statValue: 30
+      cost: 20
+    - statValue: 40
+      cost: 40
+    - statValue: 40
+      cost: 40
+    - statValue: 40
+      cost: 40
+    - statValue: 40
+      cost: 40
+    - statValue: 40
+      cost: 40
+    - statValue: 40
+      cost: 40
   - key: 1
     statName: Duration
     description: 
     levelEntries:
-    - statValue: 0
+    - statValue: 1.2
       cost: 10
+    - statValue: 2
+      cost: 10
+  - key: 2
+    statName: Cool
+    description: 
+    levelEntries:
+    - statValue: 4
+      cost: 10
+    - statValue: 3.5
+      cost: 20
+    - statValue: 3
+      cost: 50

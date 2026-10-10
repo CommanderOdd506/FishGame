@@ -4,9 +4,11 @@ public class AugmentUnlockButton : MonoBehaviour
 {
     private Button button;
     public AugmentData augmentData;
+    AugmentTreeNode augmentTreeNode;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        augmentTreeNode = GetComponent<AugmentTreeNode>();
         button = GetComponent<Button>();
         button.onClick.AddListener(ButtonPressed);
     }
@@ -14,6 +16,9 @@ public class AugmentUnlockButton : MonoBehaviour
     private void ButtonPressed()
     {
         if (button == null || augmentData == null) return;
-        AugmentManager.Instance.UnlockAugment(augmentData);
+        if (augmentTreeNode != null)
+        {
+            augmentTreeNode.OnNodeClicked();
+        }
     }
 }

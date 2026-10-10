@@ -6,8 +6,8 @@ public class AugmentBehaviour : MonoBehaviour
     public bool isUnlocked;
     public virtual void Unlock() { }
 
-    public virtual void UnlockUpgrade(StatKey key) 
-    { 
+    public virtual void UnlockUpgrade(StatKey key, int level)
+    {
 
     }
 

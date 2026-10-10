@@ -150,6 +150,7 @@ GameObject:
   - component: {fileID: 3650100415101833921}
   - component: {fileID: 2229775458639466136}
   - component: {fileID: 3542736336553439123}
+  - component: {fileID: 281028200641997628}
   m_Layer: 5
   m_Name: Node
   m_TagString: Untagged
@@ -272,3 +273,17 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &281028200641997628
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3720037278081515052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f1c0e823e21aee46a32ecf00ec6a4ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AugmentTreeNode
+  augmentNameText: {fileID: 153656628381400109}
+  button: {fileID: 3542736336553439123}

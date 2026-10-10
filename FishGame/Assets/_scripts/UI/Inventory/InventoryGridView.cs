@@ -63,7 +63,7 @@ public class InventoryGridView : MonoBehaviour
             }
             else
             {
-                slots[i].Draw(SlotState.Locked);
+                slots[i].gameObject.SetActive(false);
             }
         }
     }

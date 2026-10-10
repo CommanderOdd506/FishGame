@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public enum AugmentType { Active, Passive}
+public enum AugmentType { Active, Passive }
 [CreateAssetMenu(fileName = "Augment Data", menuName = "Augment Data")]
 public class AugmentData : ScriptableObject
 {
@@ -11,3 +11,4 @@ public class AugmentData : ScriptableObject
     public AugmentType type;
     public Upgrade[] upgrades;
 }
+
