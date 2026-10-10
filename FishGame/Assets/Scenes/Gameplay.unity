@@ -299,7 +299,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &72688207
 RectTransform:
   m_ObjectHideFlags: 0
@@ -489,7 +489,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -322.3, y: -0.0008544922}
+  m_AnchoredPosition: {x: -322.30005, y: -0.00048828125}
   m_SizeDelta: {x: 644.6, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!1 &122538508
@@ -3244,7 +3244,7 @@ MonoBehaviour:
   nodeXSpacing: 200
   nodeYSpacing: 200
   treeNodePrefab: {fileID: 3720037278081515052, guid: a68387a9eb814bd4fab35913fa929cee, type: 3}
-  testData: {fileID: 11400000, guid: 6efeb5cb044bd24438ede2bfc6ab4ceb, type: 2}
+  testData: {fileID: 11400000, guid: 5f24e945e5c9dfc4baf4b6bc434b3386, type: 2}
   rootTransform: {fileID: 1843373716}
 --- !u!114 &709790729
 MonoBehaviour:
@@ -3467,6 +3467,7 @@ Transform:
   - {fileID: 1734776089}
   - {fileID: 1934705601}
   - {fileID: 831509428}
+  - {fileID: 1265005578}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &784873890
@@ -3717,6 +3718,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1781500254}
+  - {fileID: 1953842070}
   m_Father: {fileID: 772970739}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &831509429
@@ -3733,6 +3735,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AugmentManager
   augmentBehaviours:
   - {fileID: 1781500255}
+  - {fileID: 1953842071}
   playerWallet: {fileID: 2119669758}
 --- !u!1 &832575517
 GameObject:
@@ -5846,12 +5849,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1265005576}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 770.46625, y: 0, z: 703.8846}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 433.04764, y: -0.72523, z: 624.55383}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 772970739}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1265005579
 MonoBehaviour:
@@ -9310,6 +9313,53 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShopManager
   playerWallet: {fileID: 2119669758}
+--- !u!1 &1953842069
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1953842070}
+  - component: {fileID: 1953842071}
+  m_Layer: 0
+  m_Name: InventoryAugment
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1953842070
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1953842069}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 831509428}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1953842071
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1953842069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c17589914a9a584da4fc89a9bdead00, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InventoryAugment
+  data: {fileID: 11400000, guid: 5f24e945e5c9dfc4baf4b6bc434b3386, type: 2}
+  isUnlocked: 0
+  startingUpgradeSize: 8
 --- !u!1 &1970254605
 GameObject:
   m_ObjectHideFlags: 0
@@ -10363,7 +10413,6 @@ SceneRoots:
   - {fileID: 661668353}
   - {fileID: 541881524}
   - {fileID: 1132173076}
-  - {fileID: 1265005578}
   - {fileID: 772970739}
   - {fileID: 257393118}
   - {fileID: 1267591803}
