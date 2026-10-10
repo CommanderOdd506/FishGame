@@ -22,14 +22,7 @@ public class InventoryGridView : MonoBehaviour
         inventory = FishingManager.instance.GetFishInventory();
         inventory.OnChanged += DisplayInventoryGrid;
 
-        //instantiate slot pool
-        for (int i = 0; i < maxInventorySize; i++)
-        {
-            GameObject newSlot = Instantiate(inventorySlotPrefab, slotGridParent);
-            InventorySlot inventorySlot = newSlot.GetComponent<InventorySlot>();
-            slots.Add(inventorySlot);
-            inventorySlot.SlotSelected += UpdateSelectedSlot;
-        }
+        InitializeSlots();
         DisplayInventoryGrid(inventory);
     }
 
@@ -43,9 +36,32 @@ public class InventoryGridView : MonoBehaviour
         }
     }
 
+    void InitializeSlots()
+    {
+        foreach (InventorySlot slot in slots)
+        {
+            slot.SlotSelected -= UpdateSelectedSlot;
+            Destroy(slot.gameObject);
+        }
+        slots.Clear();
+        for (int i = 0; i < inventory.inventoryCap; i++)
+        {
+            GameObject newSlot = Instantiate(inventorySlotPrefab, slotGridParent);
+            InventorySlot inventorySlot = newSlot.GetComponent<InventorySlot>();
+            slots.Add(inventorySlot);
+            inventorySlot.SlotSelected += UpdateSelectedSlot;
+        }
+    }
+
     public void DisplayInventoryGrid(FishInventory inventory)
     {
-        for (int i = 0; i < maxInventorySize; i++)
+        if (inventory == null) return;
+
+        if (slots.Count != inventory.inventoryCap)
+        {
+            InitializeSlots();
+        }
+        for (int i = 0; i < inventory.inventoryCap; i++)
         {
             if (i < inventory.inventoryCap)
             {
@@ -63,7 +79,7 @@ public class InventoryGridView : MonoBehaviour
             }
             else
             {
-                slots[i].Draw(SlotState.Locked);
+                slots[i].gameObject.SetActive(false);
             }
         }
     }

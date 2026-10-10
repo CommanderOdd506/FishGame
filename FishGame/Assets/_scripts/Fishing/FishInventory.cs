@@ -74,4 +74,16 @@ public class FishInventory
         }
         OnChanged?.Invoke(this);
     }
+
+    public void ExpandInventory(int amount = 1)
+    {
+        inventoryCap += amount;
+        OnChanged?.Invoke(this);
+    }
+
+    public void SetMaxInventory(int amount)
+    {
+        inventoryCap = amount;
+        OnChanged?.Invoke(this);
+    }
 }
