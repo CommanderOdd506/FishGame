@@ -29,7 +29,7 @@ public class DockTrigger : MonoBehaviour
 
     public void Dock()
     {
-        Debug.Log("Docking");
+        Debug.Log("Docked");
         playerDocked?.Invoke();
     }
     private void OnTriggerEnter(Collider other)
