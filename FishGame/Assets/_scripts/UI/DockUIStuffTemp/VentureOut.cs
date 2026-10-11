@@ -16,7 +16,7 @@ public class VentureOut : MonoBehaviour
             return;
         }
 
-        UIManager.Instance.HideScreen();
+        UIManager.Instance.CloseAllScreens();
 
         playerRigidbody.linearVelocity = Vector3.zero;
         playerRigidbody.angularVelocity = Vector3.zero;

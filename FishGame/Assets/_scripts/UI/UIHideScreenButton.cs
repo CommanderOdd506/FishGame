@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -23,6 +22,6 @@ public class UIHideScreenButton : MonoBehaviour
     // Update is called once per frame
     void OnButtonClicked()
     {
-        UIManager.Instance.HideScreen();
+        UIManager.Instance.GoBack();
     }
 }

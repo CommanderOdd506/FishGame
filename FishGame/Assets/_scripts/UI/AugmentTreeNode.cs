@@ -4,6 +4,7 @@ using UnityEngine.UI;
 public class AugmentTreeNode : MonoBehaviour
 {
     public TextMeshProUGUI augmentNameText;
+    public TextMeshProUGUI upgradeNameText;
     AugmentData data;
     Upgrade upgrade;
     int level = 0;
@@ -17,7 +18,8 @@ public class AugmentTreeNode : MonoBehaviour
         this.level = level;
         isUpgrade = upgrade != null;
 
-        augmentNameText.text = isUpgrade ? upgrade.statName : data.name;
+        augmentNameText.text = isUpgrade ? "" : data.name;
+        upgradeNameText.text = isUpgrade && level == 0 ? upgrade.statName : "";
     }
 
     public void OnNodeClicked()

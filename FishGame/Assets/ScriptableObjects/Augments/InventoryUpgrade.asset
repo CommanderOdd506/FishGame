@@ -19,7 +19,7 @@ MonoBehaviour:
   type: 1
   upgrades:
   - key: 4
-    statName: Upgrade Size
+    statName: Size
     description: 
     levelEntries:
     - statValue: 11

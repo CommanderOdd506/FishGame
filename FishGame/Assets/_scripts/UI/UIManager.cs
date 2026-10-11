@@ -11,11 +11,14 @@ public class UIManager : MonoBehaviour
 
     IScreen _activeScreen;
 
+    List<ScreenID> _screenHistory = new List<ScreenID>();
+
     void Awake()
     {
         if (Instance != null)
         {
             Destroy(gameObject);
+            return;
         }
         Instance = this;
 
@@ -27,9 +30,9 @@ public class UIManager : MonoBehaviour
         _screens = new Dictionary<ScreenID, IScreen>();
         foreach (var screen in Screens)
         {
-            IScreen screenScript = (IScreen)screen;
+            IScreen screenScript = screen as IScreen;
             if (screenScript != null && !_screens.ContainsKey(screenScript.ScreenID))
-            { 
+            {
                 _screens.Add(screenScript.ScreenID, screenScript);
             }
         }
@@ -40,10 +43,15 @@ public class UIManager : MonoBehaviour
         ScreenID screenID = (ScreenID)screenInt;
         ShowScreen(screenID);
     }
+
     public void ShowScreen(ScreenID screenID)
     {
+        ShowScreen(screenID, true);
+    }
 
-        if (screenID != null && !_screens.ContainsKey(screenID)) return;
+    void ShowScreen(ScreenID screenID, bool addToHistory)
+    {
+        if (!_screens.ContainsKey(screenID)) return;
 
         HideScreen();
 
@@ -52,6 +60,11 @@ public class UIManager : MonoBehaviour
         {
             screen.OnShow();
             _activeScreen = screen;
+
+            if (addToHistory)
+            {
+                _screenHistory.Add(screenID);
+            }
         }
     }
 
@@ -60,13 +73,32 @@ public class UIManager : MonoBehaviour
         if (_activeScreen != null)
         {
             _activeScreen.OnHide();
+            _activeScreen = null;
         }
-
     }
+
+    public void CloseAllScreens()
+    {
+        HideScreen();
+        _screenHistory.Clear();
+    }
+    public void GoBack()
+    {
+        if (_screenHistory.Count > 1)
+        {
+            _screenHistory.RemoveAt(_screenHistory.Count - 1);
+            ScreenID previousScreenID = _screenHistory[_screenHistory.Count - 1];
+            ShowScreen(previousScreenID, false);
+        }
+        else
+        {
+            HideScreen();
+        }
+    }
+
     public void ReturnToDock()
     {
         Debug.Log("Returning to Dock menu");
         UIManager.Instance.ShowScreen(ScreenID.Dock);
     }
-
 }

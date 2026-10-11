@@ -30,14 +30,6 @@ MonoBehaviour:
       cost: 40
     - statValue: 40
       cost: 40
-    - statValue: 40
-      cost: 40
-    - statValue: 40
-      cost: 40
-    - statValue: 40
-      cost: 40
-    - statValue: 40
-      cost: 40
   - key: 1
     statName: Duration
     description: 

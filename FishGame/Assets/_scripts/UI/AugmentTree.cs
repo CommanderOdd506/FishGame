@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class AugmentTree : MonoBehaviour
 {
@@ -7,17 +8,20 @@ public class AugmentTree : MonoBehaviour
     public float nodeXSpacing = 150f;
     public float nodeYSpacing = 150f;
     public GameObject treeNodePrefab;
-
-    public AugmentData testData;
+    public float intialYStep = 50f;
 
     public Transform rootTransform;
+
+    // CanvasGroup on the rootTransform object, turns the nodes off when this tree isn't centered
+    public CanvasGroup nodeGroup;
+    // invisible button behind the nodes, used to pull this tree into the middle
+    public Button navigateButton;
+
     private AugmentData currentData;
     private List<List<AugmentTreeNode>> columnNodes = new List<List<AugmentTreeNode>>();
 
     void Start()
     {
-        InitializeTree(testData);
-
         if (AugmentManager.Instance != null)
         {
             AugmentManager.Instance.OnAugmentUnlocked += HandleAugmentUnlocked;
@@ -36,6 +40,8 @@ public class AugmentTree : MonoBehaviour
     {
         if (data == null || data.upgrades == null) return;
         if (treeNodePrefab == null) return;
+
+        ClearTree();
 
         currentData = data;
         columnNodes.Clear();
@@ -65,7 +71,7 @@ public class AugmentTree : MonoBehaviour
                 childTreeNode.InitializeNode(data, upgrade, levelIndex);
                 nodesInColumn.Add(childTreeNode);
 
-                float y = (levelIndex + 1) * nodeYSpacing;
+                float y = (levelIndex + 1) * nodeYSpacing + intialYStep;
 
                 RectTransform rt = childNode.GetComponent<RectTransform>();
                 rt.anchoredPosition = rootPos + new Vector2(x, y);
@@ -73,6 +79,22 @@ public class AugmentTree : MonoBehaviour
         }
         RefreshAllColumns();
     }
+
+    // removes the old nodes so this tree can be reused for a different augment
+    void ClearTree()
+    {
+        foreach (Transform child in rootTransform)
+        {
+            Destroy(child.gameObject);
+        }
+    }
+
+    public void SetCentered(bool isCentered)
+    {
+        nodeGroup.interactable = isCentered;
+        nodeGroup.blocksRaycasts = isCentered;
+    }
+
     void HandleAugmentUnlocked(AugmentData augmentData)
     {
         if (augmentData != currentData) return;
