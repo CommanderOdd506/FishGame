@@ -98,6 +98,7 @@ public class AugmentManager : MonoBehaviour
                     {
                         augmentBehaviour.UnlockUpgrade(statKey, currentLevel + 1);
                         unlockedLevels[(augmentData, statKey)] = currentLevel + 1;
+
                         OnUpgradeUnlocked?.Invoke(augmentData, statKey, currentLevel + 1);
                         return true;
                     }

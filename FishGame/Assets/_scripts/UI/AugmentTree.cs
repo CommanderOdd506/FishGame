@@ -11,6 +11,7 @@ public class AugmentTree : MonoBehaviour
     public float intialYStep = 50f;
 
     public Transform rootTransform;
+    private AugmentTreeNode rootAugmentNode;
 
     // CanvasGroup on the rootTransform object, turns the nodes off when this tree isn't centered
     public CanvasGroup nodeGroup;
@@ -49,7 +50,8 @@ public class AugmentTree : MonoBehaviour
         //make node for root
         GameObject rootNode = Instantiate(treeNodePrefab, rootTransform);
         AugmentTreeNode rootTreeNode = rootNode.GetComponent<AugmentTreeNode>();
-        rootTreeNode.InitializeNode(data);
+        rootTreeNode.InitializeNode(data, cost: data.cost);
+        rootAugmentNode = rootTreeNode;
         Vector2 rootPos = rootNode.GetComponent<RectTransform>().anchoredPosition;
         int columnCount = data.upgrades.Length;
 
@@ -68,7 +70,7 @@ public class AugmentTree : MonoBehaviour
             {
                 GameObject childNode = Instantiate(treeNodePrefab, rootNode.transform.parent);
                 AugmentTreeNode childTreeNode = childNode.GetComponent<AugmentTreeNode>();
-                childTreeNode.InitializeNode(data, upgrade, levelIndex);
+                childTreeNode.InitializeNode(data, upgrade, levelIndex, upgrade.levelEntries[levelIndex].cost);
                 nodesInColumn.Add(childTreeNode);
 
                 float y = (levelIndex + 1) * nodeYSpacing + intialYStep;
@@ -98,6 +100,7 @@ public class AugmentTree : MonoBehaviour
     void HandleAugmentUnlocked(AugmentData augmentData)
     {
         if (augmentData != currentData) return;
+        rootAugmentNode.Refresh();
         RefreshAllColumns();
     }
 

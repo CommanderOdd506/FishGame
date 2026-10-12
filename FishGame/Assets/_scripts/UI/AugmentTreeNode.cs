@@ -5,21 +5,26 @@ public class AugmentTreeNode : MonoBehaviour
 {
     public TextMeshProUGUI augmentNameText;
     public TextMeshProUGUI upgradeNameText;
+
+    public TextMeshProUGUI coinsText;
     AugmentData data;
     Upgrade upgrade;
     int level = 0;
+    int cost = 0;
 
     bool isUpgrade = false;
     public Button button;
-    public void InitializeNode(AugmentData data, Upgrade upgrade = null, int level = 0)
+    public void InitializeNode(AugmentData data, Upgrade upgrade = null, int level = 0, int cost = 10)
     {
         this.data = data;
         this.upgrade = upgrade;
         this.level = level;
+        this.cost = cost;
         isUpgrade = upgrade != null;
 
         augmentNameText.text = isUpgrade ? "" : data.name;
         upgradeNameText.text = isUpgrade && level == 0 ? upgrade.statName : "";
+        coinsText.text = cost.ToString();
     }
 
     public void OnNodeClicked()
@@ -34,11 +39,12 @@ public class AugmentTreeNode : MonoBehaviour
         }
     }
 
-    public void Refresh(int unlockedCount, bool augmentUnlocked)
+    public void Refresh(int unlockedCount = 0, bool augmentUnlocked = true)
     {
         if (!isUpgrade)
         {
             button.interactable = !augmentUnlocked;
+
             return;
         }
 

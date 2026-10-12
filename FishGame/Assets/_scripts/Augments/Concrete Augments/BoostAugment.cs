@@ -17,15 +17,13 @@ public class BoostAugment : AugmentBehaviour
 
     private void Update()
     {
-        if (isUnlocked)
+        // CHANGED: always tick the timer, so it can't get stuck if isUnlocked is set some other way
+        if (cooldownTimer > 0)
         {
-            if (cooldownTimer > 0)
+            cooldownTimer -= Time.deltaTime;
+            if (cooldownTimer < 0)
             {
-                cooldownTimer -= Time.deltaTime;
-                if (cooldownTimer < 0)
-                {
-                    cooldownTimer = 0;
-                }
+                cooldownTimer = 0;
             }
         }
     }
@@ -44,7 +42,8 @@ public class BoostAugment : AugmentBehaviour
             Debug.Log("Boost is on cooldown for " + cooldownTimer + " seconds.");
             return;
         }
-        cooldownTimer = cooldown;
+        // CHANGED: cooldown now starts after the boost ends, not when it starts
+        cooldownTimer = duration + cooldown;
         boatController.ActivateBoost(speed, duration);
     }
 
@@ -63,6 +62,13 @@ public class BoostAugment : AugmentBehaviour
     public override void UnlockUpgrade(StatKey key, int level)
     {
         Upgrade upgrade = GetUpgradeFromKey(key);
+        // CHANGED: guard against a missing upgrade or a bad level number
+        if (upgrade == null || level < 1 || level > upgrade.levelEntries.Length)
+        {
+            Debug.LogWarning("Invalid upgrade " + key + " at level " + level);
+            return;
+        }
+
         switch (key)
         {
             case StatKey.BoostSpeed:
@@ -70,6 +76,9 @@ public class BoostAugment : AugmentBehaviour
                 break;
             case StatKey.BoostDuration:
                 duration = upgrade.levelEntries[level - 1].statValue;
+                break;
+            case StatKey.BoostCooldown:
+                cooldown = upgrade.levelEntries[level - 1].statValue;
                 break;
             default:
                 Debug.LogWarning(key.ToString() + " is not an available upgrade to " + data.name);
