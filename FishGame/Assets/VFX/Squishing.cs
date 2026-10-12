@@ -9,17 +9,22 @@ public class SquishOnK : MonoBehaviour
     private Vector3 originalScale;
     private Vector3 originalPosition;
     private Vector3 centerOffset;
-    private Quaternion originalRotation;
     private Coroutine squishRoutine;
 
     private void Awake()
     {
-        if (visual == null)
-            visual = transform;
+        if (visual == null || visual == transform)
+        {
+            Debug.LogError(
+                "Assign Visual to a child object that contains the player model.",
+                this
+            );
+            enabled = false;
+            return;
+        }
 
         originalScale = visual.localScale;
         originalPosition = visual.localPosition;
-        originalRotation = visual.localRotation;
 
         Renderer[] renderers = visual.GetComponentsInChildren<Renderer>();
 
@@ -98,11 +103,10 @@ public class SquishOnK : MonoBehaviour
 
     private void KeepVisibleCenterInPlace()
     {
-        visual.localRotation = originalRotation;
-
         Vector3 scaleDifference = originalScale - visual.localScale;
         Vector3 correction =
-            originalRotation * Vector3.Scale(scaleDifference, centerOffset);
+            visual.localRotation *
+            Vector3.Scale(scaleDifference, centerOffset);
 
         visual.localPosition = originalPosition + correction;
     }
