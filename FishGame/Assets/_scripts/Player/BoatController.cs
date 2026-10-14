@@ -10,13 +10,19 @@ public class BoatController : MonoBehaviour
     [SerializeField] private float standardMoveSpeed = 5f;
     [SerializeField] private float turnSpeed = 90f;
     [SerializeField] private float acceleration = 20f;
+    [SerializeField] private float maxSpeed = 40f;
 
     private IInputSource inputSource;
     private Rigidbody body;
     private float currentSpeed;
     private float startingYPosition;
 
-    private float moveSpeed;
+    //Public Properties
+    public float CurrentSpeed => currentSpeed;
+    public float MaxSpeed => maxSpeed;
+    public float Acceleration => acceleration;
+
+    private float moveSpeedMultiplier;
     private float boostTimer;
     private float boostDuration;
     private void Awake()
@@ -28,7 +34,7 @@ public class BoatController : MonoBehaviour
 
     private void Start()
     {
-        moveSpeed = standardMoveSpeed;
+        moveSpeedMultiplier = standardMoveSpeed;
     }
     private void Update()
     {
@@ -42,7 +48,7 @@ public class BoatController : MonoBehaviour
             boostTimer -= Time.deltaTime;
             if (boostTimer < 0)
             {
-                moveSpeed = standardMoveSpeed;
+                moveSpeedMultiplier = standardMoveSpeed;
             }
         }
     }
@@ -65,17 +71,18 @@ public class BoatController : MonoBehaviour
     //move player base object based on the y of the move input
     private void MoveBoat(float throttleInput)
     {
-        float targetSpeed = throttleInput * moveSpeed;
+        float targetSpeed = throttleInput * moveSpeedMultiplier;
 
         // delay speed change for intertia
         currentSpeed = Mathf.MoveTowards(currentSpeed, targetSpeed, acceleration * Time.deltaTime);
+        currentSpeed = Mathf.Clamp(currentSpeed, -maxSpeed, maxSpeed);
         body.linearVelocity = -boatMesh.forward * currentSpeed;
         transform.position = new Vector3(transform.position.x, startingYPosition, transform.position.z);
     }
 
     public void ActivateBoost(float speed = 10, float duration = 1)
     {
-        moveSpeed = speed;
+        moveSpeedMultiplier = speed;
 
         boostTimer = duration;
         boostDuration = duration;

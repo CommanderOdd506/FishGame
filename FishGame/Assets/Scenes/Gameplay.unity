@@ -15614,6 +15614,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3061022537964309844, guid: 9aced0d3e00d61c42a71edd6e62784f2, type: 3}
+      propertyPath: maxSpeed
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 3061022537964309844, guid: 9aced0d3e00d61c42a71edd6e62784f2, type: 3}
       propertyPath: cameraTransform
       value: 
       objectReference: {fileID: 1847349945}
