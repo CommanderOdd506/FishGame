@@ -9,10 +9,23 @@ public class BoostAugment : AugmentBehaviour
     [SerializeField] private float duration = 1;
     [SerializeField] private float cooldown = 2;
 
+    private float defaultSpeed;
+    private float defaultDuration;
+    private float defaultCooldown;
+
     float cooldownTimer = 0;
+
+    private void Awake()
+    {
+        defaultSpeed = speed;
+        defaultDuration = duration;
+        defaultCooldown = cooldown;
+    }
+
+
     private void Start()
     {
-        boostButton.SetActive(false);
+        boostButton.SetActive(isUnlocked);
     }
 
     private void Update()
@@ -47,20 +60,19 @@ public class BoostAugment : AugmentBehaviour
         boatController.ActivateBoost(speed, duration);
     }
 
-    Upgrade GetUpgradeFromKey(StatKey key)
+    public override void ResetToDefaults()
     {
-        foreach (var upgrade in data.upgrades)
-        {
-            if (upgrade.key == key)
-            {
-                return upgrade;
-            }
-        }
-        return null;
+        base.ResetToDefaults();
+        speed = defaultSpeed;
+        duration = defaultDuration;
+        cooldown = defaultCooldown;
+        cooldownTimer = 0;
+        boostButton.SetActive(false);
     }
 
     public override void UnlockUpgrade(StatKey key, int level)
     {
+
         Upgrade upgrade = GetUpgradeFromKey(key);
         // CHANGED: guard against a missing upgrade or a bad level number
         if (upgrade == null || level < 1 || level > upgrade.levelEntries.Length)
@@ -68,6 +80,8 @@ public class BoostAugment : AugmentBehaviour
             Debug.LogWarning("Invalid upgrade " + key + " at level " + level);
             return;
         }
+
+        base.UnlockUpgrade(key, level);
 
         switch (key)
         {

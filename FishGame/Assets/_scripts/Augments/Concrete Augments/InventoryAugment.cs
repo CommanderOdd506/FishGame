@@ -3,28 +3,32 @@ using UnityEngine;
 public class InventoryAugment : AugmentBehaviour
 {
     private FishInventory inventory;
-    public int startingUpgradeSize = 8;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private FishInventory Inventory
     {
-        inventory = FishingManager.instance.GetFishInventory();
+        get
+        {
+            if (inventory == null)
+                inventory = FishingManager.instance.GetFishInventory();
+            return inventory;
+        }
     }
 
-    // Update is called once per frame
+    public int startingUpgradeSize = 8;
+
     public override void Unlock()
     {
         isUnlocked = true;
-        Debug.Log("Boost Unlocked");
-        inventory.SetMaxInventory(startingUpgradeSize);
+        Debug.Log("Inventory Augment Unlocked");
+        Inventory.SetMaxInventory(startingUpgradeSize);
     }
 
     public override void UnlockUpgrade(StatKey key, int level)
     {
+        base.UnlockUpgrade(key, level);
         Upgrade upgrade = GetUpgradeFromKey(key);
         if (upgrade != null && key == StatKey.InventorySize)
         {
-            inventory.SetMaxInventory((int)upgrade.levelEntries[level - 1].statValue);
+            Inventory.SetMaxInventory((int)upgrade.levelEntries[level - 1].statValue);
             Debug.Log($"Upgrade {key} unlocked at level {level}");
         }
         else

@@ -25,6 +25,12 @@ public class AugmentTreeNode : MonoBehaviour
         augmentNameText.text = isUpgrade ? "" : data.name;
         upgradeNameText.text = isUpgrade && level == 0 ? upgrade.statName : "";
         coinsText.text = cost.ToString();
+
+        Refresh();
+    }
+    void OnEnable()
+    {
+        if (data != null) Refresh();   // ADDED: re-check every time the shop opens
     }
 
     public void OnNodeClicked()
@@ -41,16 +47,20 @@ public class AugmentTreeNode : MonoBehaviour
 
     public void Refresh(int unlockedCount = 0, bool augmentUnlocked = true)
     {
+        Refresh();
+    }
+
+    public void Refresh()
+    {
+        bool augmentUnlocked = AugmentManager.Instance.IsAugmentUnlocked(data);
+
         if (!isUpgrade)
         {
             button.interactable = !augmentUnlocked;
-
             return;
         }
 
-        bool isOwned = level < unlockedCount;
-        bool isBuyable = augmentUnlocked && level == unlockedCount;
-
-        button.interactable = isBuyable;
+        int unlockedCount = AugmentManager.Instance.GetUnlockedLevel(data, upgrade.key);
+        button.interactable = augmentUnlocked && level == unlockedCount;
     }
 }

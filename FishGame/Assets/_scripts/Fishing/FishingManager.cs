@@ -1,6 +1,6 @@
 using System;
 using UnityEngine;
-public class FishingManager : MonoBehaviour
+public class FishingManager : MonoBehaviour, ISaveable
 {
     public static FishingManager instance;
 
@@ -34,7 +34,11 @@ public class FishingManager : MonoBehaviour
         }
         inputSource = (IInputSource)inputObject;
         minigame = (IFishingMinigame)mingameObject;
-        inventory = new FishInventory();
+        if (inventory == null)
+        {
+                    inventory = new FishInventory();
+        }
+
     }
 
     // Update is called once per frame
@@ -101,6 +105,21 @@ public class FishingManager : MonoBehaviour
 
     public FishInventory GetFishInventory()
     {
+        if (inventory  == null)
+        {
+            inventory = new FishInventory();
+            return inventory;
+        }
         return inventory;
+    }
+
+    public void Save(SaveData saveData)
+    {
+
+    }
+
+    public void Load(SaveData saveData)
+    {
+        
     }
 }
