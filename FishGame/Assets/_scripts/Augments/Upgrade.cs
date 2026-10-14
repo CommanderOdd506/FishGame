@@ -1,10 +1,19 @@
 using System;
-using UnityEngine;
 
-public enum StatKey { BoostSpeed, RadarRange}
+public enum StatKey { BoostSpeed, BoostDuration, BoostCooldown, RadarRange, InventorySize }
 
 [Serializable]
 public class Upgrade
 {
     public StatKey key;
+    public string statName;
+    public string description;
+    public LevelEntry[] levelEntries;
+}
+
+[Serializable]
+public struct LevelEntry
+{
+    public float statValue;
+    public int cost;
 }
