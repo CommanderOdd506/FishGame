@@ -1833,7 +1833,7 @@ MonoBehaviour:
       - gameObject: {fileID: 0}
       - gameObject: {fileID: 0}
       selectedSlot: 0
-      selected: 0
+      selected: 1
       colorTag: 0
       customPreviewImage: {fileID: 0}
     - name: powerup
@@ -2686,7 +2686,7 @@ MonoBehaviour:
     brushes:
     - name: TreePaintMed
       settings:
-        brushRadius: 4.883412
+        brushRadius: 3.560007
         brushSpacing: 5
         brushOverlapCheckMode: 2
         brushOverlapDistance: 0.5
@@ -3001,7 +3001,7 @@ MonoBehaviour:
       customPreviewImage: {fileID: 0}
     - name: TreePaintSmall
       settings:
-        brushRadius: 1.595329
+        brushRadius: 1.754862
         brushSpacing: 0.5
         brushOverlapCheckMode: 0
         brushOverlapDistance: 0.5
@@ -3634,7 +3634,7 @@ MonoBehaviour:
     levelsInWhite: 255
     levelsOutBlack: 0
     levelsOutWhite: 255
-  activeTab: 4
+  activeTab: 2
   paintOnSelected: 0
   paintLayers:
     serializedVersion: 2
