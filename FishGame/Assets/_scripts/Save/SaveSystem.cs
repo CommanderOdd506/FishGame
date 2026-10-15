@@ -28,7 +28,8 @@ public class SaveSystem : MonoBehaviour
         saveables = FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None).OfType<ISaveable>().ToArray();
         LoadGame();
 
-
+        Debug.Log("Saveables found: " + saveables.Length);
+        foreach (var saveable in saveables) Debug.Log(" - " + saveable.GetType().Name);
     }
 
     public void SaveGameData(SaveData data)

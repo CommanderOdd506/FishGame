@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 public class FishingManager : MonoBehaviour, ISaveable
 {
@@ -9,6 +10,9 @@ public class FishingManager : MonoBehaviour, ISaveable
 
     public MonoBehaviour inputObject;
     private IInputSource inputSource;
+    public int defaultInventoryCap = 5;
+
+    public FishData[] allFishData;
 
     [Header("Minigame")]
     public MonoBehaviour mingameObject;
@@ -36,7 +40,7 @@ public class FishingManager : MonoBehaviour, ISaveable
         minigame = (IFishingMinigame)mingameObject;
         if (inventory == null)
         {
-                    inventory = new FishInventory();
+            inventory = new FishInventory();
         }
 
     }
@@ -105,7 +109,7 @@ public class FishingManager : MonoBehaviour, ISaveable
 
     public FishInventory GetFishInventory()
     {
-        if (inventory  == null)
+        if (inventory == null)
         {
             inventory = new FishInventory();
             return inventory;
@@ -115,11 +119,52 @@ public class FishingManager : MonoBehaviour, ISaveable
 
     public void Save(SaveData saveData)
     {
+        Fish[] currentFish = inventory.GetAllFish();
+        saveData.fishSaveEntries = new FishSaveEntry[currentFish.Length];
 
+        for (int i = 0; i < currentFish.Length; i++)
+        {
+            saveData.fishSaveEntries[i] = new FishSaveEntry
+            {
+                fishId = currentFish[i].data.id,
+                variant = currentFish[i].variant,
+                count = currentFish[i].count
+            };
+        }
+        saveData.fishInventoryCap = inventory.inventoryCap;
     }
+
 
     public void Load(SaveData saveData)
     {
-        
+        if (saveData.fishSaveEntries == null) // new game or reset
+        {
+            GetFishInventory().RestoreFromSave(new List<Fish>(), defaultInventoryCap);
+            return;
+        }
+
+        List<Fish> loadedFish = new List<Fish>();
+        foreach (FishSaveEntry entry in saveData.fishSaveEntries)
+        {
+            FishData matchingData = FindFishDataById(entry.fishId);
+            if (matchingData == null)
+            {
+                Debug.LogWarning("No FishData found with id: " + entry.fishId);
+                continue;
+            }
+            loadedFish.Add(new Fish(matchingData, entry.variant, entry.count));
+        }
+
+        int capToUse = saveData.fishInventoryCap > 0 ? saveData.fishInventoryCap : inventory.inventoryCap;
+        GetFishInventory().RestoreFromSave(loadedFish, capToUse);
+    }
+
+    FishData FindFishDataById(string fishId)
+    {
+        foreach (FishData fishData in allFishData)
+        {
+            if (fishData.id == fishId) return fishData;
+        }
+        return null;
     }
 }

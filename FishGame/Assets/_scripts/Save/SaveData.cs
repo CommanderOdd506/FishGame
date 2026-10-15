@@ -5,4 +5,14 @@ public class SaveData
     public string name;
     public float playTime;
     public AugmentSaveEntry[] AugmentSaveEntries;
+    public FishSaveEntry[] fishSaveEntries;
+    public int fishInventoryCap;
+}
+
+[System.Serializable]
+public class FishSaveEntry
+{
+    public string fishId;
+    public FishVariant variant;
+    public int count;
 }

@@ -1,7 +1,7 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using System;
 public enum SlotState { Occupied, Empty, Locked }
 public class InventorySlot : MonoBehaviour
 {
@@ -22,6 +22,7 @@ public class InventorySlot : MonoBehaviour
 
     public void Draw(SlotState state, Fish fishInput = null)
     {
+        fish = fishInput;
         if (fishInput != null)
         {
             fish = fishInput;

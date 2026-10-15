@@ -8539,6 +8539,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FishingManager
   inputObject: {fileID: 2119669747}
+  defaultInventoryCap: 5
+  allFishData:
+  - {fileID: 11400000, guid: a029ec5acb58a374b981362020a670e7, type: 2}
+  - {fileID: 11400000, guid: 75f6b4a8d291b6a4db0516ac09439377, type: 2}
+  - {fileID: 11400000, guid: 51f27e7f5bc360a4c9cab7517e4af7d4, type: 2}
   mingameObject: {fileID: 1265005579}
 --- !u!4 &1265005578
 Transform:

@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 967a2efd902c44443baef4ac565f3fb9, type: 3}
   m_Name: Bass
   m_EditorClassIdentifier: Assembly-CSharp::FishData
+  id: bass
   name: Bass Bass
   price: 10
   stackAmount: 2

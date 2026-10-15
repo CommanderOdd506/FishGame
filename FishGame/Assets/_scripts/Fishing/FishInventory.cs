@@ -86,4 +86,12 @@ public class FishInventory
         inventoryCap = amount;
         OnChanged?.Invoke(this);
     }
+
+    public void RestoreFromSave(List<Fish> savedFish, int savedCap)
+    {
+        inventoryCap = savedCap;
+        inventory.Clear();
+        inventory.AddRange(savedFish);
+        OnChanged?.Invoke(this);
+    }
 }
