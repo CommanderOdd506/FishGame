@@ -8,6 +8,7 @@ public class SaveData
     public AugmentSaveEntry[] AugmentSaveEntries;
     public FishSaveEntry[] fishSaveEntries;
     public int fishInventoryCap;
+    public int licenseId;
 }
 
 [System.Serializable]

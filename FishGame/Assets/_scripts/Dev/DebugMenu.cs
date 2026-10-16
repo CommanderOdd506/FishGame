@@ -3,6 +3,7 @@ using UnityEngine;
 public class DebugMenu : MonoBehaviour
 {
     public PlayerWallet playerWallet;
+
     public void OpenDevMenu()
     {
         UIManager.Instance.ShowScreen(ScreenID.Dev);
