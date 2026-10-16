@@ -4,6 +4,7 @@ public class SaveData
     public int coins;
     public string name;
     public float playTime;
+    public int reputation;
     public AugmentSaveEntry[] AugmentSaveEntries;
     public FishSaveEntry[] fishSaveEntries;
     public int fishInventoryCap;

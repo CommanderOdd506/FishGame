@@ -74,6 +74,15 @@ public class FishingManager : MonoBehaviour, ISaveable
         }
     }
 
+    public void AddFish(int amount)
+    {
+        for (int i = 0; i < amount; i++)
+        {
+            inventory.TryAddFish(allFishData[UnityEngine.Random.Range(0, allFishData.Length)], FishVariant.Normal, 1);
+        }
+
+    }
+
     public void HandleMinigameCompletion(bool conclusion)
     {
 

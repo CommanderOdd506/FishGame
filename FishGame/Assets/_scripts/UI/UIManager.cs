@@ -61,12 +61,14 @@ public class UIManager : MonoBehaviour
             screen.OnShow();
             _activeScreen = screen;
 
-            if (addToHistory)
+            // don't push duplicates of the current top
+            if (addToHistory && (_screenHistory.Count == 0 || _screenHistory[_screenHistory.Count - 1] != screenID))
             {
                 _screenHistory.Add(screenID);
             }
         }
     }
+
 
     public void HideScreen()
     {
@@ -87,12 +89,11 @@ public class UIManager : MonoBehaviour
         if (_screenHistory.Count > 1)
         {
             _screenHistory.RemoveAt(_screenHistory.Count - 1);
-            ScreenID previousScreenID = _screenHistory[_screenHistory.Count - 1];
-            ShowScreen(previousScreenID, false);
+            ShowScreen(_screenHistory[_screenHistory.Count - 1], false);
         }
         else
         {
-            HideScreen();
+            CloseAllScreens();
         }
     }
 

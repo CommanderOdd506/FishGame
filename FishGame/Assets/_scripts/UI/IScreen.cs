@@ -1,4 +1,3 @@
-using UnityEngine;
 using System;
 
 [Serializable]
@@ -9,7 +8,8 @@ public enum ScreenID
     Dock = 2,
     Upgrades = 3,
     Licenses = 4,
-    Quests = 5
+    Quests = 5,
+    Dev = 6
 }
 
 public interface IScreen

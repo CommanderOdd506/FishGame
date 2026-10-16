@@ -3,69 +3,123 @@ using UnityEngine;
 
 public class PlayerWallet : MonoBehaviour, ISaveable
 {
+    public static PlayerWallet instance;
     [SerializeField] public int coinAmount;
+    [SerializeField] int reputationAmount;
+
     public event Action<int> CoinsChanged;
+    public event Action<int> ReputationChanged;
+
     public int CoinAmount => coinAmount;
+    public int ReputationAmount => reputationAmount;
+
+    void Awake()
+    {
+        if (instance != null)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        instance = this;
+    }
+
+    // coins stuff
+
     public bool TryAdd(int amount)
     {
         if (amount <= 0)
         {
             return false;
         }
-        else
-        {
-            ChangeCoins(amount);
-            return true;
-        }
+
+        ChangeCoins(amount);
+        return true;
     }
 
     public bool TrySpend(int amount)
     {
-        if (amount <= 0 || amount > coinAmount)
+        if (!CanAfford(amount))
         {
             return false;
         }
-        else
-        {
-            ChangeCoins(amount);
 
-            return true;
-        }
+        ChangeCoins(-amount);
+        return true;
     }
 
-    private void ChangeCoins(int amount)
+    public bool CanAfford(int amount)
+    {
+        return amount > 0 && amount <= coinAmount;
+    }
+
+    public void ChangeCoins(int amount)
     {
         coinAmount += amount;
         SaveSystem.instance.SaveGame();
         CoinsChanged?.Invoke(coinAmount);
     }
 
-    public bool CanAfford(int amount)
+    // reputation
+
+    public bool TryAddReputation(int amount)
     {
-        if (amount <= 0 || amount > coinAmount)
+        if (amount <= 0)
         {
             return false;
         }
-        else
-        {
-            return true;
-        }
+
+        ChangeReputation(amount);
+        return true;
     }
+
+    public bool TrySpendReputation(int amount)
+    {
+        if (!CanAffordReputation(amount))
+        {
+            return false;
+        }
+
+        ChangeReputation(-amount);
+        return true;
+    }
+
+    public bool CanAffordReputation(int amount)
+    {
+        return amount > 0 && amount <= reputationAmount;
+    }
+
+    public void ChangeReputation(int amount)
+    {
+        reputationAmount += amount;
+        SaveSystem.instance.SaveGame();
+        ReputationChanged?.Invoke(reputationAmount);
+    }
+
+    // testing
 
     public void TestSell(int amount)
     {
-        TryAdd(5);
+        TryAdd(amount);
     }
+
+    public void TestAddReputation(int amount)
+    {
+        TryAddReputation(amount);
+    }
+
+    // saving
 
     public void Save(SaveData saveData)
     {
         saveData.coins = coinAmount;
-        CoinsChanged?.Invoke(coinAmount);
+        saveData.reputation = reputationAmount;
     }
 
     public void Load(SaveData saveData)
     {
         coinAmount = saveData.coins;
+        reputationAmount = saveData.reputation;
         CoinsChanged?.Invoke(coinAmount);
+        ReputationChanged?.Invoke(reputationAmount);
     }
 }
