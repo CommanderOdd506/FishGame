@@ -6,25 +6,36 @@ public class BoatController : MonoBehaviour
     [Header("References")]
     [SerializeField] private Transform boatMesh;
     [SerializeField] private Transform cameraTransform;
+
     [Header("Speeds")]
     [SerializeField] private float standardMoveSpeed = 5f;
     [SerializeField] private float turnSpeed = 90f;
     [SerializeField] private float acceleration = 20f;
     [SerializeField] private float maxSpeed = 40f;
 
+    [SerializeField] private float vfxReferenceSpeed = 5f; // "full splash" speed
+
     private IInputSource inputSource;
     private Rigidbody body;
+
     private float currentSpeed;
     private float startingYPosition;
 
-    //Public Properties
-    public float CurrentSpeed => currentSpeed;
-    public float MaxSpeed => maxSpeed;
-    public float Acceleration => acceleration;
-
     private float moveSpeedMultiplier;
     private float boostTimer;
-    private float boostDuration;
+
+    // Public Properties
+    public float CurrentSpeed => currentSpeed;
+    public float MaxSpeed => maxSpeed;
+    public float CurrentMoveSpeed => moveSpeedMultiplier;
+    public float Acceleration => acceleration;
+    public Vector3 ForwardDirection => boatMesh.forward;
+    public Vector3 TravelForward => -boatMesh.forward;
+    public Vector3 TravelBackward => boatMesh.forward;
+    public Vector3 TravelRight => -boatMesh.right;
+
+    public float VFXReferenceSpeed => vfxReferenceSpeed;
+
     private void Awake()
     {
         inputSource = GetComponent<IInputSource>();
@@ -36,6 +47,7 @@ public class BoatController : MonoBehaviour
     {
         moveSpeedMultiplier = standardMoveSpeed;
     }
+
     private void Update()
     {
         InputState input = inputSource.ReadInput();
@@ -43,53 +55,91 @@ public class BoatController : MonoBehaviour
         TurnBoat(input.Move);
         MoveBoat(Mathf.Clamp01(input.Move.magnitude));
 
-        if (boostTimer > 0)
+        if (boostTimer > 0f)
         {
             boostTimer -= Time.deltaTime;
-            if (boostTimer < 0)
+
+            if (boostTimer <= 0f)
             {
+                boostTimer = 0f;
                 moveSpeedMultiplier = standardMoveSpeed;
             }
         }
     }
 
-    //rotate the boat mesh toward the held direction relative to the camera
     private void TurnBoat(Vector2 moveInput)
     {
-        if (moveInput == Vector2.zero) return;
+        if (moveInput == Vector2.zero)
+            return;
 
-        // flatten camera axes so up on the stick is away from the camera
-        Vector3 camForward = Vector3.ProjectOnPlane(cameraTransform.forward, Vector3.up).normalized;
-        Vector3 camRight = Vector3.ProjectOnPlane(cameraTransform.right, Vector3.up).normalized;
-        Vector3 direction = camForward * moveInput.y + camRight * moveInput.x;
+        Vector3 camForward =
+            Vector3.ProjectOnPlane(
+                cameraTransform.forward,
+                Vector3.up
+            ).normalized;
 
-        // mesh faces backwards so look opposite the input
-        Quaternion targetRotation = Quaternion.LookRotation(-direction);
-        boatMesh.rotation = Quaternion.RotateTowards(boatMesh.rotation, targetRotation, turnSpeed * Time.deltaTime);
+        Vector3 camRight =
+            Vector3.ProjectOnPlane(
+                cameraTransform.right,
+                Vector3.up
+            ).normalized;
+
+        Vector3 direction =
+            camForward * moveInput.y +
+            camRight * moveInput.x;
+
+        Quaternion targetRotation =
+            Quaternion.LookRotation(-direction);
+
+        boatMesh.rotation =
+            Quaternion.RotateTowards(
+                boatMesh.rotation,
+                targetRotation,
+                turnSpeed * Time.deltaTime
+            );
     }
 
-    //move player base object based on the y of the move input
     private void MoveBoat(float throttleInput)
     {
-        float targetSpeed = throttleInput * moveSpeedMultiplier;
+        float targetSpeed =
+            throttleInput * moveSpeedMultiplier;
 
-        // delay speed change for intertia
-        currentSpeed = Mathf.MoveTowards(currentSpeed, targetSpeed, acceleration * Time.deltaTime);
-        currentSpeed = Mathf.Clamp(currentSpeed, -maxSpeed, maxSpeed);
-        body.linearVelocity = -boatMesh.forward * currentSpeed;
-        transform.position = new Vector3(transform.position.x, startingYPosition, transform.position.z);
+        currentSpeed =
+            Mathf.MoveTowards(
+                currentSpeed,
+                targetSpeed,
+                acceleration * Time.deltaTime
+            );
+
+        currentSpeed =
+            Mathf.Clamp(
+                currentSpeed,
+                -maxSpeed,
+                maxSpeed
+            );
+
+        body.linearVelocity =
+            -boatMesh.forward * currentSpeed;
+
+        transform.position =
+            new Vector3(
+                transform.position.x,
+                startingYPosition,
+                transform.position.z
+            );
     }
 
-    public void ActivateBoost(float speed = 10, float duration = 1)
+    public void ActivateBoost(
+        float speed = 10f,
+        float duration = 1f
+    )
     {
         moveSpeedMultiplier = speed;
-
         boostTimer = duration;
-        boostDuration = duration;
     }
 
     public void TestBoost()
     {
-        ActivateBoost(50, 2);
+        ActivateBoost(50f, 2f);
     }
 }

@@ -63,6 +63,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LicenseSelectorUI
   licenseType: 0
   nameText: {fileID: 8103036579173688376}
+  licenseImage: {fileID: 2565563515467513816}
+  sprites:
+  - {fileID: 21300000, guid: 9446d1518b5bfe04498397ea1faa2b49, type: 3}
+  - {fileID: 21300000, guid: af98f80a48bc88148b718a0175696edf, type: 3}
+  - {fileID: 21300000, guid: 795f4aaaa51288a4fb27550a5e13076b, type: 3}
+  - {fileID: 21300000, guid: f5a73f3a5f6fc464c812b068c4121663, type: 3}
 --- !u!114 &2565563515467513816
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -83,8 +89,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: 9446d1518b5bfe04498397ea1faa2b49, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -110,7 +116,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2708598959513620850
 RectTransform:
   m_ObjectHideFlags: 0
@@ -186,7 +192,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7481578720444433875
 RectTransform:
   m_ObjectHideFlags: 0
@@ -275,7 +281,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &5027923033371029182
 RectTransform:
   m_ObjectHideFlags: 0
