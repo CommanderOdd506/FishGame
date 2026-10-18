@@ -13,6 +13,8 @@ public class UIManager : MonoBehaviour
 
     List<ScreenID> _screenHistory = new List<ScreenID>();
 
+    bool dontPlayOpenAudio;
+
     void Awake()
     {
         if (Instance != null)
@@ -51,6 +53,12 @@ public class UIManager : MonoBehaviour
 
     void ShowScreen(ScreenID screenID, bool addToHistory)
     {
+        if (!dontPlayOpenAudio)
+        {
+            AudioManager.instance.PlayOneShot(3);
+        }
+        dontPlayOpenAudio = false;
+
         if (!_screens.ContainsKey(screenID)) return;
 
         HideScreen();
@@ -88,6 +96,7 @@ public class UIManager : MonoBehaviour
     {
         if (_screenHistory.Count > 1)
         {
+            dontPlayOpenAudio = true;
             _screenHistory.RemoveAt(_screenHistory.Count - 1);
             ShowScreen(_screenHistory[_screenHistory.Count - 1], false);
         }

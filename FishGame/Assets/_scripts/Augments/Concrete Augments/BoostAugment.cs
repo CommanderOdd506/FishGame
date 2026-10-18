@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class BoostAugment : AugmentBehaviour
 {
@@ -13,31 +14,41 @@ public class BoostAugment : AugmentBehaviour
     private float defaultDuration;
     private float defaultCooldown;
 
-    float cooldownTimer = 0;
+    public Image cooldownSlider;
+
+    // CHANGED: timer counts up toward cooldownTotal instead of down to 0
+    private float cooldownTimer = 0;
+    private float cooldownTotal = 0;
+    private bool isOnCooldown = false;
+    private Button boostButtonComponent;
 
     private void Awake()
     {
         defaultSpeed = speed;
         defaultDuration = duration;
         defaultCooldown = cooldown;
-    }
 
+        // CHANGED: cache the Button so we can toggle interactable
+        boostButtonComponent = boostButton.GetComponent<Button>();
+    }
 
     private void Start()
     {
         boostButton.SetActive(isUnlocked);
+        EndCooldown(); // CHANGED: start with empty fill + interactable button
     }
 
     private void Update()
     {
-        // CHANGED: always tick the timer, so it can't get stuck if isUnlocked is set some other way
-        if (cooldownTimer > 0)
+        if (!isOnCooldown) return;
+
+        // CHANGED: tick up and drive the fill from 1 -> 0
+        cooldownTimer += Time.deltaTime;
+        cooldownSlider.fillAmount = 1f - Mathf.Clamp01(cooldownTimer / cooldownTotal);
+
+        if (cooldownTimer >= cooldownTotal)
         {
-            cooldownTimer -= Time.deltaTime;
-            if (cooldownTimer < 0)
-            {
-                cooldownTimer = 0;
-            }
+            EndCooldown();
         }
     }
 
@@ -50,14 +61,32 @@ public class BoostAugment : AugmentBehaviour
 
     public void BoostButton()
     {
-        if (cooldownTimer > 0)
+        if (isOnCooldown)
         {
-            Debug.Log("Boost is on cooldown for " + cooldownTimer + " seconds.");
+            Debug.Log("Boost is on cooldown for " + (cooldownTotal - cooldownTimer) + " seconds.");
             return;
         }
-        // CHANGED: cooldown now starts after the boost ends, not when it starts
-        cooldownTimer = duration + cooldown;
+
+        StartCooldown(duration + cooldown);
         boatController.ActivateBoost(speed, duration);
+    }
+
+    // CHANGED: new helpers so start/end state lives in one place
+    private void StartCooldown(float total)
+    {
+        cooldownTotal = Mathf.Max(total, 0.01f); // avoid divide by zero
+        cooldownTimer = 0;
+        isOnCooldown = true;
+        cooldownSlider.fillAmount = 1f;
+        boostButtonComponent.interactable = false;
+    }
+
+    private void EndCooldown()
+    {
+        isOnCooldown = false;
+        cooldownTimer = 0;
+        cooldownSlider.fillAmount = 0f;
+        boostButtonComponent.interactable = true;
     }
 
     public override void ResetToDefaults()
@@ -66,15 +95,13 @@ public class BoostAugment : AugmentBehaviour
         speed = defaultSpeed;
         duration = defaultDuration;
         cooldown = defaultCooldown;
-        cooldownTimer = 0;
+        EndCooldown(); // CHANGED
         boostButton.SetActive(false);
     }
 
     public override void UnlockUpgrade(StatKey key, int level)
     {
-
         Upgrade upgrade = GetUpgradeFromKey(key);
-        // CHANGED: guard against a missing upgrade or a bad level number
         if (upgrade == null || level < 1 || level > upgrade.levelEntries.Length)
         {
             Debug.LogWarning("Invalid upgrade " + key + " at level " + level);

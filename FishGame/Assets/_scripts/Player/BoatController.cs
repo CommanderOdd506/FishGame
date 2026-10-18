@@ -52,8 +52,12 @@ public class BoatController : MonoBehaviour
     {
         InputState input = inputSource.ReadInput();
 
-        TurnBoat(input.Move);
-        MoveBoat(Mathf.Clamp01(input.Move.magnitude));
+        float throttle = Mathf.Clamp01(input.Move.magnitude);
+
+        if (!TurnBoat(input.Move))
+            throttle = 0f;
+
+        MoveBoat(throttle);
 
         if (boostTimer > 0f)
         {
@@ -67,29 +71,22 @@ public class BoatController : MonoBehaviour
         }
     }
 
-    private void TurnBoat(Vector2 moveInput)
+    private bool TurnBoat(Vector2 moveInput)
     {
         if (moveInput == Vector2.zero)
-            return;
+            return true;
 
         Vector3 camForward =
-            Vector3.ProjectOnPlane(
-                cameraTransform.forward,
-                Vector3.up
-            ).normalized;
+            Vector3.ProjectOnPlane(cameraTransform.forward, Vector3.up).normalized;
 
         Vector3 camRight =
-            Vector3.ProjectOnPlane(
-                cameraTransform.right,
-                Vector3.up
-            ).normalized;
+            Vector3.ProjectOnPlane(cameraTransform.right, Vector3.up).normalized;
 
         Vector3 direction =
             camForward * moveInput.y +
             camRight * moveInput.x;
 
-        Quaternion targetRotation =
-            Quaternion.LookRotation(-direction);
+        Quaternion targetRotation = Quaternion.LookRotation(-direction);
 
         boatMesh.rotation =
             Quaternion.RotateTowards(
@@ -97,6 +94,9 @@ public class BoatController : MonoBehaviour
                 targetRotation,
                 turnSpeed * Time.deltaTime
             );
+
+        // Mesh faces backwards, so negative dot = boat is facing the input
+        return Vector3.Dot(boatMesh.forward, direction) < 0f;
     }
 
     private void MoveBoat(float throttleInput)

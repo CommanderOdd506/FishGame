@@ -70,7 +70,7 @@ public class FishingManager : MonoBehaviour, ISaveable
             isFishing = true;
             minigame.StartMinigame();
             minigame.Finished += HandleMinigameCompletion;
-
+            AudioManager.instance.PlayOneShot(0);
         }
     }
 

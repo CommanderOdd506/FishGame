@@ -88,6 +88,7 @@ public class SweetSpotHitQTE : MonoBehaviour, IFishingMinigame
         if (InSweetSpot())
         {
             hits++;
+            AudioManager.instance.PlayOneShot(2);
             if (hits >= hitsToWin)
             {
                 EndMinigame(true);

@@ -23,5 +23,6 @@ public class UIHideScreenButton : MonoBehaviour
     void OnButtonClicked()
     {
         UIManager.Instance.GoBack();
+        AudioManager.instance.PlayOneShot(1);
     }
 }

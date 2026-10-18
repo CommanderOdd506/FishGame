@@ -12,7 +12,6 @@ Material:
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
-  - _ALPHAPREMULTIPLY_ON
   - _SURFACE_TYPE_TRANSPARENT
   m_InvalidKeywords: []
   m_LightmapFlags: 4
@@ -24,7 +23,7 @@ Material:
   disabledShaderPasses:
   - MOTIONVECTORS
   - DepthOnly
-  m_LockedProperties: 
+  m_LockedProperties: _WaterColor1
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
@@ -94,7 +93,7 @@ Material:
     - _AlphaClip: 0
     - _AlphaToMask: 0
     - _Blend: 0
-    - _BlendModePreserveSpecular: 1
+    - _BlendModePreserveSpecular: 0
     - _BumpScale: 1
     - _CastShadows: 1
     - _ClearCoatMask: 0
@@ -126,25 +125,25 @@ Material:
     - _Smoothness: 0.5
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
-    - _SrcBlend: 1
+    - _SrcBlend: 5
     - _SrcBlendAlpha: 1
     - _Surface: 1
     - _WaterAlpha: 1
     - _WaterJanky: 0.00005
-    - _WaterWaveyness: 0.000005
+    - _WaterWaveyness: 0.00005
     - _WaveNoise1: 1.83
     - _WaveNoise2: 4.58
     - _WaveScale: 4
     - _WaveScale1: 2.02
     - _WaveScale2: 2.32
     - _WaveSpeed: 0.08
-    - _WaveSpeed1: 1
+    - _WaveSpeed1: 114.5
     - _WaveSpeed2: 1
     - _WorkflowMode: 1
     - _XRMotionVectorsPass: 1
     - _ZTest: 4
     - _ZWrite: 0
-    - _ZWriteControl: 2
+    - _ZWriteControl: 0
     - _test: 1
     - _test2: 1
     - _test3: 0.0005
@@ -158,14 +157,14 @@ Material:
     - _FoamColor1: {r: 0.62944996, g: 0.63080037, b: 0.6509434, a: 1}
     - _FoamColor2: {r: 0.7830189, g: 0.7830189, b: 0.7830189, a: 1}
     - _FoamColor3: {r: 0.5756052, g: 0.57700837, b: 0.6132076, a: 1}
-    - _HighlightColor: {r: 0.25740668, g: 0.5882353, b: 0.59748423, a: 1}
+    - _HighlightColor: {r: 0.22107512, g: 0.4197507, b: 0.6792453, a: 1}
     - _IntersectionColor: {r: 0.69552225, g: 0.8359228, b: 0.8742138, a: 0.27058825}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
     - _WaterColor: {r: 0, g: 0, b: 0, a: 1}
-    - _WaterColor1: {r: 0.34957075, g: 0.56380767, b: 0.63522005, a: 1}
-    - _WaterColor2: {r: 0.31066802, g: 0.8182153, b: 0.8301887, a: 1}
-    - _WaterColor3: {r: 0.33295748, g: 0.5424058, b: 0.57232696, a: 1}
+    - _WaterColor1: {r: 0.3051798, g: 0.4099255, b: 0.509434, a: 1}
+    - _WaterColor2: {r: 0.17942329, g: 0.3378474, b: 0.6037736, a: 1}
+    - _WaterColor3: {r: 0.10030261, g: 0.14267214, b: 0.4339623, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &4143077761610127014

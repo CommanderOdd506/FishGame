@@ -28,7 +28,7 @@ RectTransform:
   m_GameObject: {fileID: 763470751965008356}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.87624013, y: 0.87624013, z: 0.87624013}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6313705969196639627}
@@ -94,6 +94,7 @@ MonoBehaviour:
   nodeXSpacing: 200
   nodeYSpacing: 200
   treeNodePrefab: {fileID: 3720037278081515052, guid: a68387a9eb814bd4fab35913fa929cee, type: 3}
+  intialYStep: 50
   rootTransform: {fileID: 2842321898717715831}
   nodeGroup: {fileID: 6790014769695379006}
   navigateButton: {fileID: 9128526931775331040}
@@ -130,7 +131,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0, y: 98.8999}
+  m_AnchoredPosition: {x: 0, y: 159}
   m_SizeDelta: {x: 160, y: 160}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!225 &6790014769695379006
