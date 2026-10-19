@@ -8,6 +8,7 @@ public class ShopInspectPanel : MonoBehaviour
     public InventoryGridView inventoryGridView;
     public Image inspectImage;
     public TextMeshProUGUI fishName;
+    public TextMeshProUGUI fishPrice;
     public GameObject inspectPanelElements;
 
     private InventorySlot selectedSlot;
@@ -35,6 +36,7 @@ public class ShopInspectPanel : MonoBehaviour
         selectedSlot = inventorySlot;
         inspectImage.sprite = inventorySlot.fish.data.image;
         fishName.text = inventorySlot.fish.data.name;
+        fishPrice.text = inventorySlot.fish.data.price.ToString();
         inspectPanelElements.SetActive(true);
     }
 

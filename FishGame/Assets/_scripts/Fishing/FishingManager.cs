@@ -21,6 +21,7 @@ public class FishingManager : MonoBehaviour, ISaveable
     //Events
     public event Action EnteredHotspot;
     public event Action LeftHotspot;
+    public event Action<FishData> FishCaught;
 
     FishingHotspot currentHotspot;
 
@@ -89,7 +90,9 @@ public class FishingManager : MonoBehaviour, ISaveable
         if (conclusion)
         {
             Debug.Log("Success");
-            inventory.TryAddFish(currentHotspot.fish[UnityEngine.Random.Range(0, currentHotspot.fish.Length)], FishVariant.Normal, 1);
+            FishData fishToAdd = currentHotspot.fish[UnityEngine.Random.Range(0, currentHotspot.fish.Length)];
+            inventory.TryAddFish(fishToAdd, FishVariant.Normal, 1);
+            FishCaught.Invoke(fishToAdd);
         }
         else
         {
