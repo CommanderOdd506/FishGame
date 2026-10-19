@@ -1699,9 +1699,9 @@ MonoBehaviour:
       customPreviewImage: {fileID: 0}
     - name: grass
       settings:
-        brushRadius: 8
-        brushSpacing: 3
-        brushOverlapCheckMode: 0
+        brushRadius: 4.3
+        brushSpacing: 5
+        brushOverlapCheckMode: 2
         brushOverlapDistance: 0.5
         brushOverlapCheckObjects: 1
         brushOverlapCheckLayers:
@@ -1717,8 +1717,8 @@ MonoBehaviour:
         randomizeOrientationZ: 0
         scaleTransformMode: 0
         scaleMode: 0
-        scaleUniformMin: 1
-        scaleUniformMax: 1.5
+        scaleUniformMin: 0.75
+        scaleUniformMax: 1
         scalePerAxisMin: {x: 1, y: 1, z: 1}
         scalePerAxisMax: {x: 1, y: 1, z: 1}
         pinFixedRotation: 0
@@ -2118,7 +2118,7 @@ MonoBehaviour:
       - gameObject: {fileID: 0}
       - gameObject: {fileID: 0}
       selectedSlot: 0
-      selected: 1
+      selected: 0
       colorTag: 0
       customPreviewImage: {fileID: 0}
     - name: box
@@ -2686,7 +2686,7 @@ MonoBehaviour:
     brushes:
     - name: TreePaintMed
       settings:
-        brushRadius: 3.560007
+        brushRadius: 1.5324663
         brushSpacing: 5
         brushOverlapCheckMode: 2
         brushOverlapDistance: 0.5
@@ -2996,12 +2996,12 @@ MonoBehaviour:
       - gameObject: {fileID: 0}
       - gameObject: {fileID: 0}
       selectedSlot: 0
-      selected: 0
+      selected: 1
       colorTag: 0
       customPreviewImage: {fileID: 0}
     - name: TreePaintSmall
       settings:
-        brushRadius: 1.754862
+        brushRadius: 0.93260556
         brushSpacing: 0.5
         brushOverlapCheckMode: 0
         brushOverlapDistance: 0.5
@@ -3626,7 +3626,7 @@ MonoBehaviour:
       - gameObject: {fileID: 0}
       - gameObject: {fileID: 0}
       selectedSlot: 0
-      selected: 1
+      selected: 0
       colorTag: 0
       customPreviewImage: {fileID: 0}
     levelsGamma: 1
@@ -3634,7 +3634,7 @@ MonoBehaviour:
     levelsInWhite: 255
     levelsOutBlack: 0
     levelsOutWhite: 255
-  activeTab: 2
+  activeTab: 4
   paintOnSelected: 0
   paintLayers:
     serializedVersion: 2
