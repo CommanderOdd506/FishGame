@@ -8,6 +8,8 @@ public class QuestsUI : MonoBehaviour, IScreen
 
     [SerializeField] private GameObject questsPanel;
 
+
+
     public void OnShow()
     {
         questsPanel.SetActive(true);

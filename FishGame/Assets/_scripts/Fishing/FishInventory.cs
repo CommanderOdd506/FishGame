@@ -33,7 +33,7 @@ public class FishInventory
         return inventory.ToArray();
     }
 
-    public Fish TryGetFish(FishData fishData, FishVariant variant, int amount)
+    public Fish TryGetFish(FishData fishData, FishVariant variant = FishVariant.Normal, int amount = 1)
     {
         for (int i = 0; i < inventory.Count; i++)
         {
@@ -75,6 +75,12 @@ public class FishInventory
         OnChanged?.Invoke(this);
     }
 
+    public void RemoveFish(FishData fishData, int amount = 1)
+    {
+        Fish fish = TryGetFish(fishData);
+        RemoveFish(fish, amount);
+    }
+
     public void ExpandInventory(int amount = 1)
     {
         inventoryCap += amount;
@@ -93,5 +99,24 @@ public class FishInventory
         inventory.Clear();
         inventory.AddRange(savedFish);
         OnChanged?.Invoke(this);
+    }
+
+    public bool ContainsFish(FishData fishData, FishVariant variant = FishVariant.Normal, int amount = 1)
+    {
+        int totalCount = 0;
+
+        for (int i = 0; i < inventory.Count; i++)
+        {
+            bool sameFish = fishData == inventory[i].data && variant == inventory[i].variant;
+
+            if (sameFish)
+            {
+                totalCount += inventory[i].count;
+
+                if (totalCount >= amount)
+                    return true;
+            }
+        }
+        return false;
     }
 }

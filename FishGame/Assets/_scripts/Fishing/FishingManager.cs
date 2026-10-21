@@ -14,6 +14,10 @@ public class FishingManager : MonoBehaviour, ISaveable
 
     public FishData[] allFishData;
 
+    public FishData[] tier1Fish;
+    public FishData[] tier2Fish;
+    public FishData[] tier3Fish;
+
     [Header("Minigame")]
     public MonoBehaviour mingameObject;
     public IFishingMinigame minigame;
