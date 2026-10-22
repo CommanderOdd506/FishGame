@@ -6,13 +6,15 @@ public class InventoryInspectPanel : MonoBehaviour
     public InventoryGridView inventoryGridView;
     public Image inspectImage;
     public TextMeshProUGUI fishName;
+    public GameObject inspectPanel;
 
     private InventorySlot selectedSlot;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         inventoryGridView.SlotSelected += InspectInventorySlot;
-        inspectImage.gameObject.SetActive(false);
+        inspectPanel.SetActive(false);
     }
 
     // Update is called once per frame
@@ -22,7 +24,7 @@ public class InventoryInspectPanel : MonoBehaviour
 
         if (fish != null)
         {
-            inspectImage.gameObject.SetActive(true);
+            inspectPanel.gameObject.SetActive(true);
             inspectImage.sprite = fish.data.image;
             fishName.text = fish.data.name;
             selectedSlot = inventorySlot;
@@ -36,13 +38,14 @@ public class InventoryInspectPanel : MonoBehaviour
         Fish fish = selectedSlot.fish;
         FishingManager.instance.inventory.RemoveFish(fish, 1);
 
-        //if the fish count is 0, clear the selected slot and hide the inspect panel
-        if (fish.count <= 0)
-        {
-            selectedSlot.fish = null;
-            inspectImage.gameObject.SetActive(false);
-            fishName.text = "";
-            selectedSlot = null;
-        }
+        HideInspectPanel();
+    }
+
+    private void HideInspectPanel()
+    {
+        selectedSlot.fish = null;
+        inspectPanel.gameObject.SetActive(false);
+        fishName.text = "";
+        selectedSlot = null;
     }
 }

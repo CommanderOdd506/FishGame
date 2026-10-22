@@ -9,6 +9,10 @@ public class LicenseManager : MonoBehaviour, ISaveable
     public int basicAmount = 100;
     public int intermediateAmount = 500;
     public int expertAmount = 1000;
+
+    public int basicRepAmount = 20;
+    public int intermediateRepAmount = 200;
+    public int expertRepAmount = 500;
     public LicenseType CurrentLicense => currentLicense;
     public event Action<int> LicenseUpdated;
 
@@ -43,6 +47,24 @@ public class LicenseManager : MonoBehaviour, ISaveable
                 break;
         }
     }
+    public int GetLicenseRepUnlockCost(LicenseType type)
+    {
+        switch (type)
+        {
+            case LicenseType.Basic:
+                return basicRepAmount;
+                break;
+            case LicenseType.Intermediate:
+                return intermediateRepAmount;
+                break;
+            case LicenseType.Expert:
+                return expertRepAmount;
+                break;
+            default:
+                return basicRepAmount;
+                break;
+        }
+    }
 
     public string GetNameByLicense(LicenseType type)
     {
@@ -71,19 +93,19 @@ public class LicenseManager : MonoBehaviour, ISaveable
         if (currentLicense == licenseType) return false;
 
         //basic
-        if ((int)licenseType == 1 && (int)currentLicense < (int)licenseType && PlayerWallet.instance.TrySpend(basicAmount))
+        if ((int)licenseType == 1 && (int)currentLicense < (int)licenseType && PlayerWallet.instance.TrySpend(basicAmount) && PlayerWallet.instance.TrySpendReputation(basicRepAmount))
         {
             UnlockLicense(1);
         }
 
         //intermediate
-        if ((int)licenseType == 2 && (int)currentLicense < (int)licenseType && PlayerWallet.instance.TrySpend(intermediateAmount))
+        if ((int)licenseType == 2 && (int)currentLicense < (int)licenseType && PlayerWallet.instance.TrySpend(intermediateAmount) && PlayerWallet.instance.TrySpendReputation(intermediateRepAmount))
         {
             UnlockLicense(2);
         }
 
         //expert
-        if ((int)licenseType == 3 && (int)currentLicense < (int)licenseType && PlayerWallet.instance.TrySpend(expertAmount))
+        if ((int)licenseType == 3 && (int)currentLicense < (int)licenseType && PlayerWallet.instance.TrySpend(expertAmount) && PlayerWallet.instance.TrySpendReputation(expertRepAmount))
         {
             UnlockLicense(3);
         }

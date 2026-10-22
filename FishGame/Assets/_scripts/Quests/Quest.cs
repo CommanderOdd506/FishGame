@@ -1,7 +1,3 @@
-using NUnit.Framework;
-using UnityEditor.Rendering;
-using UnityEngine;
-
 public class Quest
 {
     public FishData[] requiredFish;
@@ -18,14 +14,19 @@ public class Quest
             if (inventory.ContainsFish(fish)) count++;
         }
 
-        if (count >= requiredCount) return true;
+        if (count >= requiredCount)
+        {
+            RemoveFishFromInventory(inventory);
+            return true;
+        }
+
 
         return false;
     }
 
     private void RemoveFishFromInventory(FishInventory inventory)
     {
-        foreach(FishData fish in requiredFish)
+        foreach (FishData fish in requiredFish)
         {
             inventory.RemoveFish(fish);
         }

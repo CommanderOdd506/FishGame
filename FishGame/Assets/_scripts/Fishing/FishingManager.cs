@@ -175,7 +175,7 @@ public class FishingManager : MonoBehaviour, ISaveable
         GetFishInventory().RestoreFromSave(loadedFish, capToUse);
     }
 
-    FishData FindFishDataById(string fishId)
+    public FishData FindFishDataById(string fishId)
     {
         foreach (FishData fishData in allFishData)
         {

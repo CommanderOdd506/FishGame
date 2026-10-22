@@ -9,6 +9,8 @@ public class SaveData
     public FishSaveEntry[] fishSaveEntries;
     public int fishInventoryCap;
     public int licenseId;
+    public QuestSaveEntry quest1;
+    public QuestSaveEntry quest2;
 }
 
 [System.Serializable]
@@ -17,4 +19,11 @@ public class FishSaveEntry
     public string fishId;
     public FishVariant variant;
     public int count;
+}
+[System.Serializable]
+public class QuestSaveEntry
+{
+    public string[] fishIds;
+    public int reputationReward;
+    public int coinReward;
 }
