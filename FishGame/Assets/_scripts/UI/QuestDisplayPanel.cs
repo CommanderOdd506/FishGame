@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class QuestDisplayPanel : MonoBehaviour
 {
@@ -63,10 +62,10 @@ public class QuestDisplayPanel : MonoBehaviour
         foreach (FishData fish in quest.requiredFish)
         {
             GameObject newFish = Instantiate(fishImagePrefab, imageRoot);
-            Image imageComponent = newFish.GetComponent<Image>();
+            QuestFishUI imageComponent = newFish.GetComponent<QuestFishUI>();
             if (imageComponent != null)
             {
-                imageComponent.sprite = fish.image;
+                imageComponent.fishImage.sprite = fish.image;
             }
             fishList.Add(newFish);
         }
