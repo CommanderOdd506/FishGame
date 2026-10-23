@@ -11,7 +11,14 @@ public class QuestDisplayPanel : MonoBehaviour
     public GameObject fishImagePrefab;
     public RectTransform imageRoot;
 
+    public Transform questPanelUIRoot;
 
+    public GameObject DropPanelPrefab;
+    public Transform dropPanelSpawn;
+
+    private Quest currentQuest;
+
+    public bool afterInitialization;
     List<GameObject> fishList = new List<GameObject>();
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -38,7 +45,10 @@ public class QuestDisplayPanel : MonoBehaviour
 
     public void PressCompletionButton()
     {
-        QuestManager.instance.TryTurnInQuest(QuestPanelNum);
+        if (QuestManager.instance.TryTurnInQuest(QuestPanelNum))
+        {
+
+        }
     }
 
     private void OnDestroy()
@@ -56,6 +66,18 @@ public class QuestDisplayPanel : MonoBehaviour
 
     void UpdatePanel(Quest quest)
     {
+        if (quest == null) return;
+
+        if (quest != currentQuest && afterInitialization)
+        {
+            GameObject dropPanel = Instantiate(DropPanelPrefab, dropPanelSpawn);
+            dropPanel.transform.SetParent(questPanelUIRoot, true);
+            QuestDropDisplayPanel dropDisplayPanel = dropPanel.GetComponent<QuestDropDisplayPanel>();
+            dropDisplayPanel.UpdatePanel(currentQuest);
+
+            AudioManager.instance.PlayOneShot(4);
+        }
+        afterInitialization = true;
         reputationText.text = quest.reputationReward.ToString();
         coinText.text = quest.coinReward.ToString();
         ClearFishObjects();
@@ -69,6 +91,7 @@ public class QuestDisplayPanel : MonoBehaviour
             }
             fishList.Add(newFish);
         }
+        currentQuest = quest;
     }
 
     void ClearFishObjects()

@@ -75,10 +75,19 @@ public class FishInventory
         OnChanged?.Invoke(this);
     }
 
+    Fish FindFish(FishData fishData, FishVariant variant = FishVariant.Normal)
+    {
+        for (int i = 0; i < inventory.Count; i++)
+        {
+            if (inventory[i].data == fishData && inventory[i].variant == variant)
+                return inventory[i];
+        }
+        return null;
+    }
+
     public void RemoveFish(FishData fishData, int amount = 1)
     {
-        Fish fish = TryGetFish(fishData);
-        RemoveFish(fish, amount);
+        RemoveFish(FindFish(fishData), amount);
     }
 
     public void ExpandInventory(int amount = 1)
@@ -119,4 +128,6 @@ public class FishInventory
         }
         return false;
     }
+
+
 }

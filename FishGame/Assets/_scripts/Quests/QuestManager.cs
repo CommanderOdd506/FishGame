@@ -16,6 +16,8 @@ public class QuestManager : MonoBehaviour, ISaveable
 
     public FishData[] testFish;
 
+    public QuestDisplayPanel[] displayPanels;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
@@ -189,6 +191,11 @@ public class QuestManager : MonoBehaviour, ISaveable
     {
         activeQuest1 = LoadQuestFromEntry(saveData.quest1);
         activeQuest2 = LoadQuestFromEntry(saveData.quest2);
+
+        foreach (QuestDisplayPanel displayPanel in displayPanels)
+        {
+            displayPanel.afterInitialization = false;
+        }
 
         // no saved quest (new game, reset, or old save) -> make a fresh one
         if (activeQuest1 == null) MakeNewQuest(1);

@@ -33,4 +33,27 @@ public class DebugMenu : MonoBehaviour
     {
         FishingManager.instance.AddFish(amount);
     }
+
+    public void AddTier1Fish(int amount)
+    {
+        FishData data = FishingManager.instance.tier1Fish[UnityEngine.Random.Range(0, FishingManager.instance.tier1Fish.Length)];
+
+        FishingManager.instance.AddFish(amount, data);
+    }
+
+    public void AddTier2Fish(int amount)
+    {
+
+
+        FishData data = FishingManager.instance.tier2Fish[UnityEngine.Random.Range(0, FishingManager.instance.tier2Fish.Length)];
+
+        FishingManager.instance.AddFish(amount, data);
+    }
+
+    public void AddTier3Fish(int amount)
+    {
+        FishData data = FishingManager.instance.tier3Fish[UnityEngine.Random.Range(0, FishingManager.instance.tier3Fish.Length)];
+
+        FishingManager.instance.AddFish(amount, data);
+    }
 }

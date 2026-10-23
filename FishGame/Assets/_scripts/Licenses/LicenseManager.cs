@@ -93,20 +93,23 @@ public class LicenseManager : MonoBehaviour, ISaveable
         if (currentLicense == licenseType) return false;
 
         //basic
-        if ((int)licenseType == 1 && (int)currentLicense < (int)licenseType && PlayerWallet.instance.TrySpend(basicAmount) && PlayerWallet.instance.TrySpendReputation(basicRepAmount))
+        if ((int)licenseType == 1 && (int)currentLicense < (int)licenseType && PlayerWallet.instance.CanAfford(basicAmount) && PlayerWallet.instance.CanAffordReputation(basicRepAmount))
         {
             UnlockLicense(1);
+            PlayerWallet.instance.TrySpend(basicAmount);
         }
 
         //intermediate
-        if ((int)licenseType == 2 && (int)currentLicense < (int)licenseType && PlayerWallet.instance.TrySpend(intermediateAmount) && PlayerWallet.instance.TrySpendReputation(intermediateRepAmount))
+        if ((int)licenseType == 2 && (int)currentLicense < (int)licenseType && PlayerWallet.instance.CanAfford(intermediateAmount) && PlayerWallet.instance.CanAffordReputation(intermediateRepAmount))
         {
+            PlayerWallet.instance.TrySpend(intermediateAmount);
             UnlockLicense(2);
         }
 
         //expert
-        if ((int)licenseType == 3 && (int)currentLicense < (int)licenseType && PlayerWallet.instance.TrySpend(expertAmount) && PlayerWallet.instance.TrySpendReputation(expertRepAmount))
+        if ((int)licenseType == 3 && (int)currentLicense < (int)licenseType && PlayerWallet.instance.CanAfford(expertAmount) && PlayerWallet.instance.CanAffordReputation(expertRepAmount))
         {
+            PlayerWallet.instance.TrySpend(expertAmount);
             UnlockLicense(3);
         }
 

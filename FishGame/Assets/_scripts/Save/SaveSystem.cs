@@ -8,6 +8,12 @@ public class SaveSystem : MonoBehaviour
     private string savePath;
 
     private ISaveable[] saveables;
+
+    // Minimum seconds between saves
+    public float minSaveInterval = 1f;
+    private float lastSaveTime = float.NegativeInfinity;
+    private bool savePending;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
@@ -30,6 +36,15 @@ public class SaveSystem : MonoBehaviour
 
         Debug.Log("Saveables found: " + saveables.Length);
         foreach (var saveable in saveables) Debug.Log(" - " + saveable.GetType().Name);
+    }
+
+    void Update()
+    {
+        // Run a throttled save once the interval has passed
+        if (savePending && TimeSinceLastSave() >= minSaveInterval)
+        {
+            WriteSave();
+        }
     }
 
     public void SaveGameData(SaveData data)
@@ -88,6 +103,7 @@ public class SaveSystem : MonoBehaviour
     public void ResetGame()
     {
         DeleteSave();
+        savePending = false;
         SaveData fresh = new SaveData();
 
         //push default values when clearing save
@@ -104,8 +120,28 @@ public class SaveSystem : MonoBehaviour
         }
     }
 
+    // Saves now, or queues one save if called too soon after the last
     [ContextMenu("Save")]
     public void SaveGame()
+    {
+        if (TimeSinceLastSave() < minSaveInterval)
+        {
+            savePending = true;
+            return;
+        }
+
+        WriteSave();
+    }
+
+    // Saves immediately unless we just saved and nothing is queued
+    public void FlushSave()
+    {
+        if (!savePending && TimeSinceLastSave() < minSaveInterval) return;
+
+        WriteSave();
+    }
+
+    private void WriteSave()
     {
         SaveData data = new SaveData();
 
@@ -114,6 +150,14 @@ public class SaveSystem : MonoBehaviour
             item.Save(data);
         }
         SaveGameData(data);
+
+        lastSaveTime = Time.realtimeSinceStartup;
+        savePending = false;
+    }
+
+    private float TimeSinceLastSave()
+    {
+        return Time.realtimeSinceStartup - lastSaveTime;
     }
 
     //Save Events
@@ -122,12 +166,12 @@ public class SaveSystem : MonoBehaviour
     {
         if (pause)
         {
-            SaveGame();
+            FlushSave();
         }
     }
 
     public void OnApplicationQuit()
     {
-        SaveGame();
+        FlushSave();
     }
 }
