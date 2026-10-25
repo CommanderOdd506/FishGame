@@ -16,4 +16,4 @@ MonoBehaviour:
   name: Pondering Perch
   price: 35
   stackAmount: 2
-  image: {fileID: 21300000, guid: 22f7ef24975d433479f208843af74675, type: 3}
+  image: {fileID: 21300000, guid: 6a53ddb9124e36a46b80f4b3c46ff8ea, type: 3}

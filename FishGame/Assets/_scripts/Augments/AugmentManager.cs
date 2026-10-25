@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class AugmentManager : MonoBehaviour,ISaveable
+public class AugmentManager : MonoBehaviour, ISaveable
 {
     public static AugmentManager Instance;
 
@@ -54,7 +54,7 @@ public class AugmentManager : MonoBehaviour,ISaveable
     //id helper
     public bool TryUnlockAugment(string augmentId)
     {
-        foreach(AugmentBehaviour augment in augmentBehaviours)
+        foreach (AugmentBehaviour augment in augmentBehaviours)
         {
             if (augmentId == augment.data.id)
             {
@@ -133,15 +133,15 @@ public class AugmentManager : MonoBehaviour,ISaveable
     {
         AugmentSaveEntry[] augmentEntries = new AugmentSaveEntry[augmentBehaviours.Length];
         int i = 0;
-        foreach (AugmentBehaviour augmentBehaviour in augmentBehavioursDict.Values) 
-        { 
+        foreach (AugmentBehaviour augmentBehaviour in augmentBehavioursDict.Values)
+        {
             AugmentSaveEntry saveEntry = new AugmentSaveEntry();
             saveEntry.augmentId = augmentBehaviour.data.id;
             saveEntry.isUnlocked = augmentBehaviour.isUnlocked;
 
             //upgrades
 
-            foreach(KeyValuePair<StatKey, int> pair  in augmentBehaviour.upgrades)
+            foreach (KeyValuePair<StatKey, int> pair in augmentBehaviour.upgrades)
             {
                 UpgradeSaveEntry upgradeSaveEntry = new UpgradeSaveEntry(pair.Key, pair.Value);
                 saveEntry.upgrades.Add(upgradeSaveEntry);
@@ -224,5 +224,43 @@ public class AugmentManager : MonoBehaviour,ISaveable
                 return augmentBehaviour;
         }
         return null;
+    }
+
+    public void DebugUnlockAllAugments()
+    {
+        foreach (AugmentData augmentData in augmentBehavioursDict.Keys)
+        {
+            UnlockWithoutCost(augmentData);
+        }
+    }
+    public void DebugUnlockEverything()
+    {
+        DebugUnlockAllAugments();
+
+        foreach (AugmentData augmentData in augmentBehavioursDict.Keys)
+        {
+            UnlockAllUpgradesFor(augmentData);
+        }
+    }
+
+    // Sets every upgrade on this augment to its max level, skipping ones already maxed
+    void UnlockAllUpgradesFor(AugmentData augmentData)
+    {
+        AugmentBehaviour augmentBehaviour = augmentBehavioursDict[augmentData];
+
+        foreach (Upgrade upgrade in augmentData.upgrades)
+        {
+            if (upgrade.levelEntries == null) continue;
+
+            int maxLevel = upgrade.levelEntries.Length;
+            int currentLevel = GetUnlockedLevel(augmentData, upgrade.key);
+
+            bool alreadyMaxed = currentLevel >= maxLevel;
+            if (alreadyMaxed) continue;
+
+            augmentBehaviour.UnlockUpgrade(upgrade.key, maxLevel);
+            unlockedLevels[(augmentData, upgrade.key)] = maxLevel;
+            OnUpgradeUnlocked?.Invoke(augmentData, upgrade.key, maxLevel);
+        }
     }
 }

@@ -29,6 +29,11 @@ public class DebugMenu : MonoBehaviour
         playerWallet.ChangeCoins(amount);
     }
 
+    public void ChangeReputation(int amount)
+    {
+        playerWallet.ChangeReputation(amount);
+    }
+
     public void ChangeFish(int amount)
     {
         FishingManager.instance.AddFish(amount);
@@ -55,5 +60,15 @@ public class DebugMenu : MonoBehaviour
         FishData data = FishingManager.instance.tier3Fish[UnityEngine.Random.Range(0, FishingManager.instance.tier3Fish.Length)];
 
         FishingManager.instance.AddFish(amount, data);
+    }
+
+    public void UnlockAllAugments()
+    {
+        AugmentManager.Instance.DebugUnlockAllAugments();
+    }
+
+    public void UnlockFullUpgrades()
+    {
+        AugmentManager.Instance.DebugUnlockEverything();
     }
 }
