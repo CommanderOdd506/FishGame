@@ -1,7 +1,6 @@
-
+using System.Collections;
 using TMPro;
 using UnityEngine;
-using System.Collections;
 
 public class ReputationCounterUI : MonoBehaviour
 {
@@ -13,6 +12,8 @@ public class ReputationCounterUI : MonoBehaviour
     [Header("Count-Up Animation")]
     public float baseCountSpeed = 10f;
     public float maxCountSpeed = 50f;
+    [Tooltip("Longest a count animation can take (seconds). Large changes speed up to finish within this.")]
+    public float maxCountDuration = 2f;
 
     [Header("Gain Notification")]
     public float gainFadeDuration = 1.5f;
@@ -117,7 +118,7 @@ public class ReputationCounterUI : MonoBehaviour
         isInitializing = false;
     }
 
-    
+
     private void UpdateCounter(int newTotal)
     {
         if (isInitializing)
@@ -157,9 +158,17 @@ public class ReputationCounterUI : MonoBehaviour
 
         float speedTier = Mathf.Ceil(remainingDistance / 10f);
 
-        currentCountSpeed = remainingDistance > 0f
+        //Original tiered speed - keeps small changes feeling the same
+        float tieredSpeed = remainingDistance > 0f
             ? Mathf.Min(speedTier * baseCountSpeed, maxCountSpeed)
             : 0f;
+
+        //Speed needed to finish within maxCountDuration - takes over for big changes
+        float durationCappedSpeed = maxCountDuration > 0f
+            ? remainingDistance / maxCountDuration
+            : 0f;
+
+        currentCountSpeed = Mathf.Max(tieredSpeed, durationCappedSpeed);
 
         //Refresh the notification with the cumulative gain
         if (totalGained > 0)

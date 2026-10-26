@@ -1,7 +1,5 @@
-
 using TMPro;
 using UnityEngine;
-using System.Collections;
 
 public class CoinCounterUI : MonoBehaviour
 {
@@ -13,6 +11,8 @@ public class CoinCounterUI : MonoBehaviour
     [Header("Count-Up / Count-Down Animation")]
     public float baseCountSpeed = 10f;
     public float maxCountSpeed = 50f;
+    [Tooltip("Longest a count animation can take (seconds). Large changes speed up to finish within this.")]
+    public float maxCountDuration = 2f;
 
     [Header("Gain / Spend Notification")]
     public float gainFadeDuration = 1.5f;
@@ -125,21 +125,21 @@ public class CoinCounterUI : MonoBehaviour
         if (wallet == null)
             return;
 
-         //Snap the UI directly to the actual balance
+        //Snap the UI directly to the actual balance
         displayedCoins = wallet.CoinAmount;
         targetCoins = wallet.CoinAmount;
         lastWalletAmount = wallet.CoinAmount;
         currentCountSpeed = 0f;
 
-     if (counterText != null)
-         counterText.text = wallet.CoinAmount.ToString();
+        if (counterText != null)
+            counterText.text = wallet.CoinAmount.ToString();
 
         //Hide any leftover transaction notification
         gainTimer = 0f;
         SetGainAlpha(0f);
     }
 
-    
+
     private void UpdateCounter(int newTotal)
     {
         if (isInitializing)
@@ -172,9 +172,17 @@ public class CoinCounterUI : MonoBehaviour
         float remainingDistance = Mathf.Abs(targetCoins - displayedCoins);
         float speedTier = Mathf.Ceil(remainingDistance / 10f);
 
-        currentCountSpeed = remainingDistance > 0f
+        //Original tiered speed - keeps small changes feeling the same
+        float tieredSpeed = remainingDistance > 0f
             ? Mathf.Min(speedTier * baseCountSpeed, maxCountSpeed)
             : 0f;
+
+        //Speed needed to finish within maxCountDuration - takes over for big changes
+        float durationCappedSpeed = maxCountDuration > 0f
+            ? remainingDistance / maxCountDuration
+            : 0f;
+
+        currentCountSpeed = Mathf.Max(tieredSpeed, durationCappedSpeed);
 
         //Refresh the notification with the cumulative change
         if (totalChange != 0)
