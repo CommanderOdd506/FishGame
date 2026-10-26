@@ -1,6 +1,6 @@
 using System;
 
-public enum StatKey { BoostSpeed, BoostDuration, BoostCooldown, RadarRange, InventorySize }
+public enum StatKey { BoostSpeed, BoostDuration, BoostCooldown, RadarRange, InventorySize, BoatEngine, BoatHull }
 
 [Serializable]
 public class Upgrade
