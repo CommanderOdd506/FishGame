@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Boat Augment
   m_EditorClassIdentifier: Assembly-CSharp::AugmentData
   id: boat
-  name: Boat
+  name: Boat Upgrades
   description: 
-  cost: 10
+  cost: 100
   type: 1
   upgrades:
   - key: 4

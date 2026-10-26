@@ -125,5 +125,6 @@ public class BoatAugment : AugmentBehaviour
         base.ResetToDefaults();
         SetBoat(0);
         SetEngine(-1);
+        boatController.SetStandardMoveSpeed(boatController.StartMoveSpeed);
     }
 }

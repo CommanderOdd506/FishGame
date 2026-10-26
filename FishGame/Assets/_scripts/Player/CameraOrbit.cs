@@ -4,7 +4,8 @@ using UnityEngine;
 // Rotates the camera pivot using input.Look to orbit the camera around the boat.
 public class CameraOrbit : MonoBehaviour
 {
-    [SerializeField] private Transform cameraPivot;
+    public static CameraOrbit instance;
+    [SerializeField] public Transform cameraPivot;
     [SerializeField] private float sensitivity = 1f;
 
     private IInputSource inputSource;
@@ -13,6 +14,15 @@ public class CameraOrbit : MonoBehaviour
 
     private void Awake()
     {
+
+        if (instance == null)
+        {
+            instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
         inputSource = GetComponent<IInputSource>();
 
         // Start from however the pivot is rotated in the scene so it doesn't snap

@@ -19,6 +19,7 @@ public class BoatController : MonoBehaviour
     private Rigidbody body;
 
     private float currentSpeed;
+    private float startMoveSpeed = 3;
     private float startingYPosition;
 
     private float moveSpeedMultiplier;
@@ -35,10 +36,12 @@ public class BoatController : MonoBehaviour
     public Vector3 TravelRight => -boatMesh.right;
 
     public float StandardMoveSpeed => standardMoveSpeed;
+    public float StartMoveSpeed => startMoveSpeed;
     public float VFXReferenceSpeed => vfxReferenceSpeed;
 
     private void Awake()
     {
+        startMoveSpeed = standardMoveSpeed;
         inputSource = GetComponent<IInputSource>();
         body = GetComponent<Rigidbody>();
         startingYPosition = transform.position.y;
