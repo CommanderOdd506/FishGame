@@ -5,6 +5,10 @@ public class BoatAugment : AugmentBehaviour
     private FishInventory inventory;
 
     public GameObject[] boats;
+
+    public GameObject[] dualEngines;
+    public GameObject[] medEngines;
+    public GameObject[] rocketEngines;
     private FishInventory Inventory
     {
         get
@@ -18,6 +22,7 @@ public class BoatAugment : AugmentBehaviour
     private void Awake()
     {
         SetBoat(0);
+        SetEngine(-1);
     }
 
     public override void Unlock()
@@ -52,7 +57,7 @@ public class BoatAugment : AugmentBehaviour
 
         if (upgrade != null && key == StatKey.BoatEngine)
         {
-            SetBoat(level);
+            SetEngine(level);
             Debug.Log($"Upgrade {key} unlocked at level {level}");
         }
         else
@@ -68,6 +73,26 @@ public class BoatAugment : AugmentBehaviour
             boat.SetActive(false);
         }
 
+        boats[index].SetActive(true);
+    }
+
+    private void SetEngine(int index)
+    {
+
+        foreach (var boat in boats)
+        {
+            boat.SetActive(false);
+        }
+
+        if (index == -1) return;
+
+        switch (index)
+        {
+            case -1:
+                return;
+            case 0:
+                break;
+        }
         boats[index].SetActive(true);
     }
 }
