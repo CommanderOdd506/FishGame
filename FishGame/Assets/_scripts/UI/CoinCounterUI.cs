@@ -26,6 +26,7 @@ public class CoinCounterUI : MonoBehaviour
     private bool isInitializing = true;
     private float gainTimer;
     private Color notificationColor;
+    private int animationStartAmount;
 
     private void Awake()
     {
@@ -48,6 +49,7 @@ public class CoinCounterUI : MonoBehaviour
         displayedCoins = wallet.CoinAmount;
         targetCoins = wallet.CoinAmount;
         lastWalletAmount = wallet.CoinAmount;
+        animationStartAmount = wallet.CoinAmount;
         currentCountSpeed = 0f;
         isInitializing = true;
 
@@ -109,6 +111,7 @@ public class CoinCounterUI : MonoBehaviour
             displayedCoins = wallet.CoinAmount;
             targetCoins = wallet.CoinAmount;
             lastWalletAmount = wallet.CoinAmount;
+            animationStartAmount = wallet.CoinAmount;
 
             if (counterText != null)
                 counterText.text = wallet.CoinAmount.ToString();
@@ -136,6 +139,7 @@ public class CoinCounterUI : MonoBehaviour
         SetGainAlpha(0f);
     }
 
+    
     private void UpdateCounter(int newTotal)
     {
         if (isInitializing)
@@ -143,33 +147,40 @@ public class CoinCounterUI : MonoBehaviour
             displayedCoins = newTotal;
             targetCoins = newTotal;
             lastWalletAmount = newTotal;
+            animationStartAmount = newTotal;
 
             if (counterText != null)
                 counterText.text = newTotal.ToString();
 
             return;
         }
-        
-        int difference = newTotal - lastWalletAmount;
+
+        //Check whether the previous counting animation is still running
+        bool wasAnimating = !Mathf.Approximately(displayedCoins, targetCoins);
+
+        //If the previous animation finished, begin a new transaction sequence
+        if (!wasAnimating)
+            animationStartAmount = lastWalletAmount;
 
         lastWalletAmount = newTotal;
         targetCoins = newTotal;
 
-        //Ignore notifications if the balance did not change
-        if (difference == 0)
-            return;
+        // Total net change since this counting sequence began
+        int totalChange = newTotal - animationStartAmount;
 
-        //Calculate speed from the size of the transaction
-        int transactionAmount = Mathf.Abs(difference);
-        float speedTier = Mathf.Ceil(transactionAmount / 10f);
+        //Recalculate speed based on the distance to the latest target
+        float remainingDistance = Mathf.Abs(targetCoins - displayedCoins);
+        float speedTier = Mathf.Ceil(remainingDistance / 10f);
 
-        currentCountSpeed = Mathf.Min(
-            speedTier * baseCountSpeed,
-            maxCountSpeed
-        );
+        currentCountSpeed = remainingDistance > 0f
+            ? Mathf.Min(speedTier * baseCountSpeed, maxCountSpeed)
+            : 0f;
 
-        ShowTransactionNotification(difference);
+        //Refresh the notification with the cumulative change
+        if (totalChange != 0)
+            ShowTransactionNotification(totalChange);
     }
+
 
     private void ShowTransactionNotification(int difference)
     {
