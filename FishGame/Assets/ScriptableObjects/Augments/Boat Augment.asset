@@ -29,6 +29,24 @@ MonoBehaviour:
     - statValue: 14
       cost: 100
     - statValue: 17
-      cost: 1000
+      cost: 500
     - statValue: 20
-      cost: 1000
+      cost: 800
+  - key: 6
+    statName: Hull
+    description: 
+    levelEntries:
+    - statValue: 0
+      cost: 300
+    - statValue: 0
+      cost: 600
+  - key: 5
+    statName: Engine
+    description: 
+    levelEntries:
+    - statValue: 5
+      cost: 150
+    - statValue: 6.5
+      cost: 300
+    - statValue: 8
+      cost: 500

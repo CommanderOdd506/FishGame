@@ -9,6 +9,8 @@ public class BoatAugment : AugmentBehaviour
     public GameObject[] dualEngines;
     public GameObject[] medEngines;
     public GameObject[] rocketEngines;
+
+    public BoatController boatController;
     private FishInventory Inventory
     {
         get
@@ -21,8 +23,7 @@ public class BoatAugment : AugmentBehaviour
 
     private void Awake()
     {
-        SetBoat(0);
-        SetEngine(-1);
+        ResetToDefaults();
     }
 
     public override void Unlock()
@@ -58,6 +59,8 @@ public class BoatAugment : AugmentBehaviour
         if (upgrade != null && key == StatKey.BoatEngine)
         {
             SetEngine(level);
+            boatController.SetStandardMoveSpeed(upgrade.levelEntries[level - 1].statValue);
+            Debug.Log(upgrade.levelEntries[level - 1].statValue);
             Debug.Log($"Upgrade {key} unlocked at level {level}");
         }
         else
@@ -78,21 +81,49 @@ public class BoatAugment : AugmentBehaviour
 
     private void SetEngine(int index)
     {
-
-        foreach (var boat in boats)
+        index -= 1;
+        foreach (var engine in dualEngines)
         {
-            boat.SetActive(false);
+            engine.SetActive(false);
         }
-
-        if (index == -1) return;
+        foreach (var engine in medEngines)
+        {
+            engine.SetActive(false);
+        }
+        foreach (var engine in rocketEngines)
+        {
+            engine.SetActive(false);
+        }
 
         switch (index)
         {
             case -1:
                 return;
             case 0:
+                foreach (var engine in dualEngines)
+                {
+                    engine.SetActive(true);
+                }
+                break;
+            case 1:
+                foreach (var engine in medEngines)
+                {
+                    engine.SetActive(true);
+                }
+                break;
+            case 2:
+                foreach (var engine in rocketEngines)
+                {
+                    engine.SetActive(true);
+                }
                 break;
         }
-        boats[index].SetActive(true);
+    }
+
+    public override void ResetToDefaults()
+    {
+        base.ResetToDefaults();
+        SetBoat(0);
+        SetEngine(-1);
     }
 }

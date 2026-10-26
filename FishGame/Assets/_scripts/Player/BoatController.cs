@@ -34,6 +34,7 @@ public class BoatController : MonoBehaviour
     public Vector3 TravelBackward => boatMesh.forward;
     public Vector3 TravelRight => -boatMesh.right;
 
+    public float StandardMoveSpeed => standardMoveSpeed;
     public float VFXReferenceSpeed => vfxReferenceSpeed;
 
     private void Awake()
@@ -71,6 +72,18 @@ public class BoatController : MonoBehaviour
         }
     }
 
+    public void SetStandardMoveSpeed(float newStandardSpeed)
+    {
+        standardMoveSpeed = newStandardSpeed;
+
+        // Only apply right away if we're not mid-boost
+        bool isBoosting = boostTimer > 0f;
+        if (!isBoosting)
+        {
+            moveSpeedMultiplier = standardMoveSpeed;
+        }
+    }
+
     private bool TurnBoat(Vector2 moveInput)
     {
         if (moveInput == Vector2.zero)
@@ -88,8 +101,7 @@ public class BoatController : MonoBehaviour
 
         Quaternion targetRotation = Quaternion.LookRotation(-direction);
 
-        boatMesh.rotation =
-            Quaternion.RotateTowards(
+        boatMesh.rotation = Quaternion.RotateTowards(
                 boatMesh.rotation,
                 targetRotation,
                 turnSpeed * Time.deltaTime
@@ -101,32 +113,15 @@ public class BoatController : MonoBehaviour
 
     private void MoveBoat(float throttleInput)
     {
-        float targetSpeed =
-            throttleInput * moveSpeedMultiplier;
+        float targetSpeed = throttleInput * moveSpeedMultiplier;
 
-        currentSpeed =
-            Mathf.MoveTowards(
-                currentSpeed,
-                targetSpeed,
-                acceleration * Time.deltaTime
-            );
+        currentSpeed = Mathf.MoveTowards(currentSpeed, targetSpeed, acceleration * Time.deltaTime);
 
-        currentSpeed =
-            Mathf.Clamp(
-                currentSpeed,
-                -maxSpeed,
-                maxSpeed
-            );
+        currentSpeed = Mathf.Clamp(currentSpeed, -maxSpeed, maxSpeed);
 
-        body.linearVelocity =
-            -boatMesh.forward * currentSpeed;
+        body.linearVelocity = -boatMesh.forward * currentSpeed;
 
-        transform.position =
-            new Vector3(
-                transform.position.x,
-                startingYPosition,
-                transform.position.z
-            );
+        transform.position = new Vector3(transform.position.x, startingYPosition, transform.position.z);
     }
 
     public void ActivateBoost(
