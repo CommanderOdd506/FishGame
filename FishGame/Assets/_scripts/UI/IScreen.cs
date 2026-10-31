@@ -10,7 +10,8 @@ public enum ScreenID
     Licenses = 4,
     Quests = 5,
     Dev = 6,
-    Settings = 7
+    Settings = 7,
+    Beastiary = 8
 }
 
 public interface IScreen
