@@ -15,36 +15,36 @@ MonoBehaviour:
   id: dash
   name: Dash
   description: 
-  cost: 10
+  cost: 20
   type: 0
   upgrades:
   - key: 0
     statName: Speed
-    description: 
+    description: Enables the boat's boost! Useful for getting around.
     levelEntries:
     - statValue: 20
-      cost: 10
-    - statValue: 30
       cost: 20
-    - statValue: 40
+    - statValue: 30
       cost: 40
     - statValue: 40
-      cost: 40
+      cost: 60
+    - statValue: 50
+      cost: 100
   - key: 1
     statName: Duration
-    description: 
+    description: Increases the length of each boost.
     levelEntries:
     - statValue: 1.2
-      cost: 10
-    - statValue: 2
-      cost: 10
+      cost: 20
+    - statValue: 1.4
+      cost: 40
   - key: 2
-    statName: Cool
-    description: 
+    statName: Rate
+    description: Boost more often!
     levelEntries:
     - statValue: 4
-      cost: 10
-    - statValue: 3.5
       cost: 20
     - statValue: 3
-      cost: 50
+      cost: 60
+    - statValue: 2
+      cost: 100

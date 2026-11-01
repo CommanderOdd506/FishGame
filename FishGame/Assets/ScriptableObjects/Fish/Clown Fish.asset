@@ -15,7 +15,7 @@ MonoBehaviour:
   id: clown
   name: Clown Fish
   description: What do you call a clown in space? Jeff Bozo.
-  tier: 1
-  price: 10
+  tier: 2
+  price: 42
   stackAmount: 4
   image: {fileID: 21300000, guid: 99af741d88d4c704b898f1e03022ff18, type: 3}

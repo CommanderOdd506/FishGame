@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishData
   id: jelly
   name: Jelly Fish
-  description: Everything is better with Jelly.
+  description: Jiggles uncontrollably. Has a sour face. Maybe it's envious of you?
   tier: 3
-  price: 45
+  price: 64
   stackAmount: 4
   image: {fileID: 21300000, guid: 0082d8bcc4a48ac499e0cfdcaf505036, type: 3}

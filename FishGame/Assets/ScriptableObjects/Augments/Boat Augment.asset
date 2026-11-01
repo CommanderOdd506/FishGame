@@ -15,38 +15,34 @@ MonoBehaviour:
   id: boat
   name: Boat Upgrades
   description: 
-  cost: 100
+  cost: 1
   type: 1
   upgrades:
   - key: 4
-    statName: Size
-    description: 
+    statName: Inv. Size
+    description: Increases Player Inventory. Useful for extending fishing ventures.
     levelEntries:
     - statValue: 8
-      cost: 20
-    - statValue: 11
-      cost: 50
-    - statValue: 14
       cost: 100
-    - statValue: 17
-      cost: 500
-    - statValue: 20
-      cost: 800
+    - statValue: 12
+      cost: 312
+    - statValue: 16
+      cost: 424
   - key: 6
     statName: Hull
-    description: 
+    description: Visual Upgrades.
     levelEntries:
     - statValue: 0
-      cost: 300
+      cost: 200
     - statValue: 0
-      cost: 600
+      cost: 300
   - key: 5
     statName: Engine
-    description: 
+    description: Increases base movement speed
     levelEntries:
     - statValue: 5
-      cost: 150
+      cost: 100
     - statValue: 6.5
-      cost: 300
+      cost: 200
     - statValue: 8
-      cost: 500
+      cost: 300

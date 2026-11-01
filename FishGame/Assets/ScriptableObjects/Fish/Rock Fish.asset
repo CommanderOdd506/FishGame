@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishData
   id: rock
   name: Rock Fish
-  description: Lead Singer of the band Fish Fight Back
+  description: Lead Vocalist of Fish Fight Back. This fish is terrified of paper.
   tier: 2
-  price: 25
+  price: 40
   stackAmount: 3
   image: {fileID: 21300000, guid: 837f241059a5e3545b5e6c2a6ef81d7e, type: 3}

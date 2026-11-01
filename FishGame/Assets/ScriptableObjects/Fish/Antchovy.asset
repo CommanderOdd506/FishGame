@@ -15,7 +15,7 @@ MonoBehaviour:
   id: antchovy
   name: Antchovy
   description: One fish, two fish, ten thousand fish.
-  tier: 3
-  price: 40
-  stackAmount: 5
+  tier: 1
+  price: 20
+  stackAmount: 6
   image: {fileID: 21300000, guid: 42e012402b505af4592d7d07c605ccab, type: 3}
