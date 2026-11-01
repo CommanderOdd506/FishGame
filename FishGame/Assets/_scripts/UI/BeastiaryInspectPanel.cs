@@ -38,7 +38,7 @@ public class BeastiaryInspectPanel : MonoBehaviour
             inspectImage.gameObject.SetActive(true);
             fishName.text = fish.data.name;
             fishPrice.text = fish.data.price.ToString();
-            fishZone.text = "Zone " + fish.data.tier;
+            fishZone.text = "Tier " + fish.data.tier;
             fishDescription.text = "\"" + fish.data.description + "\"";
         }
         else
@@ -46,7 +46,7 @@ public class BeastiaryInspectPanel : MonoBehaviour
             inspectImage.gameObject.SetActive(false);
             fishName.text = "???";
             fishPrice.text = "???";
-            fishZone.text = "Zone " + fish.data.tier; // hint where to find it
+            fishZone.text = "Tier " + fish.data.tier; // hint where to find it
             fishDescription.text = "Not yet discovered.";
         }
     }

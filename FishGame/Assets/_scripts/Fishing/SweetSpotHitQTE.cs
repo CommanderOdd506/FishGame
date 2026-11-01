@@ -74,6 +74,11 @@ public class SweetSpotHitQTE : MonoBehaviour, IFishingMinigame
     {
         goldenSweetSpotWidth = width;
     }
+
+    public void SetGoldenSweetSpotActive(bool active)
+    {
+        goldenSweetSpot.gameObject.SetActive(active);
+    }
     bool InSweetSpot()
     {
         float reticleLeft = reticle.localPosition.x + reticle.rect.xMin;
@@ -123,6 +128,7 @@ public class SweetSpotHitQTE : MonoBehaviour, IFishingMinigame
 
         float totalAreaSize = leftAreaSize + rightAreaSize;
 
+        /*
         // no room on either side, skip the golden spot this round
         if (totalAreaSize <= 0f)
         {
@@ -131,7 +137,7 @@ public class SweetSpotHitQTE : MonoBehaviour, IFishingMinigame
         }
 
         goldenSweetSpot.gameObject.SetActive(true);
-
+        */
         // pick a spot across both areas so bigger areas get picked more often
         float randomPoint = UnityEngine.Random.Range(0f, totalAreaSize);
         float goldenSweetSpotPosition;

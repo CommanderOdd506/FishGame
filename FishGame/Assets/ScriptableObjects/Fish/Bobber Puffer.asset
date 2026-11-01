@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishData
   id: puffer
   name: Bobber Puffer
+  description: It's defence strategy could use a little work.
+  tier: 2
   price: 20
   stackAmount: 4
   image: {fileID: 21300000, guid: e418b32f3244d8f43bb5b9aa7f1c17c2, type: 3}

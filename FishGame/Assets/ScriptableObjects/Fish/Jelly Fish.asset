@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 967a2efd902c44443baef4ac565f3fb9, type: 3}
+  m_Name: Jelly Fish
+  m_EditorClassIdentifier: Assembly-CSharp::FishData
+  id: jelly
+  name: Jelly Fish
+  description: Everything is better with Jelly.
+  tier: 3
+  price: 45
+  stackAmount: 4
+  image: {fileID: 21300000, guid: 0082d8bcc4a48ac499e0cfdcaf505036, type: 3}
