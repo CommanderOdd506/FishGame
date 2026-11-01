@@ -26,7 +26,7 @@ MonoBehaviour:
       cost: 100
     - statValue: 12
       cost: 312
-    - statValue: 16
+    - statValue: 15
       cost: 424
   - key: 6
     statName: Hull

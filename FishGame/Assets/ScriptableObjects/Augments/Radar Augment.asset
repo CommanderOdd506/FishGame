@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Radar Augment
   m_EditorClassIdentifier: Assembly-CSharp::AugmentData
   id: radar
-  name: Radar
+  name: Sonar
   description: 
   cost: 100
   type: 0

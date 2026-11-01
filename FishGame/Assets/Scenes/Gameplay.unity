@@ -17963,15 +17963,15 @@ MonoBehaviour:
   inputObject: {fileID: 2119669747}
   defaultInventoryCap: 5
   allFishData:
-  - {fileID: 11400000, guid: a029ec5acb58a374b981362020a670e7, type: 2}
-  - {fileID: 11400000, guid: 75f6b4a8d291b6a4db0516ac09439377, type: 2}
+  - {fileID: 11400000, guid: 480b2b66908fd6a40bc0066aac42eb3e, type: 2}
+  - {fileID: 11400000, guid: 06bfbaeb01ae7514b9161d6bfbfae969, type: 2}
   - {fileID: 11400000, guid: 51f27e7f5bc360a4c9cab7517e4af7d4, type: 2}
   - {fileID: 11400000, guid: 0b085d0054ad43d4da848119fecbc892, type: 2}
+  - {fileID: 11400000, guid: 75f6b4a8d291b6a4db0516ac09439377, type: 2}
   - {fileID: 11400000, guid: e5c22582077fdff4ba3141e89753ddf3, type: 2}
-  - {fileID: 11400000, guid: 06bfbaeb01ae7514b9161d6bfbfae969, type: 2}
   - {fileID: 11400000, guid: 5780d062b5e36934394f3c2364aa635f, type: 2}
   - {fileID: 11400000, guid: 3014d3e644fa02a42a1e710e47ff6546, type: 2}
-  - {fileID: 11400000, guid: 480b2b66908fd6a40bc0066aac42eb3e, type: 2}
+  - {fileID: 11400000, guid: a029ec5acb58a374b981362020a670e7, type: 2}
   tier1Fish:
   - {fileID: 11400000, guid: 480b2b66908fd6a40bc0066aac42eb3e, type: 2}
   - {fileID: 11400000, guid: 06bfbaeb01ae7514b9161d6bfbfae969, type: 2}
