@@ -58,6 +58,7 @@ Material:
     - _Circle5Start: 0.55
     - _ClipThreshold: 0.0001
     - _DissolveScale: 4
+    - _GradientNoise: 8
     - _HoleGrowDuration: 29.6
     - _HoleSoftness: 0.01
     - _Opacity: 0.88
@@ -71,7 +72,7 @@ Material:
     - _Circle3Center: {r: 0.55, g: 0.78, b: 0, a: 0}
     - _Circle4Center: {r: 0.25, g: 0.35, b: 0, a: 0}
     - _Circle5Center: {r: 0.78, g: 0.3, b: 0, a: 0}
-    - _FoamColor: {r: 0.6324315, g: 0.6892186, b: 0.7169812, a: 1}
+    - _FoamColor: {r: 0.5456123, g: 0.6054714, b: 0.6320754, a: 1}
     - _SplashColor: {r: 0.75881094, g: 0.77970433, b: 0.7924528, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

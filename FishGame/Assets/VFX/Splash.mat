@@ -46,30 +46,33 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Circle1Radius: 8.12
-    - _Circle1Start: 0.5
-    - _Circle2Radius: 8.9
-    - _Circle2Start: 0.46
-    - _Circle3Radius: 8.9
-    - _Circle3Start: 0.22
+    - _Circle1Radius: 1.2
+    - _Circle1Start: 0.25
+    - _Circle2Radius: 1.2
+    - _Circle2Start: 0.22
+    - _Circle3Radius: 1.2
+    - _Circle3Start: 0.35
     - _Circle4Radius: 0.5
     - _Circle4Start: 0.3
     - _Circle5Radius: 0.58
     - _Circle5Start: 0.55
     - _ClipThreshold: 0.0001
     - _DissolveScale: 4
-    - _HoleGrowDuration: 22.3
+    - _GradientNoise: 5
+    - _HoleGrowDuration: 0.65
     - _HoleSoftness: 0.01
-    - _Opacity: 0.48
+    - _Opacity: 0.35
     - _QueueControl: 1
     - _QueueOffset: 0
+    - _SmoothStepEdge1: 0
+    - _SmoothStepEdge2: 0
     m_Colors:
-    - _Circle1Center: {r: 0.8, g: 0.68, b: 0, a: 0}
-    - _Circle2Center: {r: 0.13, g: 0.79, b: 0, a: 0}
-    - _Circle3Center: {r: 0.55, g: 0.78, b: 0, a: 0}
+    - _Circle1Center: {r: 0.96, g: 0.68, b: 0, a: 0}
+    - _Circle2Center: {r: 0.35, g: 0.59, b: 0, a: 0}
+    - _Circle3Center: {r: 0.67, g: 0.69, b: 0, a: 0}
     - _Circle4Center: {r: 0.25, g: 0.35, b: 0, a: 0}
     - _Circle5Center: {r: 0.78, g: 0.3, b: 0, a: 0}
-    - _FoamColor: {r: 0.9671146, g: 0.96948886, b: 0.9716981, a: 1}
+    - _FoamColor: {r: 0.7322891, g: 0.8188552, b: 0.8301887, a: 1}
     - _SplashColor: {r: 0.75881094, g: 0.77970433, b: 0.7924528, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

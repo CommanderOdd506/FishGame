@@ -58,6 +58,7 @@ Material:
     - _Circle5Start: 0.55
     - _ClipThreshold: 0.0001
     - _DissolveScale: 4
+    - _GradientNoise: 0
     - _HoleGrowDuration: 22.3
     - _HoleSoftness: 0.01
     - _Opacity: 0.48
