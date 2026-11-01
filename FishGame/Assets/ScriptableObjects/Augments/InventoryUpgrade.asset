@@ -15,18 +15,16 @@ MonoBehaviour:
   id: inventory
   name: Inventory Uprade
   description: 
-  cost: 10
+  cost: 100
   type: 1
   upgrades:
   - key: 4
     statName: Size
     description: 
     levelEntries:
-    - statValue: 11
-      cost: 20
-    - statValue: 14
-      cost: 50
-    - statValue: 17
-      cost: 100
-    - statValue: 20
-      cost: 1000
+    - statValue: 8
+      cost: 160
+    - statValue: 12
+      cost: 280
+    - statValue: 16
+      cost: 500

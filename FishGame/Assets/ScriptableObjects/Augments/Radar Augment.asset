@@ -15,36 +15,36 @@ MonoBehaviour:
   id: radar
   name: Radar
   description: 
-  cost: 200
+  cost: 100
   type: 0
   upgrades:
   - key: 7
     statName: Duration
     description: 
     levelEntries:
-    - statValue: 4
-      cost: 80
-    - statValue: 5
-      cost: 160
     - statValue: 6
-      cost: 240
+      cost: 100
+    - statValue: 10
+      cost: 200
+    - statValue: 14
+      cost: 300
   - key: 3
     statName: Range
     description: 
     levelEntries:
     - statValue: 40
       cost: 100
-    - statValue: 50
-      cost: 200
     - statValue: 60
+      cost: 200
+    - statValue: 80
       cost: 300
   - key: 8
     statName: Cooldown
-    description: 
+    description: Increase the rate between uses.
     levelEntries:
-    - statValue: 8.5
-      cost: 70
-    - statValue: 7
-      cost: 140
-    - statValue: 5.5
-      cost: 210
+    - statValue: 10
+      cost: 60
+    - statValue: 8
+      cost: 100
+    - statValue: 6
+      cost: 160

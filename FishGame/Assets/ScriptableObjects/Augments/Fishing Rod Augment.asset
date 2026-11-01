@@ -15,7 +15,7 @@ MonoBehaviour:
   id: rod
   name: Fishing Rod
   description: 
-  cost: 150
+  cost: 80
   type: 0
   upgrades:
   - key: 9
