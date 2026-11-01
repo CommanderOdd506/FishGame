@@ -11,6 +11,7 @@ public class SaveData
     public int licenseId;
     public QuestSaveEntry quest1;
     public QuestSaveEntry quest2;
+    public string[] caughtFishIds;
 }
 
 [System.Serializable]

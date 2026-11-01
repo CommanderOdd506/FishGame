@@ -12,11 +12,17 @@ public class SweetSpotHitQTE : MonoBehaviour, IFishingMinigame
     private IInputSource inputSource;
     public RectTransform reticle;
     public RectTransform sweetSpot;
+
     public RectTransform gameBackground;
     float gameBounds = 20f;
     public GameObject gameUI;
     public Button fishingButton;
     public int hitsToWin = 3;
+
+    [Header("Golden Sweet Spot")]
+    public RectTransform goldenSweetSpot;
+    [SerializeField] private float goldenSweetSpotWidth = 40;
+    [SerializeField] private float minimumGoldenDistance = 50f; // gap between golden and normal spot edges
 
     bool gameActive;
     bool directionRight;
@@ -64,6 +70,15 @@ public class SweetSpotHitQTE : MonoBehaviour, IFishingMinigame
         EndMinigame(false);
     }
 
+    public void SetGoldenWidth(float width)
+    {
+        goldenSweetSpotWidth = width;
+    }
+
+    public void SetGoldenSweetSpotActive(bool active)
+    {
+        goldenSweetSpot.gameObject.SetActive(active);
+    }
     bool InSweetSpot()
     {
         float reticleLeft = reticle.localPosition.x + reticle.rect.xMin;
@@ -72,6 +87,19 @@ public class SweetSpotHitQTE : MonoBehaviour, IFishingMinigame
         float sweetSpotRight = sweetSpot.localPosition.x + sweetSpot.rect.xMax;
         return reticleLeft < sweetSpotRight && sweetSpotLeft < reticleRight;
     }
+
+    bool InGoldenSweetSpot()
+    {
+        // hidden golden spot can't be hit
+        if (!goldenSweetSpot.gameObject.activeSelf) return false;
+
+        float reticleLeft = reticle.localPosition.x + reticle.rect.xMin;
+        float reticleRight = reticle.localPosition.x + reticle.rect.xMax;
+        float sweetSpotLeft = goldenSweetSpot.localPosition.x + goldenSweetSpot.rect.xMin;
+        float sweetSpotRight = goldenSweetSpot.localPosition.x + goldenSweetSpot.rect.xMax;
+        return reticleLeft < sweetSpotRight && sweetSpotLeft < reticleRight;
+    }
+
     void RandomizeSweetSpot()
     {
         float sweetSpotWidth = UnityEngine.Random.Range(sweetSpotWidthRange.x, sweetSpotWidthRange.y);
@@ -79,12 +107,64 @@ public class SweetSpotHitQTE : MonoBehaviour, IFishingMinigame
         sweetSpot.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, sweetSpotWidth);
         sweetSpot.localPosition = new Vector3(sweetSpotPosition, 0, 0);
 
+        PlaceGoldenSweetSpot(sweetSpotPosition, sweetSpotWidth);
     }
-    // Update is called once per frame
+
+    void PlaceGoldenSweetSpot(float sweetSpotPosition, float sweetSpotWidth)
+    {
+        float halfGoldenWidth = goldenSweetSpotWidth / 2;
+        float sweetSpotLeftEdge = sweetSpotPosition - sweetSpotWidth / 2;
+        float sweetSpotRightEdge = sweetSpotPosition + sweetSpotWidth / 2;
+
+        // area to the left of the normal sweet spot
+        float leftAreaStart = -gameBounds + halfGoldenWidth;
+        float leftAreaEnd = sweetSpotLeftEdge - minimumGoldenDistance - halfGoldenWidth;
+        float leftAreaSize = Mathf.Max(0f, leftAreaEnd - leftAreaStart);
+
+        // area to the right of the normal sweet spot
+        float rightAreaStart = sweetSpotRightEdge + minimumGoldenDistance + halfGoldenWidth;
+        float rightAreaEnd = gameBounds - halfGoldenWidth;
+        float rightAreaSize = Mathf.Max(0f, rightAreaEnd - rightAreaStart);
+
+        float totalAreaSize = leftAreaSize + rightAreaSize;
+
+        /*
+        // no room on either side, skip the golden spot this round
+        if (totalAreaSize <= 0f)
+        {
+            goldenSweetSpot.gameObject.SetActive(false);
+            return;
+        }
+
+        goldenSweetSpot.gameObject.SetActive(true);
+        */
+        // pick a spot across both areas so bigger areas get picked more often
+        float randomPoint = UnityEngine.Random.Range(0f, totalAreaSize);
+        float goldenSweetSpotPosition;
+
+        if (randomPoint < leftAreaSize)
+        {
+            goldenSweetSpotPosition = leftAreaStart + randomPoint;
+        }
+        else
+        {
+            goldenSweetSpotPosition = rightAreaStart + (randomPoint - leftAreaSize);
+        }
+
+        goldenSweetSpot.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, goldenSweetSpotWidth);
+        goldenSweetSpot.localPosition = new Vector3(goldenSweetSpotPosition, 0, 0);
+    }
 
 
     public void HandleFishingButtonClicked()
     {
+        if (InGoldenSweetSpot())
+        {
+            AudioManager.instance.PlayOneShot(2);
+            EndMinigame(true);
+            return;
+        }
+
         if (InSweetSpot())
         {
             hits++;
@@ -92,6 +172,7 @@ public class SweetSpotHitQTE : MonoBehaviour, IFishingMinigame
             if (hits >= hitsToWin)
             {
                 EndMinigame(true);
+                return;
             }
 
             RandomizeSweetSpot();
