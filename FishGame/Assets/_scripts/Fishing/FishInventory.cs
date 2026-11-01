@@ -85,9 +85,9 @@ public class FishInventory
         return null;
     }
 
-    public void RemoveFish(FishData fishData, int amount = 1)
+    public void RemoveFish(FishData fishData, int amount = 1, FishVariant variant = FishVariant.Normal)
     {
-        RemoveFish(FindFish(fishData), amount);
+        RemoveFish(FindFish(fishData, variant), amount);
     }
 
     public void ExpandInventory(int amount = 1)

@@ -18,6 +18,10 @@ public class FishingManager : MonoBehaviour, ISaveable
     public FishData[] tier2Fish;
     public FishData[] tier3Fish;
 
+    [Header("Star Fish")]
+    public float starPriceMultiplier = 1.3f;
+    [Range(0f, 1f)] public float starChance = 0.1f;
+
     [Header("Minigame")]
     public MonoBehaviour mingameObject;
     public IFishingMinigame minigame;
@@ -108,8 +112,9 @@ public class FishingManager : MonoBehaviour, ISaveable
         {
             Debug.Log("Success");
             FishData fishToAdd = currentHotspot.fish[UnityEngine.Random.Range(0, currentHotspot.fish.Length)];
-            inventory.TryAddFish(fishToAdd, FishVariant.Normal, 1);
-            FishCaught.Invoke(fishToAdd);
+            FishVariant caughtVariant = UnityEngine.Random.value < starChance ? FishVariant.Star : FishVariant.Normal;
+            inventory.TryAddFish(fishToAdd, caughtVariant, 1);
+            FishCaught?.Invoke(fishToAdd);
         }
         else
         {

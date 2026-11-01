@@ -36,7 +36,7 @@ public class ShopInspectPanel : MonoBehaviour
         selectedSlot = inventorySlot;
         inspectImage.sprite = inventorySlot.fish.data.image;
         fishName.text = inventorySlot.fish.data.name;
-        fishPrice.text = inventorySlot.fish.data.price.ToString();
+        fishPrice.text = inventorySlot.fish.Price.ToString();
         inspectPanelElements.SetActive(true);
     }
 
@@ -45,7 +45,7 @@ public class ShopInspectPanel : MonoBehaviour
         if (selectedSlot == null || selectedSlot.fish == null) return;
 
         Fish fish = selectedSlot.fish;
-        int price = fish.data.price;
+        int price = fish.Price;
 
         FishingManager.instance.inventory.RemoveFish(fish, 1);
         playerWallet.TryAdd(price);

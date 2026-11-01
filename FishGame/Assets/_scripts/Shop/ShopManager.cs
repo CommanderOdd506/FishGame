@@ -11,8 +11,8 @@ public class ShopManager : MonoBehaviour
 
         foreach (var fish in allFish)
         {
-            playerWallet.TryAdd(fish.data.price * fish.count);
-            FishingManager.instance.inventory.RemoveAllFish();
+            playerWallet.TryAdd(fish.Price * fish.count);
         }
+        FishingManager.instance.inventory.RemoveAllFish();
     }
 }

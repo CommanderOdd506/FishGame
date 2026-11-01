@@ -10,6 +10,7 @@ public class InventorySlot : MonoBehaviour
     public TextMeshProUGUI debugText;
     public Image image;
     public Fish fish;
+    public GameObject starIcon;
 
     private Button button;
     public event Action<InventorySlot> SlotSelected;
@@ -28,7 +29,8 @@ public class InventorySlot : MonoBehaviour
             fish = fishInput;
         }
 
-
+        bool isStarFish = state == SlotState.Occupied && fish != null && fish.variant == FishVariant.Star;
+        starIcon.SetActive(isStarFish);
 
         switch (state)
         {
