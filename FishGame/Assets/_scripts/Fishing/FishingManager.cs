@@ -27,6 +27,9 @@ public class FishingManager : MonoBehaviour, ISaveable
     public event Action LeftHotspot;
     public event Action<FishData> FishCaught;
 
+    public event Action<bool> FishingStateChanged;
+    public event Action FishingStopped;
+
     FishingHotspot currentHotspot;
 
     bool isFishing;
@@ -65,6 +68,8 @@ public class FishingManager : MonoBehaviour, ISaveable
         if (isFishing)
         {
             isFishing = false;
+            FishingStateChanged?.Invoke(false);
+            FishingStopped?.Invoke();
         }
 
     }
@@ -76,6 +81,7 @@ public class FishingManager : MonoBehaviour, ISaveable
             minigame.StartMinigame();
             minigame.Finished += HandleMinigameCompletion;
             AudioManager.instance.PlayOneShot(0);
+            FishingStateChanged?.Invoke(true);
         }
     }
 
