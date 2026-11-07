@@ -552,6 +552,7 @@ MonoBehaviour:
   turnSpeed: 90
   acceleration: 5
   maxSpeed: 25
+  bossSpeed: 10
   vfxReferenceSpeed: 5
 --- !u!54 &8118337395445594869
 Rigidbody:

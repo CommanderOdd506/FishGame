@@ -7,7 +7,7 @@ public class BossFight : MonoBehaviour, IFishingMinigame
     public event Action<bool> Finished;
     public MonoBehaviour inputObject;
 
-    public float gameSpeed;
+
     public Vector2 sweetSpotWidthRange;
     private IInputSource inputSource;
     public RectTransform reticle;
@@ -18,6 +18,9 @@ public class BossFight : MonoBehaviour, IFishingMinigame
     public GameObject gameUI;
     public Button fishingButton;
 
+    [Header("Speed")]
+    public float baseGameSpeed;
+    public float gameSpeedIncrease = 100;
 
     [Header("Boss")]
     public Slider bossHealthSlider;
@@ -32,26 +35,47 @@ public class BossFight : MonoBehaviour, IFishingMinigame
     [SerializeField] private float goldenSweetSpotWidth = 40;
     [SerializeField] private float minimumGoldenDistance = 50f; // gap between golden and normal spot edges
 
+    float gameSpeed;
     bool gameActive;
     bool directionRight;
     float targetBound;
+    bool sweetSpotDirectionRight;
+    bool goldenDirectionRight;
     int hits;
     int playerHits;
 
+    void Awake()
+    {
+        gameUI.SetActive(false);
+    }
+
     void Start()
     {
+
         inputSource = (IInputSource)inputObject;
         gameBounds = gameBackground.rect.width / 2;
         targetBound = gameBounds;
-        gameUI.SetActive(false);
-        StartMinigame();
+
+        sweetSpot.gameObject.SetActive(false);
+        goldenSweetSpot.gameObject.SetActive(false);
+
+        //StartMinigame();
     }
 
+    public void StartVisuals()
+    {
+        gameUI.SetActive(true);
+    }
 
+    [ContextMenu("Start Boss Fight")]
     public void StartMinigame()
     {
+        sweetSpot.gameObject.SetActive(true);
+        goldenSweetSpot.gameObject.SetActive(true);
         gameActive = true;
+
         RandomizeSweetSpot();
+        RandomizeGoldenSweetSpot();
         gameUI.SetActive(true);
         reticle.localPosition = new Vector3(0, 0, 0);
         directionRight = true;
@@ -59,6 +83,7 @@ public class BossFight : MonoBehaviour, IFishingMinigame
         fishingButton.onClick.AddListener(HandleFishingButtonClicked);
         hits = 0;
         playerHits = 0;
+        gameSpeed = baseGameSpeed;
     }
 
     void StopMinigame()
@@ -66,7 +91,8 @@ public class BossFight : MonoBehaviour, IFishingMinigame
         gameActive = false;
         gameUI.SetActive(false);
         fishingButton.onClick.RemoveListener(HandleFishingButtonClicked);
-
+        sweetSpot.gameObject.SetActive(false);
+        goldenSweetSpot.gameObject.SetActive(false);
     }
 
     void EndMinigame(bool conclusion)
@@ -118,7 +144,14 @@ public class BossFight : MonoBehaviour, IFishingMinigame
         sweetSpot.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, sweetSpotWidth);
         sweetSpot.localPosition = new Vector3(sweetSpotPosition, 0, 0);
 
-        PlaceGoldenSweetSpot(sweetSpotPosition, sweetSpotWidth);
+        bool reticleMovingRight = targetBound > 0;
+        sweetSpotDirectionRight = !reticleMovingRight;
+    }
+
+    void RandomizeGoldenSweetSpot()
+    {
+        PlaceGoldenSweetSpot(sweetSpot.localPosition.x, sweetSpot.rect.width);
+        goldenDirectionRight = !(targetBound > 0); // opposite of reticle
     }
 
     void PlaceGoldenSweetSpot(float sweetSpotPosition, float sweetSpotWidth)
@@ -171,8 +204,17 @@ public class BossFight : MonoBehaviour, IFishingMinigame
     {
         if (InGoldenSweetSpot())
         {
+            hits += 3;
             AudioManager.instance.PlayOneShot(2);
-            EndMinigame(true);
+            bossHealthSlider.value = ((float)hitsToWin - (float)hits) / (float)hitsToWin;
+            gameSpeed += gameSpeedIncrease;
+            if (hits >= hitsToWin)
+            {
+                EndMinigame(true);
+                return;
+            }
+
+            RandomizeGoldenSweetSpot();
             return;
         }
 
@@ -181,7 +223,7 @@ public class BossFight : MonoBehaviour, IFishingMinigame
             hits++;
             AudioManager.instance.PlayOneShot(2);
             bossHealthSlider.value = ((float)hitsToWin - (float)hits) / (float)hitsToWin;
-            gameSpeed += 100;
+            gameSpeed += gameSpeedIncrease;
             if (hits >= hitsToWin)
             {
                 EndMinigame(true);
@@ -194,7 +236,7 @@ public class BossFight : MonoBehaviour, IFishingMinigame
         {
             playerHits++;
             playerHealthSlider.value = ((float)hitsToLose - (float)playerHits) / (float)hitsToLose;
-            if (playerHits >= hitsToLose) 
+            if (playerHits >= hitsToLose)
             {
 
                 EndMinigame(false);
@@ -213,7 +255,17 @@ public class BossFight : MonoBehaviour, IFishingMinigame
         if (input.Interact)
         {
             HandleFishingButtonClicked();
+
+
         }
+
+        if (hits >= hitsToWin / 2)
+        {
+            MoveSpot(sweetSpot, ref sweetSpotDirectionRight);
+            if (goldenSweetSpot.gameObject.activeSelf)
+                MoveSpot(goldenSweetSpot, ref goldenDirectionRight);
+        }
+
 
         if (reticle.localPosition.x >= gameBounds || reticle.localPosition.x <= -gameBounds)
         {
@@ -223,5 +275,18 @@ public class BossFight : MonoBehaviour, IFishingMinigame
 
         reticle.localPosition = new Vector3(Mathf.MoveTowards(reticle.localPosition.x, targetBound, gameSpeed * Time.deltaTime), 0, 0);
 
+    }
+
+    void MoveSpot(RectTransform spot, ref bool movingRight)
+    {
+        float limit = gameBounds - spot.rect.width / 2;
+        float x = spot.localPosition.x;
+
+        if (movingRight && x >= limit) movingRight = false;
+        else if (!movingRight && x <= -limit) movingRight = true;
+
+        float target = movingRight ? limit : -limit;
+        spot.localPosition = new Vector3(
+            Mathf.MoveTowards(x, target, gameSpeed * Time.deltaTime), 0, 0);
     }
 }

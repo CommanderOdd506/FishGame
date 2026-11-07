@@ -12,8 +12,13 @@ public class BoatController : MonoBehaviour
     [SerializeField] private float turnSpeed = 90f;
     [SerializeField] private float acceleration = 20f;
     [SerializeField] private float maxSpeed = 40f;
+    [SerializeField] private float bossSpeed = 5f;
+    [SerializeField] private float bossStopDeceleration = 10f;
 
     [SerializeField] private float vfxReferenceSpeed = 5f; // "full splash" speed
+
+    [SerializeField] private float bossFightForwardTime = 20f;
+
 
     private IInputSource inputSource;
     private Rigidbody body;
@@ -24,6 +29,9 @@ public class BoatController : MonoBehaviour
 
     private float moveSpeedMultiplier;
     private float boostTimer;
+    private bool bossFight;
+    private bool bossFightForward;
+    private float bossFightTimer;
 
     // Public Properties
     public float CurrentSpeed => currentSpeed;
@@ -52,8 +60,55 @@ public class BoatController : MonoBehaviour
         moveSpeedMultiplier = standardMoveSpeed;
     }
 
+    public void StartBossFight()
+    {
+        bossFight = true;
+        bossFightForward = true;
+        bossFightTimer = bossFightForwardTime;
+    }
+
+
+    public void StopBossFight()
+    {
+        bossFight = false;
+    }
     private void Update()
     {
+        if (bossFight)
+        {
+            Debug.DrawRay(transform.position, -boatMesh.forward * 5f, Color.green);
+            Debug.Log("bossSpeed: " + bossSpeed + " | currentSpeed: " + currentSpeed);
+            if (bossFightForward)
+            {
+                // Charge phase: full speed forward
+                currentSpeed = bossSpeed;
+
+                bossFightTimer -= Time.deltaTime;
+                if (bossFightTimer < 0)
+                {
+                    bossFightForward = false; // switch to stopping phase
+                }
+            }
+            else
+            {
+                // Stopping phase: slow down to zero
+                currentSpeed = Mathf.MoveTowards(currentSpeed, 0f, bossStopDeceleration * Time.deltaTime);
+
+                if (currentSpeed == 0f)
+                {
+                    bossFight = false; // fully stopped, give control back
+                }
+            }
+
+            body.linearVelocity = -boatMesh.forward * currentSpeed;
+            if (Mathf.Abs(body.position.y - startingYPosition) > 0.01f)
+            {
+                Vector3 correctedPosition = body.position;
+                correctedPosition.y = startingYPosition;
+                body.position = correctedPosition;
+            }
+            return;
+        }
         InputState input = inputSource.ReadInput();
 
         float throttle = Mathf.Clamp01(input.Move.magnitude);
