@@ -71,4 +71,12 @@ public class DebugMenu : MonoBehaviour
     {
         AugmentManager.Instance.DebugUnlockEverything();
     }
+    public void TeleportToBiome(int biomeIndex)
+    {
+        DockSpawnManager.Instance.TeleportToBiome(biomeIndex);
+    }
+    public void ExitDockMenu()
+    {
+        DockSpawnManager.Instance.ReturnToLastDock();
+    }
 }

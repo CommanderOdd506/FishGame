@@ -105,10 +105,14 @@ public class UIManager : MonoBehaviour
             CloseAllScreens();
         }
     }
-
     public void ReturnToDock()
     {
         Debug.Log("Returning to Dock menu");
         UIManager.Instance.ShowScreen(ScreenID.Dock);
+    }
+
+    public bool IsLastScreen()
+    {
+        return _screenHistory.Count <= 1;
     }
 }
