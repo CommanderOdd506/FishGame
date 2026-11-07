@@ -93,11 +93,6 @@ public class BoatController : MonoBehaviour
             {
                 // Stopping phase: slow down to zero
                 currentSpeed = Mathf.MoveTowards(currentSpeed, 0f, bossStopDeceleration * Time.deltaTime);
-
-                if (currentSpeed == 0f)
-                {
-                    bossFight = false; // fully stopped, give control back
-                }
             }
 
             body.linearVelocity = -boatMesh.forward * currentSpeed;
@@ -128,6 +123,20 @@ public class BoatController : MonoBehaviour
                 moveSpeedMultiplier = standardMoveSpeed;
             }
         }
+    }
+
+    public void TeleportTo(Transform target)
+    {
+        body.linearVelocity = Vector3.zero;
+        body.angularVelocity = Vector3.zero;
+        currentSpeed = 0f;
+
+        body.position = target.position;
+        transform.position = target.position;
+        startingYPosition = target.position.y;
+
+        // Mesh faces backwards, so point its forward opposite the travel direction
+        boatMesh.rotation = Quaternion.LookRotation(-target.forward);
     }
 
     public void SetStandardMoveSpeed(float newStandardSpeed)

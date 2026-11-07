@@ -8,38 +8,43 @@ public class BossFightDirector : MonoBehaviour
     public CameraOrbit cameraOrbit;
     public GameObject windStreaks;
     public float travelTime = 15;
+    public float loseTime = 5;
     public Transform caveExterior;
     public Transform caveInterior;
 
     public GameObject caveCamera;
+    public Animator boatAnimator;
 
     public GameObject[] togglingObjects;
+    public Animator[] animators;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        StartBossSequence();
+        //StartBossSequence();
     }
 
     // Update is called once per frame
+    [ContextMenu("Start Boss Fight")]
     public void StartBossSequence()
     {
         foreach (GameObject go in togglingObjects)
         {
             go.SetActive(false);
         }
+
         boatController.StartBossFight();
+        cameraOrbit.FaceDirection(caveInterior.forward, 30f, 210f);
         cameraOrbit.enabled = false;
         bossFightMinigame.StartVisuals();
         windStreaks.SetActive(false);
         caveCamera.SetActive(true);
-        Rigidbody rb = boatController.gameObject.GetComponent<Rigidbody>();
-        rb.isKinematic = true;
-        boatController.enabled = false;
-        boatController.transform.position = caveInterior.position;
-        boatController.transform.rotation = caveInterior.rotation;
-        rb.isKinematic = false;
-        boatController.enabled = true;
+        foreach (Animator anim in animators)
+        {
+            anim.SetTrigger("Start");
+        }
+        boatController.TeleportTo(caveInterior);
         StartCoroutine(BossStartCoroutine());
+
     }
 
     public void StopBossSequence()
@@ -48,28 +53,28 @@ public class BossFightDirector : MonoBehaviour
         {
             go.SetActive(true);
         }
+        foreach (Animator anim in animators)
+        {
+            anim.SetTrigger("Stop");
+        }
         boatController.StopBossFight();
         cameraOrbit.enabled = true;
         windStreaks.SetActive(true);
         caveCamera.SetActive(false);
         Rigidbody rb = boatController.gameObject.GetComponent<Rigidbody>();
-        rb.isKinematic = true;
-        boatController.enabled = false;
-        boatController.transform.position = caveExterior.position;
-        boatController.transform.rotation = caveExterior.rotation;
-        rb.isKinematic = false;
-        boatController.enabled = true;
+        boatController.TeleportTo(caveExterior);
     }
 
     public void HandleOutcome(bool won)
     {
         if (won)
         {
-            StopBossSequence();
+            StartCoroutine(BossWinCoroutine());
         }
         else
         {
-            StopBossSequence();
+            StartCoroutine(BossLoseCoroutine());
+            boatAnimator.SetTrigger("Die");
         }
         bossFightMinigame.Finished -= HandleOutcome;
     }
@@ -79,5 +84,18 @@ public class BossFightDirector : MonoBehaviour
         yield return new WaitForSeconds(travelTime);
         bossFightMinigame.StartMinigame();
         bossFightMinigame.Finished += HandleOutcome;
+    }
+
+    private IEnumerator BossLoseCoroutine()
+    {
+        yield return new WaitForSeconds(loseTime);
+        boatAnimator.SetTrigger("Revive");
+        StopBossSequence();
+    }
+
+    private IEnumerator BossWinCoroutine()
+    {
+        yield return new WaitForSeconds(loseTime);
+        StopBossSequence();
     }
 }

@@ -30,7 +30,12 @@ public class CameraOrbit : MonoBehaviour
         yaw = startAngles.y;
         pitch = startAngles.x;
     }
-
+    public void FaceDirection(Vector3 direction, float newPitch, float yawOffset = 0f)
+    {
+        yaw = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg + yawOffset;
+        pitch = newPitch;
+        cameraPivot.localRotation = Quaternion.Euler(pitch, yaw, 0f);
+    }
     private void LateUpdate()
     {
         InputState input = inputSource.ReadInput();

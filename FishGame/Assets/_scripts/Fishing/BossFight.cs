@@ -25,6 +25,8 @@ public class BossFight : MonoBehaviour, IFishingMinigame
     [Header("Boss")]
     public Slider bossHealthSlider;
     public int hitsToWin = 3;
+    public Animator gunAnimator;
+    public Animator fishAnimator;
 
     [Header("Player")]
     public Slider playerHealthSlider;
@@ -65,6 +67,8 @@ public class BossFight : MonoBehaviour, IFishingMinigame
     public void StartVisuals()
     {
         gameUI.SetActive(true);
+        bossHealthSlider.value = 1;
+        playerHealthSlider.value = 1;
     }
 
     [ContextMenu("Start Boss Fight")]
@@ -84,6 +88,7 @@ public class BossFight : MonoBehaviour, IFishingMinigame
         hits = 0;
         playerHits = 0;
         gameSpeed = baseGameSpeed;
+
     }
 
     void StopMinigame()
@@ -140,9 +145,7 @@ public class BossFight : MonoBehaviour, IFishingMinigame
     void RandomizeSweetSpot()
     {
         float sweetSpotWidth = UnityEngine.Random.Range(sweetSpotWidthRange.x, sweetSpotWidthRange.y);
-        float sweetSpotPosition = UnityEngine.Random.Range(-gameBounds + sweetSpotWidth / 2, gameBounds - sweetSpotWidth / 2);
-        sweetSpot.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, sweetSpotWidth);
-        sweetSpot.localPosition = new Vector3(sweetSpotPosition, 0, 0);
+        PlaceSpotAvoiding(sweetSpot, sweetSpotWidth, goldenSweetSpot);
 
         bool reticleMovingRight = targetBound > 0;
         sweetSpotDirectionRight = !reticleMovingRight;
@@ -150,7 +153,7 @@ public class BossFight : MonoBehaviour, IFishingMinigame
 
     void RandomizeGoldenSweetSpot()
     {
-        PlaceGoldenSweetSpot(sweetSpot.localPosition.x, sweetSpot.rect.width);
+        PlaceSpotAvoiding(goldenSweetSpot, goldenSweetSpotWidth, sweetSpot);
         goldenDirectionRight = !(targetBound > 0); // opposite of reticle
     }
 
@@ -198,7 +201,57 @@ public class BossFight : MonoBehaviour, IFishingMinigame
         goldenSweetSpot.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, goldenSweetSpotWidth);
         goldenSweetSpot.localPosition = new Vector3(goldenSweetSpotPosition, 0, 0);
     }
+    void PlaceSpotAvoiding(RectTransform spotToPlace, float spotWidth, RectTransform spotToAvoid)
+    {
+        float halfSpotWidth = spotWidth / 2;
+        float fullRangeStart = -gameBounds + halfSpotWidth;
+        float fullRangeEnd = gameBounds - halfSpotWidth;
+        float spotPosition;
 
+        // nothing to avoid, place anywhere
+        if (!spotToAvoid.gameObject.activeSelf)
+        {
+            spotPosition = UnityEngine.Random.Range(fullRangeStart, fullRangeEnd);
+        }
+        else
+        {
+            float avoidCenter = spotToAvoid.localPosition.x;
+            float avoidHalfWidth = spotToAvoid.rect.width / 2;
+            float avoidLeftEdge = avoidCenter - avoidHalfWidth;
+            float avoidRightEdge = avoidCenter + avoidHalfWidth;
+
+            // area to the left of the spot we're avoiding
+            float leftAreaStart = fullRangeStart;
+            float leftAreaEnd = avoidLeftEdge - minimumGoldenDistance - halfSpotWidth;
+            float leftAreaSize = Mathf.Max(0f, leftAreaEnd - leftAreaStart);
+
+            // area to the right of the spot we're avoiding
+            float rightAreaStart = avoidRightEdge + minimumGoldenDistance + halfSpotWidth;
+            float rightAreaEnd = fullRangeEnd;
+            float rightAreaSize = Mathf.Max(0f, rightAreaEnd - rightAreaStart);
+
+            float totalAreaSize = leftAreaSize + rightAreaSize;
+
+            if (totalAreaSize <= 0f)
+            {
+                // no room on either side, fall back to anywhere
+                spotPosition = UnityEngine.Random.Range(fullRangeStart, fullRangeEnd);
+            }
+            else
+            {
+                // pick across both areas so bigger areas get picked more often
+                float randomPoint = UnityEngine.Random.Range(0f, totalAreaSize);
+
+                if (randomPoint < leftAreaSize)
+                    spotPosition = leftAreaStart + randomPoint;
+                else
+                    spotPosition = rightAreaStart + (randomPoint - leftAreaSize);
+            }
+        }
+
+        spotToPlace.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, spotWidth);
+        spotToPlace.localPosition = new Vector3(spotPosition, 0, 0);
+    }
 
     public void HandleFishingButtonClicked()
     {
@@ -226,6 +279,7 @@ public class BossFight : MonoBehaviour, IFishingMinigame
             gameSpeed += gameSpeedIncrease;
             if (hits >= hitsToWin)
             {
+                fishAnimator.SetTrigger("Die");
                 EndMinigame(true);
                 return;
             }
@@ -235,6 +289,8 @@ public class BossFight : MonoBehaviour, IFishingMinigame
         else
         {
             playerHits++;
+            AudioManager.instance.PlayOneShot(6);
+            gunAnimator.SetTrigger("Shoot");
             playerHealthSlider.value = ((float)hitsToLose - (float)playerHits) / (float)hitsToLose;
             if (playerHits >= hitsToLose)
             {
@@ -287,6 +343,6 @@ public class BossFight : MonoBehaviour, IFishingMinigame
 
         float target = movingRight ? limit : -limit;
         spot.localPosition = new Vector3(
-            Mathf.MoveTowards(x, target, gameSpeed * Time.deltaTime), 0, 0);
+            Mathf.MoveTowards(x, target, gameSpeed / 2 * Time.deltaTime), 0, 0);
     }
 }
