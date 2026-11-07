@@ -5,6 +5,7 @@ using UnityEngine.UI;
 public class UIHideScreenButton : MonoBehaviour
 {
     Button button;
+    public bool dockButton;
     void Start()
     {
         button = GetComponent<Button>();
@@ -23,7 +24,8 @@ public class UIHideScreenButton : MonoBehaviour
         if (UIManager.Instance.IsLastScreen())
         {
             UIManager.Instance.GoBack();
-            DockSpawnManager.Instance.ReturnToLastDock();
+            if (dockButton) DockSpawnManager.Instance.ReturnToLastDock();
+
         }
         else
         {
