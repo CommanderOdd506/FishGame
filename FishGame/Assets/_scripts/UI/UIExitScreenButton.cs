@@ -6,6 +6,8 @@ public class UIExitScreenButton : MonoBehaviour
 {
     Button button;
 
+    public bool dockScreen;
+
     void Start()
     {
         button = GetComponent<Button>();
@@ -23,7 +25,7 @@ public class UIExitScreenButton : MonoBehaviour
     {
         UIManager.Instance.CloseAllScreens();
 
-        DockSpawnManager.Instance.ReturnToLastDock();
+        if (dockScreen) DockSpawnManager.Instance.ReturnToLastDock();
 
         AudioManager.instance.PlayOneShot(1);
     }
