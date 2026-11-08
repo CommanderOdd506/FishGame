@@ -127,6 +127,7 @@ public class BossFightDirector : MonoBehaviour
         StartCoroutine(FadeToAlpha(0, fadeDuration));
         StartCoroutine(FadeAudioOut(bossLoopMusic, fadeDuration));
         StartCoroutine(FadeAudioVolume(normalMusic, 0.5f, fadeDuration));
+        UIManager.Instance.ShowScreen(10);
         StopBossSequence();
     }
 

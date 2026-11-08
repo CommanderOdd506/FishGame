@@ -17,7 +17,8 @@ public class UIHideScreenButton : MonoBehaviour
     }
     private void OnDestroy()
     {
-        button.onClick.AddListener(OnButtonClicked);
+        if (button != null)
+            button.onClick.RemoveListener(OnButtonClicked);
     }
     void OnButtonClicked()
     {

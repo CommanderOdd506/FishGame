@@ -32,7 +32,7 @@ public class BossPopupUI : MonoBehaviour, IScreen
         if (currentAmount >= enterCost)
         {
             enterButton.interactable = true;
-            UIManager.Instance.CloseAllScreens();
+
         }
         else
         {
@@ -45,6 +45,7 @@ public class BossPopupUI : MonoBehaviour, IScreen
         if (PlayerWallet.instance.TrySpend(enterCost))
         {
             bossFightDirector.StartBossSequence();
+            UIManager.Instance.CloseAllScreens();
         }
     }
 
