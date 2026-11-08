@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class BossFight : MonoBehaviour, IFishingMinigame
@@ -24,21 +25,43 @@ public class BossFight : MonoBehaviour, IFishingMinigame
 
     [Header("Boss")]
     public Slider bossHealthSlider;
+    public Slider bossHealthDelaySlider;
     public int hitsToWin = 3;
     public Animator gunAnimator;
     public Animator fishAnimator;
 
     [Header("Player")]
     public Slider playerHealthSlider;
+    public Slider playerHealthDelaySlider;
     public int hitsToLose = 3;
+
+    [Header("Slider Values")]
+    public float waitTime = 1.5f;
+    private float drainSpeed;
+    private float playerDrainSpeed;
+    private const float DrainDuration = 0.5f;
 
     [Header("Golden Sweet Spot")]
     public RectTransform goldenSweetSpot;
     [SerializeField] private float goldenSweetSpotWidth = 40;
     [SerializeField] private float minimumGoldenDistance = 50f; // gap between golden and normal spot edges
 
+    [Header("Screen Shake")]
+    public RectTransform shakeTarget;      // parent panel of the fight UI
+    public Transform cameraShakeTarget;    // the camera (child of the pivot)
+    public float shakeDuration = 0.2f;
+    public float uiShakeMagnitude = 15f;
+    public float cameraShakeMagnitude = 0.1f;
+    Coroutine shakeRoutine;
+    Vector2 uiShakeOrigin;
+    Vector3 cameraShakeOrigin;
+
     float gameSpeed;
     bool gameActive;
+    float currentDelayPlayerHealth;
+    float currentDelayBossHealth;
+    float bossWaitTimer;
+    float playerWaitTimer;
     bool directionRight;
     float targetBound;
     bool sweetSpotDirectionRight;
@@ -69,6 +92,8 @@ public class BossFight : MonoBehaviour, IFishingMinigame
         gameUI.SetActive(true);
         bossHealthSlider.value = 1;
         playerHealthSlider.value = 1;
+        bossHealthDelaySlider.value = 1;
+        playerHealthDelaySlider.value = 1;
     }
 
     [ContextMenu("Start Boss Fight")]
@@ -88,7 +113,14 @@ public class BossFight : MonoBehaviour, IFishingMinigame
         hits = 0;
         playerHits = 0;
         gameSpeed = baseGameSpeed;
-
+        currentDelayBossHealth = hitsToWin;
+        currentDelayPlayerHealth = hitsToLose;
+        bossWaitTimer = 0f;
+        playerWaitTimer = 0f;
+        drainSpeed = 0f;
+        playerDrainSpeed = 0f;
+        bossHealthDelaySlider.value = 1;
+        playerHealthDelaySlider.value = 1;
     }
 
     void StopMinigame()
@@ -129,6 +161,7 @@ public class BossFight : MonoBehaviour, IFishingMinigame
         float sweetSpotRight = sweetSpot.localPosition.x + sweetSpot.rect.xMax;
         return reticleLeft < sweetSpotRight && sweetSpotLeft < reticleRight;
     }
+
 
     bool InGoldenSweetSpot()
     {
@@ -255,14 +288,18 @@ public class BossFight : MonoBehaviour, IFishingMinigame
 
     public void HandleFishingButtonClicked()
     {
+        if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+
         if (InGoldenSweetSpot())
         {
-            hits += 3;
+            hits += 2;
             AudioManager.instance.PlayOneShot(2);
             bossHealthSlider.value = ((float)hitsToWin - (float)hits) / (float)hitsToWin;
-            gameSpeed += gameSpeedIncrease;
+            bossWaitTimer = 0;
+            gameSpeed += gameSpeedIncrease * 2;
             if (hits >= hitsToWin)
             {
+                fishAnimator.SetTrigger("Die");
                 EndMinigame(true);
                 return;
             }
@@ -276,6 +313,7 @@ public class BossFight : MonoBehaviour, IFishingMinigame
             hits++;
             AudioManager.instance.PlayOneShot(2);
             bossHealthSlider.value = ((float)hitsToWin - (float)hits) / (float)hitsToWin;
+            bossWaitTimer = 0;
             gameSpeed += gameSpeedIncrease;
             if (hits >= hitsToWin)
             {
@@ -291,7 +329,9 @@ public class BossFight : MonoBehaviour, IFishingMinigame
             playerHits++;
             AudioManager.instance.PlayOneShot(6);
             gunAnimator.SetTrigger("Shoot");
+            Shake();
             playerHealthSlider.value = ((float)hitsToLose - (float)playerHits) / (float)hitsToLose;
+            playerWaitTimer = 0;
             if (playerHits >= hitsToLose)
             {
 
@@ -322,6 +362,45 @@ public class BossFight : MonoBehaviour, IFishingMinigame
                 MoveSpot(goldenSweetSpot, ref goldenDirectionRight);
         }
 
+        int bossHealth = hitsToWin - hits;
+        if (currentDelayBossHealth != bossHealth)
+        {
+            bossWaitTimer += Time.deltaTime;
+            if (bossWaitTimer > waitTime)
+            {
+                if (drainSpeed == 0f)
+                    drainSpeed = Mathf.Abs(currentDelayBossHealth - bossHealth) / DrainDuration;
+
+                currentDelayBossHealth = Mathf.MoveTowards(currentDelayBossHealth, bossHealth, drainSpeed * Time.deltaTime);
+                bossHealthDelaySlider.value = currentDelayBossHealth / hitsToWin;
+
+                if (currentDelayBossHealth == bossHealth)
+                {
+                    bossWaitTimer = 0f;
+                    drainSpeed = 0f;
+                }
+            }
+        }
+
+        int playerHealth = hitsToLose - playerHits;
+        if (currentDelayPlayerHealth != playerHealth)
+        {
+            playerWaitTimer += Time.deltaTime;
+            if (playerWaitTimer > waitTime)
+            {
+                if (playerDrainSpeed == 0f)
+                    playerDrainSpeed = Mathf.Abs(currentDelayPlayerHealth - playerHealth) / DrainDuration;
+
+                currentDelayPlayerHealth = Mathf.MoveTowards(currentDelayPlayerHealth, playerHealth, playerDrainSpeed * Time.deltaTime);
+                playerHealthDelaySlider.value = currentDelayPlayerHealth / hitsToLose;
+
+                if (currentDelayPlayerHealth == playerHealth)
+                {
+                    playerWaitTimer = 0f;
+                    playerDrainSpeed = 0f;
+                }
+            }
+        }
 
         if (reticle.localPosition.x >= gameBounds || reticle.localPosition.x <= -gameBounds)
         {
@@ -344,5 +423,36 @@ public class BossFight : MonoBehaviour, IFishingMinigame
         float target = movingRight ? limit : -limit;
         spot.localPosition = new Vector3(
             Mathf.MoveTowards(x, target, gameSpeed / 2 * Time.deltaTime), 0, 0);
+    }
+
+    void Shake()
+    {
+        if (shakeRoutine != null)
+        {
+            StopCoroutine(shakeRoutine);
+            shakeTarget.anchoredPosition = uiShakeOrigin;
+            cameraShakeTarget.localPosition = cameraShakeOrigin;
+        }
+        else
+        {
+            uiShakeOrigin = shakeTarget.anchoredPosition;
+            cameraShakeOrigin = cameraShakeTarget.localPosition;
+        }
+        shakeRoutine = StartCoroutine(ShakeRoutine());
+    }
+
+    System.Collections.IEnumerator ShakeRoutine()
+    {
+        float t = 0f;
+        while (t < shakeDuration)
+        {
+            shakeTarget.anchoredPosition = uiShakeOrigin + UnityEngine.Random.insideUnitCircle * uiShakeMagnitude;
+            cameraShakeTarget.localPosition = cameraShakeOrigin + UnityEngine.Random.insideUnitSphere * cameraShakeMagnitude;
+            t += Time.deltaTime;
+            yield return null;
+        }
+        shakeTarget.anchoredPosition = uiShakeOrigin;
+        cameraShakeTarget.localPosition = cameraShakeOrigin;
+        shakeRoutine = null;
     }
 }
