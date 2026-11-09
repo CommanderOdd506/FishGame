@@ -40288,10 +40288,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2021057234}
     m_Modifications:
-    - target: {fileID: -1892828320364048030, guid: af8607f7ae525474aa50445982b4458c, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: ae81215a4ff855e49b16be951d46c767, type: 2}
     - target: {fileID: -8679921383154817045, guid: 129452964c7fbe14e806ef47a3135dbf, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.8043
@@ -40349,6 +40345,10 @@ PrefabInstance:
       value: Hallway2
       objectReference: {fileID: 0}
     - target: {fileID: 2536626935583966767, guid: 129452964c7fbe14e806ef47a3135dbf, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ae81215a4ff855e49b16be951d46c767, type: 2}
+    - target: {fileID: -1892828320364048030, guid: af8607f7ae525474aa50445982b4458c, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: ae81215a4ff855e49b16be951d46c767, type: 2}
