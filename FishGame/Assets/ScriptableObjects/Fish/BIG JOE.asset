@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 967a2efd902c44443baef4ac565f3fb9, type: 3}
+  m_Name: BIG JOE
+  m_EditorClassIdentifier: Assembly-CSharp::FishData
+  id: joe
+  name: BIG JOE
+  description: Made a small fortune off of... fishy business.
+  tier: 4
+  price: 5000
+  stackAmount: 1
+  image: {fileID: 21300000, guid: 3dc261c710408f04598fdde2a8671336, type: 3}

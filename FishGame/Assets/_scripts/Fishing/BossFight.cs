@@ -13,6 +13,7 @@ public class BossFight : MonoBehaviour, IFishingMinigame
     private IInputSource inputSource;
     public RectTransform reticle;
     public RectTransform sweetSpot;
+    public BoatAugment boatAugment;
 
     public RectTransform gameBackground;
     float gameBounds = 20f;
@@ -29,6 +30,8 @@ public class BossFight : MonoBehaviour, IFishingMinigame
     public int hitsToWin = 3;
     public Animator gunAnimator;
     public Animator fishAnimator;
+    public GameObject muzzleFlash;
+    ParticleSystem[] muzzleParticles;
 
     [Header("Player")]
     public Slider playerHealthSlider;
@@ -83,6 +86,7 @@ public class BossFight : MonoBehaviour, IFishingMinigame
 
         sweetSpot.gameObject.SetActive(false);
         goldenSweetSpot.gameObject.SetActive(false);
+        muzzleParticles = muzzleFlash.GetComponentsInChildren<ParticleSystem>();
 
         //StartMinigame();
     }
@@ -106,6 +110,19 @@ public class BossFight : MonoBehaviour, IFishingMinigame
         RandomizeSweetSpot();
         RandomizeGoldenSweetSpot();
         gameUI.SetActive(true);
+        int currentBoat = boatAugment.CurrentBoatIndex;
+        if (currentBoat == 0)
+        {
+            hitsToLose = 1;
+        }
+        else if (currentBoat == 1)
+        {
+            hitsToLose = 3;
+        }
+        else if (currentBoat == 2)
+        {
+            hitsToLose = 5;
+        }
         reticle.localPosition = new Vector3(0, 0, 0);
         directionRight = true;
         targetBound = gameBounds;
@@ -329,6 +346,7 @@ public class BossFight : MonoBehaviour, IFishingMinigame
             playerHits++;
             AudioManager.instance.PlayOneShot(6);
             gunAnimator.SetTrigger("Shoot");
+            PlayMuzzleFlash();
             Shake();
             playerHealthSlider.value = ((float)hitsToLose - (float)playerHits) / (float)hitsToLose;
             playerWaitTimer = 0;
@@ -423,6 +441,15 @@ public class BossFight : MonoBehaviour, IFishingMinigame
         float target = movingRight ? limit : -limit;
         spot.localPosition = new Vector3(
             Mathf.MoveTowards(x, target, gameSpeed / 2 * Time.deltaTime), 0, 0);
+    }
+
+    void PlayMuzzleFlash()
+    {
+        foreach (var p in muzzleParticles)
+        {
+            p.Clear();
+            p.Play();
+        }
     }
 
     void Shake()

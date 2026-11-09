@@ -10,6 +10,9 @@ public class BoatAugment : AugmentBehaviour
     public GameObject[] medEngines;
     public GameObject[] rocketEngines;
 
+    public int CurrentBoatIndex { get; private set; }
+    public GameObject CurrentBoat => boats[CurrentBoatIndex];
+
     public BoatController boatController;
     private FishInventory Inventory
     {
@@ -77,6 +80,7 @@ public class BoatAugment : AugmentBehaviour
         }
 
         boats[index].SetActive(true);
+        CurrentBoatIndex = index;
     }
 
     private void SetEngine(int index)

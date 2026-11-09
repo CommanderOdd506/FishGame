@@ -7,6 +7,7 @@ public class BossRewardPopup : MonoBehaviour, IScreen
     [SerializeField] private GameObject bossRewardPanel;
     bool panelActive;
 
+    public FishData BigJoeData;
     public void ToggleBossPopupPanel()
     {
         panelActive = !panelActive;
@@ -19,6 +20,10 @@ public class BossRewardPopup : MonoBehaviour, IScreen
 
     }
 
+    public void ButtonPressed()
+    {
+        FishingManager.instance.AddFish(1, BigJoeData);
+    }
 
     //interface
 
