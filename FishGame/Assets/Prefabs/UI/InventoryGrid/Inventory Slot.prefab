@@ -86,6 +86,7 @@ GameObject:
   - component: {fileID: 2119005526916997460}
   - component: {fileID: 7161122883175491570}
   - component: {fileID: 8101501243629973421}
+  - component: {fileID: 7407787571595939543}
   m_Layer: 5
   m_Name: Image
   m_TagString: Untagged
@@ -150,6 +151,20 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &7407787571595939543
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2272094050939283130}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d1a881f048c24f4ab39a886b147323c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StarFoilEffect
+  randomPhase: 1
+  phase: 48.324543
 --- !u!1 &4749656537553373649
 GameObject:
   m_ObjectHideFlags: 0
@@ -248,6 +263,7 @@ MonoBehaviour:
   debugText: {fileID: 593659119581299801}
   image: {fileID: 8101501243629973421}
   starIcon: {fileID: 1180331615293547593}
+  starFoilMat: {fileID: 2100000, guid: 288ec7b6f07758443b8c9052c255c44b, type: 2}
 --- !u!114 &7129206032222381057
 MonoBehaviour:
   m_ObjectHideFlags: 0

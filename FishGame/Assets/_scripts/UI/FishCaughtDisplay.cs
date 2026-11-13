@@ -6,11 +6,14 @@ public class FishCaughtDisplay : MonoBehaviour
     public float popupTime = 3;
     public Image fishImage;
     public GameObject popupPanel;
+    public Material starFoilMat;
 
     private float displayTimer;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private StarFoilEffect foil;
+
     void Start()
     {
+        foil = fishImage.GetComponent<StarFoilEffect>();
         FishingManager.instance.FishCaught += FishCaught;
         popupPanel.SetActive(false);
     }
@@ -28,15 +31,21 @@ public class FishCaughtDisplay : MonoBehaviour
         }
     }
 
-    private void FishCaught(FishData data)
+    private void FishCaught(FishData data, FishVariant variant)
     {
         popupPanel.SetActive(true);
         fishImage.sprite = data.image;
+
+        bool isStar = variant == FishVariant.Star;
+        fishImage.material = isStar ? starFoilMat : null;
+        if (foil != null) foil.enabled = isStar;
+
         displayTimer = popupTime;
     }
 
-    private void OnDisable()
+    private void OnDestroy()
     {
-        FishingManager.instance.FishCaught -= FishCaught;
+        if (FishingManager.instance != null)
+            FishingManager.instance.FishCaught -= FishCaught;
     }
 }

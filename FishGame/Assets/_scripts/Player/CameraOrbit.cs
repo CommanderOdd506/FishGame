@@ -12,6 +12,11 @@ public class CameraOrbit : MonoBehaviour
     private float yaw;
     private float pitch;
 
+    public void SetSensitiviy(float sensitivity)
+    {
+        this.sensitivity = sensitivity;
+    }
+
     private void Awake()
     {
 

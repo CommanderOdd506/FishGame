@@ -7,15 +7,19 @@ public class Settings : MonoBehaviour
     public static Settings instance;
 
     [SerializeField] private AudioMixer mainMixer;
+    [SerializeField] private CameraOrbit cameraOrbit;
+
     // Keys - keep them in one place so you don't typo them
 
     [SerializeField] private Slider masterSlider;
     [SerializeField] private Slider musicSlider;
     [SerializeField] private Slider sfxSlider;
+    [SerializeField] private Slider senSlider;
 
     private const string MasterVolumeKey = "MasterVolume";
     private const string MusicVolumeKey = "MusicVolume";
     private const string SfxVolumeKey = "SfxVolume";
+    private const string SensKey = "Sens";
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
@@ -40,6 +44,7 @@ public class Settings : MonoBehaviour
         LoadMasterVolume();
         LoadMusicVolume();
         LoadSfxVolume();
+        LoadSens();
     }
 
     //Audio
@@ -80,6 +85,15 @@ public class Settings : MonoBehaviour
         PlayerPrefs.Save();
     }
 
+    public void SetCameraSensitivity()
+    {
+        float newSens = senSlider.value;
+
+        cameraOrbit.SetSensitiviy(newSens);
+        PlayerPrefs.SetFloat(SensKey, newSens);
+        PlayerPrefs.Save();
+    }
+
 
     public void LoadMasterVolume()
     {
@@ -109,5 +123,13 @@ public class Settings : MonoBehaviour
         float volumeInDecibels = Mathf.Log10(clampedValue) * 20f;
         mainMixer.SetFloat(SfxVolumeKey, volumeInDecibels);
         sfxSlider.value = sfxVolume;
+    }
+
+    public void LoadSens()
+    {
+        float sensValue = PlayerPrefs.GetFloat(SensKey, .7f); // 1f = default if never saved
+
+        cameraOrbit.SetSensitiviy(sensValue);
+        senSlider.value = sensValue;
     }
 }

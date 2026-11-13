@@ -11,10 +11,16 @@ public class InventorySlot : MonoBehaviour
     public Image image;
     public Fish fish;
     public GameObject starIcon;
+    public Material starFoilMat;
 
     private Button button;
     public event Action<InventorySlot> SlotSelected;
+    private StarFoilEffect foil;
 
+    private void Awake()
+    {
+        foil = image.GetComponent<StarFoilEffect>();
+    }
     private void Start()
     {
         button = GetComponent<Button>();
@@ -29,8 +35,12 @@ public class InventorySlot : MonoBehaviour
             fish = fishInput;
         }
 
+
         bool isStarFish = state == SlotState.Occupied && fish != null && fish.variant == FishVariant.Star;
-        starIcon.SetActive(isStarFish);
+        if (starIcon != null) starIcon.SetActive(isStarFish);
+
+        image.material = isStarFish ? starFoilMat : null;
+        if (foil != null) foil.enabled = isStarFish;
 
         switch (state)
         {

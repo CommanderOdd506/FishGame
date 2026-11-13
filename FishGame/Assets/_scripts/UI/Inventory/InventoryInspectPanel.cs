@@ -7,17 +7,18 @@ public class InventoryInspectPanel : MonoBehaviour
     public Image inspectImage;
     public TextMeshProUGUI fishName;
     public GameObject inspectPanel;
+    public Material starFoilMat;
 
     private InventorySlot selectedSlot;
+    private StarFoilEffect inspectFoil;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        inspectFoil = inspectImage.GetComponent<StarFoilEffect>();
         inventoryGridView.SlotSelected += InspectInventorySlot;
         inspectPanel.SetActive(false);
     }
 
-    // Update is called once per frame
     void InspectInventorySlot(InventorySlot inventorySlot)
     {
         Fish fish = inventorySlot.fish;
@@ -26,6 +27,11 @@ public class InventoryInspectPanel : MonoBehaviour
         {
             inspectPanel.gameObject.SetActive(true);
             inspectImage.sprite = fish.data.image;
+
+            bool isStar = fish.variant == FishVariant.Star;
+            inspectImage.material = isStar ? starFoilMat : null;
+            if (inspectFoil != null) inspectFoil.enabled = isStar;
+
             fishName.text = fish.data.name;
             selectedSlot = inventorySlot;
         }
@@ -46,6 +52,10 @@ public class InventoryInspectPanel : MonoBehaviour
         selectedSlot.fish = null;
         inspectPanel.gameObject.SetActive(false);
         fishName.text = "";
+
+        inspectImage.material = null;
+        if (inspectFoil != null) inspectFoil.enabled = false;
+
         selectedSlot = null;
     }
 }

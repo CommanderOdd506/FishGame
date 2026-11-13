@@ -29,7 +29,7 @@ public class FishingManager : MonoBehaviour, ISaveable
     //Events
     public event Action EnteredHotspot;
     public event Action LeftHotspot;
-    public event Action<FishData> FishCaught;
+    public event Action<FishData, FishVariant> FishCaught;
 
     public event Action<bool> FishingStateChanged;
     public event Action FishingStopped;
@@ -114,7 +114,7 @@ public class FishingManager : MonoBehaviour, ISaveable
             FishData fishToAdd = currentHotspot.fish[UnityEngine.Random.Range(0, currentHotspot.fish.Length)];
             FishVariant caughtVariant = UnityEngine.Random.value < starChance ? FishVariant.Star : FishVariant.Normal;
             inventory.TryAddFish(fishToAdd, caughtVariant, 1);
-            FishCaught?.Invoke(fishToAdd);
+            FishCaught?.Invoke(fishToAdd, caughtVariant);
         }
         else
         {
