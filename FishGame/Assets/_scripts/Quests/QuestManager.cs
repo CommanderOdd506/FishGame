@@ -85,7 +85,7 @@ public class QuestManager : MonoBehaviour, ISaveable
     {
         int fishAmount = UnityEngine.Random.Range(1, fishCountMax + 1);
 
-        int reputationAmount = fishTier * 5;
+        int reputationAmount = fishTier * 15;
         reputationAmount += (fishAmount - 1) * 2;
         //int coinAmount = UnityEngine.Random.Range(10, 26);    
 
