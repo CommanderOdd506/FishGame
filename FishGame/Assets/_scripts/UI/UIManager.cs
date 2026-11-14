@@ -7,6 +7,9 @@ public class UIManager : MonoBehaviour
 
     public MonoBehaviour[] Screens;
 
+    [Header("Audio")]
+    public BoatEngineAudio boatEngineAudio;
+
     Dictionary<ScreenID, IScreen> _screens;
 
     IScreen _activeScreen;
@@ -75,6 +78,8 @@ public class UIManager : MonoBehaviour
                 _screenHistory.Add(screenID);
             }
         }
+
+        UpdateEngineAudio();
     }
 
 
@@ -85,6 +90,8 @@ public class UIManager : MonoBehaviour
             _activeScreen.OnHide();
             _activeScreen = null;
         }
+
+        UpdateEngineAudio();
     }
 
     public void CloseAllScreens()
@@ -114,5 +121,14 @@ public class UIManager : MonoBehaviour
     public bool IsLastScreen()
     {
         return _screenHistory.Count <= 1;
+    }
+
+    // any screen open = engine muted, no screen open = engine on
+    void UpdateEngineAudio()
+    {
+        if (boatEngineAudio == null) return;
+
+        bool isAnyScreenOpen = _activeScreen != null;
+        boatEngineAudio.SetEngineAudioEnabled(!isAnyScreenOpen);
     }
 }

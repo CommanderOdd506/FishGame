@@ -10,6 +10,12 @@ public class BoatAugment : AugmentBehaviour
     public GameObject[] medEngines;
     public GameObject[] rocketEngines;
 
+    [Header("Engine Sounds")]
+    public BoatEngineAudio boatEngineAudio;
+    public EngineSoundProfile dualEngineSound;   // small prop
+    public EngineSoundProfile medEngineSound;    // big prop
+    public EngineSoundProfile rocketEngineSound; // jet
+
     public int CurrentBoatIndex { get; private set; }
     public GameObject CurrentBoat => boats[CurrentBoatIndex];
 
@@ -99,28 +105,37 @@ public class BoatAugment : AugmentBehaviour
             engine.SetActive(false);
         }
 
+        // no engine = no sound, unless a case below picks one
+        EngineSoundProfile engineSound = null;
+
         switch (index)
         {
-            case -1:
-                return;
             case 0:
                 foreach (var engine in dualEngines)
                 {
                     engine.SetActive(true);
                 }
+                engineSound = dualEngineSound;
                 break;
             case 1:
                 foreach (var engine in medEngines)
                 {
                     engine.SetActive(true);
                 }
+                engineSound = medEngineSound;
                 break;
             case 2:
                 foreach (var engine in rocketEngines)
                 {
                     engine.SetActive(true);
                 }
+                engineSound = rocketEngineSound;
                 break;
+        }
+
+        if (boatEngineAudio != null)
+        {
+            boatEngineAudio.SetEngineProfile(engineSound);
         }
     }
 

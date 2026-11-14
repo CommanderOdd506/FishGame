@@ -39,6 +39,8 @@ public class BoatController : MonoBehaviour
 
     // Public Properties
     public float CurrentSpeed => currentSpeed;
+    // 0 to 1, how fast we are compared to our normal (non-boost) top speed. Used by engine audio.
+    public float SpeedPercent => standardMoveSpeed > 0f ? Mathf.Clamp01(Mathf.Abs(currentSpeed) / standardMoveSpeed) : 0f;
     public float MaxSpeed => maxSpeed;
     public float CurrentMoveSpeed => moveSpeedMultiplier;
     public float Acceleration => acceleration;
