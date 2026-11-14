@@ -20,7 +20,7 @@ public class FishingRodAugment : AugmentBehaviour
     {
         base.ResetToDefaults();
         fishingCooldown.SetCooldown(2);
-        sweetSpotQTE.SetGoldenWidth(40);
+        sweetSpotQTE.SetGoldenWidth(15);
         sweetSpotQTE.SetGoldenSweetSpotActive(false);
     }
     public override void UnlockUpgrade(StatKey key, int level)

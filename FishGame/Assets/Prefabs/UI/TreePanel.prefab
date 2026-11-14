@@ -98,6 +98,11 @@ MonoBehaviour:
   rootTransform: {fileID: 2842321898717715831}
   nodeGroup: {fileID: 6790014769695379006}
   navigateButton: {fileID: 9128526931775331040}
+  scrollRect: {fileID: 4381555811212770684}
+  linePrefab: {fileID: 3004720292368033096, guid: fdc943cbafe127346855a13eaab75fba, type: 3}
+  lineThickness: 8
+  lineEdgePadding: 0
+  roundNodes: 1
 --- !u!1 &779985901945426466
 GameObject:
   m_ObjectHideFlags: 0

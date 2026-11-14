@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AugmentData
   id: radar
   name: Sonar
-  description: 
+  description: Unlock sonar ping.
   cost: 100
   type: 0
   upgrades:
   - key: 7
     statName: Duration
-    description: 
+    description: Hotspot timer duration.
     levelEntries:
     - statValue: 6
       cost: 100
@@ -30,7 +30,7 @@ MonoBehaviour:
       cost: 300
   - key: 3
     statName: Range
-    description: 
+    description: Increase ping distance.
     levelEntries:
     - statValue: 40
       cost: 100
@@ -40,7 +40,7 @@ MonoBehaviour:
       cost: 300
   - key: 8
     statName: Cooldown
-    description: Increase the rate between uses.
+    description: Decrease sonar cooldown.
     levelEntries:
     - statValue: 10
       cost: 60
@@ -48,3 +48,4 @@ MonoBehaviour:
       cost: 100
     - statValue: 6
       cost: 160
+  rootNodeSprite: {fileID: 21300000, guid: 3eff40c910f9fd240b22feab21079f93, type: 3}

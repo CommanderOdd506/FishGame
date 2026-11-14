@@ -6,8 +6,10 @@ public class InventoryInspectPanel : MonoBehaviour
     public InventoryGridView inventoryGridView;
     public Image inspectImage;
     public TextMeshProUGUI fishName;
+    public TextMeshProUGUI fishCost;
     public GameObject inspectPanel;
     public Material starFoilMat;
+    public GameObject starIcon;
 
     private InventorySlot selectedSlot;
     private StarFoilEffect inspectFoil;
@@ -17,6 +19,7 @@ public class InventoryInspectPanel : MonoBehaviour
         inspectFoil = inspectImage.GetComponent<StarFoilEffect>();
         inventoryGridView.SlotSelected += InspectInventorySlot;
         inspectPanel.SetActive(false);
+        SetStarEffect(false);
     }
 
     void InspectInventorySlot(InventorySlot inventorySlot)
@@ -27,11 +30,8 @@ public class InventoryInspectPanel : MonoBehaviour
         {
             inspectPanel.gameObject.SetActive(true);
             inspectImage.sprite = fish.data.image;
-
-            bool isStar = fish.variant == FishVariant.Star;
-            inspectImage.material = isStar ? starFoilMat : null;
-            if (inspectFoil != null) inspectFoil.enabled = isStar;
-
+            SetStarEffect(fish.variant == FishVariant.Star);
+            fishCost.text = fish.Price.ToString();
             fishName.text = fish.data.name;
             selectedSlot = inventorySlot;
         }
@@ -44,18 +44,32 @@ public class InventoryInspectPanel : MonoBehaviour
         Fish fish = selectedSlot.fish;
         FishingManager.instance.inventory.RemoveFish(fish, 1);
 
-        HideInspectPanel();
+        RefreshSelectedSlot();
+    }
+
+    // RemoveFish fires OnChanged, which redraws the grid and updates selectedSlot.fish.
+    // If the slot still holds a fish (same stack, or whatever shifted into it), re-inspect it.
+    private void RefreshSelectedSlot()
+    {
+        if (selectedSlot != null && selectedSlot.fish != null)
+            InspectInventorySlot(selectedSlot);
+        else
+            HideInspectPanel();
     }
 
     private void HideInspectPanel()
     {
-        selectedSlot.fish = null;
         inspectPanel.gameObject.SetActive(false);
         fishName.text = "";
-
-        inspectImage.material = null;
-        if (inspectFoil != null) inspectFoil.enabled = false;
-
+        fishCost.text = "";
+        SetStarEffect(false);
         selectedSlot = null;
+    }
+
+    void SetStarEffect(bool isStar)
+    {
+        inspectImage.material = isStar ? starFoilMat : null;
+        if (inspectFoil != null) inspectFoil.enabled = isStar;
+        if (starIcon != null) starIcon.SetActive(isStar);
     }
 }

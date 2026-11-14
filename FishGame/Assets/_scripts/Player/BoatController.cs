@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 [RequireComponent(typeof(Rigidbody))]
 public class BoatController : MonoBehaviour
@@ -8,7 +9,10 @@ public class BoatController : MonoBehaviour
     [SerializeField] private Transform cameraTransform;
 
     [Header("Speeds")]
-    [SerializeField] private float standardMoveSpeed = 5f;
+    // Speed with 0 engine upgrades. Serialized values are loaded before ANY Awake runs,
+    // so other scripts can safely read StartMoveSpeed no matter the script order.
+    [FormerlySerializedAs("standardMoveSpeed")]
+    [SerializeField] private float baseMoveSpeed = 5f;
     [SerializeField] private float turnSpeed = 90f;
     [SerializeField] private float acceleration = 20f;
     [SerializeField] private float maxSpeed = 40f;
@@ -24,7 +28,7 @@ public class BoatController : MonoBehaviour
     private Rigidbody body;
 
     private float currentSpeed;
-    private float startMoveSpeed = 3;
+    private float standardMoveSpeed = -1f; // -1 = not set yet
     private float startingYPosition;
 
     private float moveSpeedMultiplier;
@@ -44,12 +48,14 @@ public class BoatController : MonoBehaviour
     public Vector3 TravelRight => -boatMesh.right;
 
     public float StandardMoveSpeed => standardMoveSpeed;
-    public float StartMoveSpeed => startMoveSpeed;
+    public float StartMoveSpeed => baseMoveSpeed;
     public float VFXReferenceSpeed => vfxReferenceSpeed;
 
     private void Awake()
     {
-        startMoveSpeed = standardMoveSpeed;
+        // Only fall back to base if no upgrade/reset has set a speed yet
+        // (another script's Awake may have already called SetStandardMoveSpeed).
+        if (standardMoveSpeed < 0f) standardMoveSpeed = baseMoveSpeed;
         inputSource = GetComponent<IInputSource>();
         body = GetComponent<Rigidbody>();
         startingYPosition = transform.position.y;

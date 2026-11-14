@@ -10,11 +10,15 @@ public class ShopInspectPanel : MonoBehaviour
     public TextMeshProUGUI fishName;
     public TextMeshProUGUI fishPrice;
     public GameObject inspectPanelElements;
+    public Material starFoilMat;
+    public GameObject starIcon;
 
     private InventorySlot selectedSlot;
+    private StarFoilEffect inspectFoil;
 
     void Start()
     {
+        inspectFoil = inspectImage.GetComponent<StarFoilEffect>();
         inventoryGridView.SlotSelected += InspectInventorySlot;
         HidePanel();
     }
@@ -35,6 +39,9 @@ public class ShopInspectPanel : MonoBehaviour
 
         selectedSlot = inventorySlot;
         inspectImage.sprite = inventorySlot.fish.data.image;
+
+        SetStarEffect(inventorySlot.fish.variant == FishVariant.Star);
+
         fishName.text = inventorySlot.fish.data.name;
         fishPrice.text = inventorySlot.fish.Price.ToString();
         inspectPanelElements.SetActive(true);
@@ -50,13 +57,31 @@ public class ShopInspectPanel : MonoBehaviour
         FishingManager.instance.inventory.RemoveFish(fish, 1);
         playerWallet.TryAdd(price);
 
-        if (fish.count <= 0)
+        RefreshSelectedSlot();
+    }
+
+    // RemoveFish fires OnChanged, which redraws the grid and updates selectedSlot.fish.
+    // If the slot still holds a fish (same stack, or whatever shifted into it), re-inspect it.
+    void RefreshSelectedSlot()
+    {
+        if (selectedSlot != null && selectedSlot.fish != null)
+            InspectInventorySlot(selectedSlot);
+        else
             HidePanel();
     }
 
-    void HidePanel()
+    // CHANGED: public so ShopManager can clear it after Sell All
+    public void HidePanel()
     {
         inspectPanelElements.SetActive(false);
+        SetStarEffect(false);
         selectedSlot = null;
+    }
+
+    void SetStarEffect(bool isStar)
+    {
+        inspectImage.material = isStar ? starFoilMat : null;
+        if (inspectFoil != null) inspectFoil.enabled = isStar;
+        if (starIcon != null) starIcon.SetActive(isStar);
     }
 }

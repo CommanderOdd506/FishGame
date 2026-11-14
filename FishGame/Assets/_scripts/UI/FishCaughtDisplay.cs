@@ -7,6 +7,7 @@ public class FishCaughtDisplay : MonoBehaviour
     public Image fishImage;
     public GameObject popupPanel;
     public Material starFoilMat;
+    public GameObject starIcon;
 
     private float displayTimer;
     private StarFoilEffect foil;
@@ -39,6 +40,7 @@ public class FishCaughtDisplay : MonoBehaviour
         bool isStar = variant == FishVariant.Star;
         fishImage.material = isStar ? starFoilMat : null;
         if (foil != null) foil.enabled = isStar;
+        if (starIcon != null) starIcon.SetActive(isStar);
 
         displayTimer = popupTime;
     }

@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AugmentData
   id: dash
   name: Dash
-  description: 
+  description: Unlock Dash.
   cost: 20
   type: 0
   upgrades:
   - key: 0
     statName: Speed
-    description: Enables the boat's boost! Useful for getting around.
+    description: Increase boost Speed.
     levelEntries:
     - statValue: 20
       cost: 20
@@ -32,7 +32,7 @@ MonoBehaviour:
       cost: 100
   - key: 1
     statName: Duration
-    description: Increases the length of each boost.
+    description: Icrease boost Duration.
     levelEntries:
     - statValue: 1.2
       cost: 20
@@ -40,7 +40,7 @@ MonoBehaviour:
       cost: 40
   - key: 2
     statName: Rate
-    description: Boost more often!
+    description: Decrease boost cooldown.
     levelEntries:
     - statValue: 4
       cost: 20
@@ -48,3 +48,4 @@ MonoBehaviour:
       cost: 60
     - statValue: 2
       cost: 100
+  rootNodeSprite: {fileID: 21300000, guid: da3ac2fae6f05ba489313232fe7f01f4, type: 3}

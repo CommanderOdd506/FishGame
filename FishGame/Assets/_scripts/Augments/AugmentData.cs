@@ -10,5 +10,6 @@ public class AugmentData : ScriptableObject
     public int cost;
     public AugmentType type;
     public Upgrade[] upgrades;
+    public Sprite rootNodeSprite;
 }
 

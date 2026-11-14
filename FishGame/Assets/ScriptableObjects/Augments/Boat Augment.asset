@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: Boat Augment
   m_EditorClassIdentifier: Assembly-CSharp::AugmentData
   id: boat
-  name: Boat Upgrades
+  name: Boat
   description: 
   cost: 1
   type: 1
   upgrades:
   - key: 4
     statName: Inv. Size
-    description: Increases Player Inventory. Useful for extending fishing ventures.
+    description: Increases Player Inventory.
     levelEntries:
     - statValue: 8
       cost: 100
@@ -38,7 +38,7 @@ MonoBehaviour:
       cost: 300
   - key: 5
     statName: Engine
-    description: Increases base movement speed
+    description: Increases base speed.
     levelEntries:
     - statValue: 5
       cost: 100
@@ -46,3 +46,4 @@ MonoBehaviour:
       cost: 200
     - statValue: 8
       cost: 300
+  rootNodeSprite: {fileID: 21300000, guid: cf40942d51c4bf046a3a23d3699a4847, type: 3}

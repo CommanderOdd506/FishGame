@@ -49,6 +49,9 @@ public class MechanicTreeHandler : MonoBehaviour
     {
         if (isSliding) return;
 
+        // ADDED: close the inspect panel so it doesn't keep showing an augment that slid away
+        if (AugmentInspectPanel.Instance != null) AugmentInspectPanel.Instance.Close();
+
         centerIndex = WrapIndex(centerIndex + direction);
 
         // the offscreen tree on one side jumps to the offscreen slot on the other side
@@ -111,6 +114,12 @@ public class MechanicTreeHandler : MonoBehaviour
 
         isSliding = false;
         UpdateCenteredTree();
+
+        // ADDED: every tree that isn't centered is off screen now, so reset it to the bottom for when it comes back
+        for (int slotIndex = 0; slotIndex < treesInSlots.Length; slotIndex++)
+        {
+            if (slotIndex != centerSlot) treesInSlots[slotIndex].ScrollToBottom();
+        }
     }
 
     void PlaceTree(AugmentTree tree, int slotIndex)

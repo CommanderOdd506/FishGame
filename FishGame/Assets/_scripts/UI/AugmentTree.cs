@@ -18,6 +18,17 @@ public class AugmentTree : MonoBehaviour
     // invisible button behind the nodes, used to pull this tree into the middle
     public Button navigateButton;
 
+    // ADDED: the scroll view this tree sits in, snapped back to the bottom when the tree leaves the center
+    public ScrollRect scrollRect;
+
+    // ADDED: lines connecting the nodes. linePrefab is just a UI Image (any sprite or plain color)
+    public GameObject linePrefab;
+    public float lineThickness = 8f;
+    // ADDED: lines stop at each node's edge instead of running under it. Positive = gap, negative = tuck under a bit
+    public float lineEdgePadding = 0f;
+    // ADDED: node art is a circle, so measure to the circle's edge instead of the square rect's corner
+    public bool roundNodes = true;
+
     private AugmentData currentData;
     private List<List<AugmentTreeNode>> columnNodes = new List<List<AugmentTreeNode>>();
 
@@ -52,7 +63,8 @@ public class AugmentTree : MonoBehaviour
         AugmentTreeNode rootTreeNode = rootNode.GetComponent<AugmentTreeNode>();
         rootTreeNode.InitializeNode(data, cost: data.cost);
         rootAugmentNode = rootTreeNode;
-        Vector2 rootPos = rootNode.GetComponent<RectTransform>().anchoredPosition;
+        RectTransform rootRect = rootNode.GetComponent<RectTransform>();
+        Vector2 rootPos = rootRect.anchoredPosition;
         int columnCount = data.upgrades.Length;
 
         for (int columnIndex = 0; columnIndex < columnCount; columnIndex++)
@@ -66,6 +78,9 @@ public class AugmentTree : MonoBehaviour
 
             float x = (columnIndex - (columnCount - 1) / 2f) * nodeXSpacing;
 
+            // ADDED: each column's line starts at the root, then chains node to node going up
+            RectTransform previousNodeRect = rootRect;
+
             for (int levelIndex = 0; levelIndex < upgrade.levelEntries.Length; levelIndex++)
             {
                 GameObject childNode = Instantiate(treeNodePrefab, rootNode.transform.parent);
@@ -77,9 +92,67 @@ public class AugmentTree : MonoBehaviour
 
                 RectTransform rt = childNode.GetComponent<RectTransform>();
                 rt.anchoredPosition = rootPos + new Vector2(x, y);
+
+                DrawLine(previousNodeRect, rt);
+                previousNodeRect = rt;
             }
         }
         RefreshAllColumns();
+    }
+
+    // ADDED: stretches a line from the edge of one node to the edge of another,
+    // so nothing is hidden underneath a node when it goes see-through
+    void DrawLine(RectTransform fromNode, RectTransform toNode)
+    {
+        if (linePrefab == null) return;
+
+        GameObject line = Instantiate(linePrefab, rootTransform);
+        line.transform.SetAsFirstSibling(); // draw behind the nodes
+
+        RectTransform lineRect = line.GetComponent<RectTransform>();
+
+        // use the same anchors as the nodes so the positions line up
+        lineRect.anchorMin = fromNode.anchorMin;
+        lineRect.anchorMax = fromNode.anchorMax;
+
+        // pivot on the left edge so the line grows out from the starting node
+        lineRect.pivot = new Vector2(0f, 0.5f);
+
+        Vector2 centerToCenter = toNode.anchoredPosition - fromNode.anchoredPosition;
+        Vector2 direction = centerToCenter.normalized;
+
+        // move each end out from the node's center to its edge
+        float startTrim = DistanceToEdge(fromNode, direction) + lineEdgePadding;
+        float endTrim = DistanceToEdge(toNode, direction) + lineEdgePadding;
+        float lineLength = centerToCenter.magnitude - startTrim - endTrim;
+
+        // nodes are touching/overlapping, nothing to draw
+        if (lineLength <= 0f)
+        {
+            Destroy(line);
+            return;
+        }
+
+        lineRect.anchoredPosition = fromNode.anchoredPosition + direction * startTrim;
+        lineRect.sizeDelta = new Vector2(lineLength, lineThickness);
+
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        lineRect.localRotation = Quaternion.Euler(0f, 0f, angle);
+        lineRect.localScale = Vector3.one;
+    }
+
+    // how far from a node's center to the edge of its rect, going in this direction
+    float DistanceToEdge(RectTransform node, Vector2 direction)
+    {
+        Vector2 halfSize = node.rect.size * 0.5f;
+
+        // circle: same distance in every direction
+        if (roundNodes) return Mathf.Min(halfSize.x, halfSize.y);
+
+        float distanceToSide = Mathf.Abs(direction.x) > 0.0001f ? halfSize.x / Mathf.Abs(direction.x) : float.MaxValue;
+        float distanceToTopOrBottom = Mathf.Abs(direction.y) > 0.0001f ? halfSize.y / Mathf.Abs(direction.y) : float.MaxValue;
+
+        return Mathf.Min(distanceToSide, distanceToTopOrBottom);
     }
 
     // removes the old nodes so this tree can be reused for a different augment
@@ -95,6 +168,14 @@ public class AugmentTree : MonoBehaviour
     {
         nodeGroup.interactable = isCentered;
         nodeGroup.blocksRaycasts = isCentered;
+    }
+
+    // ADDED: called by MechanicTreeHandler once this tree has slid off screen
+    public void ScrollToBottom()
+    {
+        if (scrollRect == null) return;
+        scrollRect.velocity = Vector2.zero;           // stop any leftover fling
+        scrollRect.verticalNormalizedPosition = 0f;   // 0 = bottom, 1 = top
     }
 
     void HandleAugmentUnlocked(AugmentData augmentData)

@@ -32,6 +32,8 @@ public class Settings : MonoBehaviour
         {
             Destroy(gameObject);
         }
+
+        senSlider.onValueChanged.AddListener(v => Debug.Log($"Sens slider -> {v}", senSlider));
     }
 
     private void Start()
@@ -127,7 +129,9 @@ public class Settings : MonoBehaviour
 
     public void LoadSens()
     {
-        float sensValue = PlayerPrefs.GetFloat(SensKey, .7f); // 1f = default if never saved
+        float sensValue = PlayerPrefs.GetFloat(SensKey, .7f);
+
+        Debug.Log($"LoadSens: {sensValue}", senSlider);
 
         cameraOrbit.SetSensitiviy(sensValue);
         senSlider.value = sensValue;
