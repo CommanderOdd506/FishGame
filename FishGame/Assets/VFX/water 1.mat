@@ -51,28 +51,29 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _DepthDistance: 30.2
-    - _FoamAmount: 0.1
-    - _FoamCutoff: -1.48
-    - _FoamGradientNoise: 32.5
-    - _FoamScale: 35.2
-    - _FoamSpeed: 0.01
-    - _IntersectionWidth: 0.62
+    - _DepthDistance: 3.66
+    - _FoamAmount: 59.1
+    - _FoamCutoff: 12.13
+    - _FoamGradientNoise: 29.4
+    - _FoamScale: 42.4
+    - _FoamSpeed: 0.04
+    - _IntersectionWidth: 1.03
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _RefractionGradientNoise: -0.22
+    - _RefractionGradientNoise: 1
     - _RefractionScale: 8.28
     - _RefractionSpeed: 0.1
-    - _RefractionStrength: 0.01
-    - _WaterAlpha: 0.68
+    - _RefractionStrength: 0.02
+    - _VisabilityDepth: 4.09
+    - _WaterAlpha: 0.19
     - _WaveGradientNoise: 2
     - _WaveScale: 29.9
     - _WaveSpeed: 0.07
     - _WaveStrength: 0.00002
     m_Colors:
-    - _DeepColor: {r: 0.19517621, g: 0.5664951, b: 0.8113208, a: 1}
-    - _FoamColor: {r: 0.6114721, g: 0.79028404, b: 0.8584906, a: 1}
+    - _DeepColor: {r: 0.07880917, g: 0.18464297, b: 0.21698111, a: 1}
+    - _FoamColor: {r: 1, g: 1, b: 1, a: 1}
     - _IntersectionFoamColor: {r: 1, g: 1, b: 1, a: 1}
-    - _ShallowColor: {r: 0.30588236, g: 0.4117647, b: 0.50980395, a: 1}
+    - _ShallowColor: {r: 0.13389996, g: 0.545256, b: 0.5566038, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
