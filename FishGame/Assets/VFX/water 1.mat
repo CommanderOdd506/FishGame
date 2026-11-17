@@ -51,7 +51,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _DepthDistance: 3.66
+    - _DepthDistance: 3.77
     - _FoamAmount: 59.1
     - _FoamCutoff: 12.13
     - _FoamGradientNoise: 29.4
@@ -64,7 +64,7 @@ Material:
     - _RefractionScale: 8.28
     - _RefractionSpeed: 0.1
     - _RefractionStrength: 0.02
-    - _VisabilityDepth: 4.09
+    - _VisabilityDepth: 4.41
     - _WaterAlpha: 0.19
     - _WaveGradientNoise: 2
     - _WaveScale: 29.9
