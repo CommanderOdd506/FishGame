@@ -3311,7 +3311,7 @@ MonoBehaviour:
       - gameObject: {fileID: 0}
       - gameObject: {fileID: 0}
       selectedSlot: 0
-      selected: 0
+      selected: 1
       colorTag: 0
       customPreviewImage: {fileID: 0}
     - name: TreePaintLarge
@@ -4261,7 +4261,7 @@ MonoBehaviour:
       customPreviewImage: {fileID: 0}
     - name: shrub_L
       settings:
-        brushRadius: 1
+        brushRadius: 0.34867844
         brushSpacing: 0.5
         brushOverlapCheckMode: 0
         brushOverlapDistance: 0.5
@@ -8671,7 +8671,7 @@ MonoBehaviour:
       customPreviewImage: {fileID: 0}
     - name: Tree_Circular2
       settings:
-        brushRadius: 1
+        brushRadius: 0.4304672
         brushSpacing: 0.5
         brushOverlapCheckMode: 0
         brushOverlapDistance: 0.5
@@ -8986,7 +8986,7 @@ MonoBehaviour:
       customPreviewImage: {fileID: 0}
     - name: Tree_Circular4
       settings:
-        brushRadius: 1
+        brushRadius: 0.25418657
         brushSpacing: 0.5
         brushOverlapCheckMode: 0
         brushOverlapDistance: 0.5
@@ -9301,7 +9301,7 @@ MonoBehaviour:
       customPreviewImage: {fileID: 0}
     - name: TreeStump
       settings:
-        brushRadius: 1
+        brushRadius: 0.47829688
         brushSpacing: 0.5
         brushOverlapCheckMode: 0
         brushOverlapDistance: 0.5
@@ -11501,7 +11501,7 @@ MonoBehaviour:
       - gameObject: {fileID: 0}
       - gameObject: {fileID: 0}
       selectedSlot: 0
-      selected: 1
+      selected: 0
       colorTag: 0
       customPreviewImage: {fileID: 0}
     - name: Gem_PentCluster
