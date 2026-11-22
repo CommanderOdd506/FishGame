@@ -13,7 +13,8 @@ public enum ScreenID
     Settings = 7,
     Beastiary = 8,
     BossPopup = 9,
-    BossReward = 10
+    BossReward = 10,
+    Casino = 11
 }
 
 public interface IScreen
