@@ -5776,7 +5776,6 @@ RectTransform:
   - {fileID: 430403148}
   - {fileID: 894468162}
   - {fileID: 1997146693}
-  - {fileID: 1758156326}
   - {fileID: 2002612717}
   - {fileID: 725480113}
   - {fileID: 432411742}
@@ -31741,7 +31740,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1310725001
 RectTransform:
   m_ObjectHideFlags: 0
@@ -43682,7 +43681,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1663396396
 RectTransform:
   m_ObjectHideFlags: 0
@@ -46324,12 +46323,12 @@ RectTransform:
   m_GameObject: {fileID: 1758156325}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.48516676, y: 0.48516676, z: 0.48516676}
+  m_LocalScale: {x: 0.4851668, y: 0.4851668, z: 0.4851668}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1712033156}
   - {fileID: 725916545}
-  m_Father: {fileID: 257393118}
+  m_Father: {fileID: 1950957667}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
@@ -51253,6 +51252,7 @@ RectTransform:
   - {fileID: 2037238718}
   - {fileID: 1303570375}
   - {fileID: 1484810003}
+  - {fileID: 1758156326}
   m_Father: {fileID: 257393118}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -52328,7 +52328,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StarFoilEffect
   randomPhase: 1
-  phase: 59.23272
+  phase: 80.168594
 --- !u!1 &2009678543
 GameObject:
   m_ObjectHideFlags: 0
