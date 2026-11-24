@@ -20,6 +20,9 @@ public class DialogueNode
 
     [Tooltip("Optional. This line also finishes when DialogueManager.instance.CompleteStep(key) is called with this key.")]
     public string completionKey;
+
+    [Tooltip("Tutorial only. How many times the step has to be reported before this line finishes (e.g. 3 fish).")]
+    [Min(1)] public int requiredCount = 1;
 }
 
 [CreateAssetMenu(fileName = "NewDialogue", menuName = "Dialogue/Dialogue")]

@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8fdba35feb2cc1419d696f5276bd733, type: 3}
+  m_Name: Finish Dialogue
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueData
+  npcName: Tsuki
+  npcPortrait: {fileID: 21300000, guid: dec892eeb16a512418be7ee4837d1dfd, type: 3}
+  nodes:
+  - speaker: 0
+    text: Alright you've eaten enough of my time.
+    isSkippable: 1
+    useAutoSkip: 0
+    autoSkipTime: 3
+    completionKey: 
+    requiredCount: 1
+  - speaker: 0
+    text: Go catch some more fish, I'll be in touch.
+    isSkippable: 1
+    useAutoSkip: 1
+    autoSkipTime: 10
+    completionKey: 
+    requiredCount: 1

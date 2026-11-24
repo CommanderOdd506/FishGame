@@ -28,6 +28,7 @@ public class DialogueManager : MonoBehaviour
     // Events (fire once when the panel opens / once when the whole queue is empty)
     public event Action DialogueStarted;
     public event Action DialogueEnded;
+    public event Action<DialogueNode> NodeStarted;
 
     private readonly Queue<DialogueData> dialogueQueue = new Queue<DialogueData>();
     private DialogueData currentDialogue;
@@ -108,6 +109,7 @@ public class DialogueManager : MonoBehaviour
                 currentNode = node;
                 advanceRequested = false;
                 stepCompleted = false;
+                NodeStarted?.Invoke(node);
 
                 ShowSpeaker(node);
                 yield return TypeText(node.text);
