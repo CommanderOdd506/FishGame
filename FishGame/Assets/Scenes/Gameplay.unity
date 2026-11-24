@@ -10659,7 +10659,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56ba5e01c6bab1344a36fea70d5f1fd1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CasinoUI
-  screenID: 0
+  screenID: 11
   casinoPanel: {fileID: 699526506}
   playButton: {fileID: 1009882046}
   selectFishButton: {fileID: 458449563}
@@ -10673,7 +10673,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   casinoFishVariant: 0
-  openOnStart: 1
+  openOnStart: 0
   testStarFish: {fileID: 11400000, guid: 75f6b4a8d291b6a4db0516ac09439377, type: 2}
   testStarFishAmount: 3
 --- !u!114 &416488992
@@ -18573,7 +18573,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &699526507
 RectTransform:
   m_ObjectHideFlags: 0
@@ -30331,7 +30331,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StarFoilEffect
   randomPhase: 1
-  phase: 14.731836
+  phase: 11.044121
 --- !u!1 &1081726571
 GameObject:
   m_ObjectHideFlags: 0
@@ -60494,7 +60494,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StarFoilEffect
   randomPhase: 1
-  phase: 87.61034
+  phase: 53.500824
 --- !u!1 &2009678543
 GameObject:
   m_ObjectHideFlags: 0
@@ -66660,7 +66660,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3246288225628686417, guid: 9aced0d3e00d61c42a71edd6e62784f2, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 330.3516
+      value: 314.9299
       objectReference: {fileID: 0}
     - target: {fileID: 3246288225628686417, guid: 9aced0d3e00d61c42a71edd6e62784f2, type: 3}
       propertyPath: m_LocalPosition.y
@@ -66668,11 +66668,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3246288225628686417, guid: 9aced0d3e00d61c42a71edd6e62784f2, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 71.543945
+      value: 81.63193
       objectReference: {fileID: 0}
     - target: {fileID: 3246288225628686417, guid: 9aced0d3e00d61c42a71edd6e62784f2, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.27988616
+      value: 0.81521547
       objectReference: {fileID: 0}
     - target: {fileID: 3246288225628686417, guid: 9aced0d3e00d61c42a71edd6e62784f2, type: 3}
       propertyPath: m_LocalRotation.x
@@ -66680,7 +66680,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3246288225628686417, guid: 9aced0d3e00d61c42a71edd6e62784f2, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.9600332
+      value: -0.57915777
       objectReference: {fileID: 0}
     - target: {fileID: 3246288225628686417, guid: 9aced0d3e00d61c42a71edd6e62784f2, type: 3}
       propertyPath: m_LocalRotation.z
@@ -66692,7 +66692,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3246288225628686417, guid: 9aced0d3e00d61c42a71edd6e62784f2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 147.493
+      value: -70.783
       objectReference: {fileID: 0}
     - target: {fileID: 3246288225628686417, guid: 9aced0d3e00d61c42a71edd6e62784f2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
