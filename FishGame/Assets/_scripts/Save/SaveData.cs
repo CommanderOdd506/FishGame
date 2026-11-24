@@ -13,6 +13,7 @@ public class SaveData
     public QuestSaveEntry quest2;
     public string[] caughtFishIds;
     public int lastDock = 0;
+    public bool tutorialComplete;
 }
 
 [System.Serializable]

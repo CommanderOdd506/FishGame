@@ -19,11 +19,9 @@ public class TutorialSection
     public GameObject[] turnOffAtEnd;
 }
 
-public class TutorialManager : MonoBehaviour
+public class TutorialManager : MonoBehaviour, ISaveable
 {
     public static TutorialManager instance;
-
-    private const string SaveKey = "TutorialSectionIndex";
 
     [Tooltip("Plays in order, one after another.")]
     [SerializeField] private List<TutorialSection> sections = new List<TutorialSection>();
@@ -35,7 +33,6 @@ public class TutorialManager : MonoBehaviour
     [SerializeField] private GameObject[] tutorialProps;
 
     [Header("Testing")]
-    [SerializeField] private bool resetProgressOnPlay;
     [SerializeField] private bool skipTutorial;
 
     // TutorialLockedUI listens to this to refresh itself
@@ -43,8 +40,16 @@ public class TutorialManager : MonoBehaviour
 
     public bool IsFinished => currentSectionIndex >= sections.Count;
 
+    // Your save system checks this and refuses to save while it's true
+    public bool IsTutorialRunning => tutorialBegun && !IsFinished;
+
     private int currentSectionIndex;
     private bool sectionIsPlaying;
+
+    // The tutorial begins once BOTH Start has run and the save has loaded, in whichever order they happen
+    private bool hasStarted;
+    private bool hasLoaded;
+    private bool tutorialBegun;
     private readonly HashSet<string> unlockedKeys = new HashSet<string>();
     private readonly Dictionary<string, int> stepCounts = new Dictionary<string, int>();
     private DialogueNode currentNode;
@@ -60,16 +65,34 @@ public class TutorialManager : MonoBehaviour
             Destroy(gameObject);
             return;
         }
+    }
 
-        if (resetProgressOnPlay)
-        {
-            PlayerPrefs.DeleteKey(SaveKey);
-        }
+    public void Save(SaveData saveData)
+    {
+        saveData.tutorialComplete = IsFinished;
+    }
 
-        currentSectionIndex = skipTutorial ? sections.Count : PlayerPrefs.GetInt(SaveKey, 0);
+    // Called on a new game too (empty SaveData), same as FishingManager.Load
+    public void Load(SaveData saveData)
+    {
+        // Only the first load decides the tutorial. A mid-session "Clear Save" just
+        // deletes the file, so the tutorial plays next time you launch.
+        if (tutorialBegun) return;
 
-        // Replay sections the player already got through (loading a save mid-tutorial),
-        // in order, so every object ends up in the right on/off state
+        bool tutorialDone = saveData.tutorialComplete || skipTutorial;
+        currentSectionIndex = tutorialDone ? sections.Count : 0;
+
+        hasLoaded = true;
+        TryBeginTutorial();
+    }
+
+    private void TryBeginTutorial()
+    {
+        if (!hasStarted || !hasLoaded || tutorialBegun) return;
+        tutorialBegun = true;
+
+        // If the tutorial is already done, run every section's on/off changes
+        // in order so every object ends up in its final state
         for (int i = 0; i < currentSectionIndex && i < sections.Count; i++)
         {
             foreach (string key in sections[i].unlockOnStart)
@@ -82,6 +105,9 @@ public class TutorialManager : MonoBehaviour
 
         SetObjectsActive(inactiveUntilFinished, IsFinished);
         SetObjectsActive(tutorialProps, !IsFinished);
+        UnlocksChanged?.Invoke();
+
+        PlayCurrentSection();
     }
 
     private void ApplySectionStart(TutorialSection section)
@@ -116,7 +142,8 @@ public class TutorialManager : MonoBehaviour
             FishingManager.instance.FishCaught += HandleFishCaught;
         }
 
-        PlayCurrentSection();
+        hasStarted = true;
+        TryBeginTutorial();
     }
 
     private void OnDestroy()
@@ -182,13 +209,15 @@ public class TutorialManager : MonoBehaviour
         sectionIsPlaying = false;
         ApplySectionEnd(sections[currentSectionIndex]);
         currentSectionIndex++;
-        PlayerPrefs.SetInt(SaveKey, currentSectionIndex);
 
         if (IsFinished)
         {
             UnlocksChanged?.Invoke(); // unlocks everything left
             SetObjectsActive(inactiveUntilFinished, true);
             SetObjectsActive(tutorialProps, false);
+
+            // First save of the game happens right here
+            if (SaveSystem.instance != null) SaveSystem.instance.SaveGame();
         }
         else
         {

@@ -22744,6 +22744,38 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2327080090961150902, guid: 4bcf2a7272455a645ae186121e06beda, type: 3}
   m_PrefabInstance: {fileID: 810255255}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &813078576
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 813078577}
+  m_Layer: 0
+  m_Name: GameObject (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &813078577
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 813078576}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 323, y: 0, z: 70.3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1507758360}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &816547456
 GameObject:
   m_ObjectHideFlags: 0
@@ -31239,7 +31271,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StarFoilEffect
   randomPhase: 1
-  phase: 6.8704486
+  phase: 0.3639698
 --- !u!1 &1081726571
 GameObject:
   m_ObjectHideFlags: 0
@@ -34976,6 +35008,7 @@ MonoBehaviour:
     unlockOnStart: []
     turnOnAtStart:
     - {fileID: 621346194}
+    - {fileID: 813078576}
     turnOffAtStart:
     - {fileID: 1662385486}
     turnOnAtEnd: []
@@ -35028,9 +35061,8 @@ MonoBehaviour:
   - {fileID: 1963417651}
   - {fileID: 1746460712}
   tutorialProps:
-  - {fileID: 621346194}
+  - {fileID: 813078576}
   - {fileID: 1782499428}
-  resetProgressOnPlay: 1
   skipTutorial: 0
 --- !u!1 &1206058822
 GameObject:
@@ -47362,7 +47394,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 813078577}
     m_Modifications:
     - target: {fileID: 35963192343352720, guid: b514519b2968997428771296e43600c2, type: 3}
       propertyPath: ColorModule.gradient.maxGradient.atime1
@@ -47394,7 +47426,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5525967610716675492, guid: b514519b2968997428771296e43600c2, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7827926903171410761, guid: b514519b2968997428771296e43600c2, type: 3}
       propertyPath: m_LocalScale.x
@@ -47410,7 +47442,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7827926903171410761, guid: b514519b2968997428771296e43600c2, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 323
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7827926903171410761, guid: b514519b2968997428771296e43600c2, type: 3}
       propertyPath: m_LocalPosition.y
@@ -47418,7 +47450,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7827926903171410761, guid: b514519b2968997428771296e43600c2, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 70.3
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7827926903171410761, guid: b514519b2968997428771296e43600c2, type: 3}
       propertyPath: m_LocalRotation.w
@@ -47450,7 +47482,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8930295717615348955, guid: b514519b2968997428771296e43600c2, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -47466,6 +47498,11 @@ PrefabInstance:
 --- !u!224 &1507758359 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8567645127254534891, guid: b514519b2968997428771296e43600c2, type: 3}
+  m_PrefabInstance: {fileID: 1507758358}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1507758360 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7827926903171410761, guid: b514519b2968997428771296e43600c2, type: 3}
   m_PrefabInstance: {fileID: 1507758358}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1508904448
@@ -62463,7 +62500,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StarFoilEffect
   randomPhase: 1
-  phase: 41.186672
+  phase: 17.041492
 --- !u!1 &2009678543
 GameObject:
   m_ObjectHideFlags: 0
@@ -70411,7 +70448,7 @@ SceneRoots:
   - {fileID: 1747731297}
   - {fileID: 1356373116}
   - {fileID: 2146706635}
-  - {fileID: 1507758358}
+  - {fileID: 813078577}
   - {fileID: 1746460713}
   - {fileID: 1132173076}
   - {fileID: 772970739}

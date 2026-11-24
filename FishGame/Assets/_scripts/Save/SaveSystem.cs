@@ -67,7 +67,7 @@ public class SaveSystem : MonoBehaviour
     {
         try
         {
-            // convert C# object data into a JSON string. 
+            // convert C# object data into a JSON string.
             string json = JsonUtility.ToJson(data, true);
 
             // 2. Write the JSON string to the file path
@@ -164,6 +164,13 @@ public class SaveSystem : MonoBehaviour
 
     private void WriteSave()
     {
+        // Blocks every save path: SaveGame, the queued save in Update, and FlushSave on pause/quit
+        if (TutorialManager.instance != null && TutorialManager.instance.IsTutorialRunning)
+        {
+            savePending = false;
+            return;
+        }
+
         SaveData data = new SaveData();
 
         foreach (var item in saveables)
