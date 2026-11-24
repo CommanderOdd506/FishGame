@@ -115,6 +115,11 @@ public class SaveSystem : MonoBehaviour
         }
     }
 
+    public static bool HasSaveFile()
+    {
+        return File.Exists(SaveFilePath);
+    }
+
     [ContextMenu("Clear Save")]
     public void ResetGame()
     {
