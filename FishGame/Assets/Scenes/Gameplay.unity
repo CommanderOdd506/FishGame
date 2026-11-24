@@ -790,14 +790,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 39518335}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0.8191521, z: 0, w: 0.57357645}
+  m_LocalRotation: {x: -0, y: 0.12759313, z: -0, w: 0.99182665}
   m_LocalPosition: {x: -89.780014, y: -0.000000059604645, z: 71.240005}
   m_LocalScale: {x: 3, y: 1, z: 3}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 482992920}
   m_Father: {fileID: 1356373116}
-  m_LocalEulerAnglesHint: {x: 0, y: -110, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 14.661, z: 0}
 --- !u!1001 &41679741
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -36647,6 +36647,8 @@ GameObject:
   - component: {fileID: 1425232377}
   - component: {fileID: 1425232378}
   - component: {fileID: 1425232379}
+  - component: {fileID: 1425232381}
+  - component: {fileID: 1425232380}
   m_Layer: 0
   m_Name: AudioManager
   m_TagString: Untagged
@@ -36802,6 +36804,76 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1425232380
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1425232376}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d75fa1e3658553a4c96bcc8ea624b0c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  audioSource: {fileID: 0}
+  audioEntries:
+  - audioID: 0
+    name: Cast
+    clip: {fileID: 8300000, guid: 4c3bc58929ebef34980cf9156c29ff37, type: 3}
+  - audioID: 1
+    name: Back
+    clip: {fileID: 8300000, guid: 13e1dd30be65d194d946fd7a6234d542, type: 3}
+  - audioID: 2
+    name: Back
+    clip: {fileID: 8300000, guid: 7a6c5b6b2c0021e49b4180f7b4dbb68d, type: 3}
+  - audioID: 3
+    name: Open
+    clip: {fileID: 8300000, guid: 417cd36eef279eb429fcb7b9cfd02a62, type: 3}
+  - audioID: 4
+    name: Pull
+    clip: {fileID: 8300000, guid: a89ee1cf967e4f84987ab55b4504755d, type: 3}
+  - audioID: 5
+    name: Radar
+    clip: {fileID: 8300000, guid: f113c1e4745d80a4db7169158d0135d9, type: 3}
+  - audioID: 6
+    name: Gun
+    clip: {fileID: 8300000, guid: 44d8544250ed3ba418a15a9eeba385dc, type: 3}
+--- !u!114 &1425232381
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1425232376}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d75fa1e3658553a4c96bcc8ea624b0c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  audioSource: {fileID: 0}
+  audioEntries:
+  - audioID: 0
+    name: Cast
+    clip: {fileID: 8300000, guid: 4c3bc58929ebef34980cf9156c29ff37, type: 3}
+  - audioID: 1
+    name: Back
+    clip: {fileID: 8300000, guid: 13e1dd30be65d194d946fd7a6234d542, type: 3}
+  - audioID: 2
+    name: Back
+    clip: {fileID: 8300000, guid: 7a6c5b6b2c0021e49b4180f7b4dbb68d, type: 3}
+  - audioID: 3
+    name: Open
+    clip: {fileID: 8300000, guid: 417cd36eef279eb429fcb7b9cfd02a62, type: 3}
+  - audioID: 4
+    name: Pull
+    clip: {fileID: 8300000, guid: a89ee1cf967e4f84987ab55b4504755d, type: 3}
+  - audioID: 5
+    name: Radar
+    clip: {fileID: 8300000, guid: f113c1e4745d80a4db7169158d0135d9, type: 3}
+  - audioID: 6
+    name: Gun
+    clip: {fileID: 8300000, guid: 44d8544250ed3ba418a15a9eeba385dc, type: 3}
 --- !u!1 &1426122061 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7556010492334999856, guid: 085d8b097aa419840af2637c6289a8c5, type: 3}
@@ -52328,7 +52400,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StarFoilEffect
   randomPhase: 1
-  phase: 80.168594
+  phase: 13.855303
 --- !u!1 &2009678543
 GameObject:
   m_ObjectHideFlags: 0
@@ -57506,7 +57578,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3246288225628686417, guid: 9aced0d3e00d61c42a71edd6e62784f2, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.27988616
+      value: -0.887551
       objectReference: {fileID: 0}
     - target: {fileID: 3246288225628686417, guid: 9aced0d3e00d61c42a71edd6e62784f2, type: 3}
       propertyPath: m_LocalRotation.x
@@ -57514,7 +57586,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3246288225628686417, guid: 9aced0d3e00d61c42a71edd6e62784f2, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.9600332
+      value: 0.46070954
       objectReference: {fileID: 0}
     - target: {fileID: 3246288225628686417, guid: 9aced0d3e00d61c42a71edd6e62784f2, type: 3}
       propertyPath: m_LocalRotation.z
@@ -57526,7 +57598,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3246288225628686417, guid: 9aced0d3e00d61c42a71edd6e62784f2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 147.493
+      value: 305.134
       objectReference: {fileID: 0}
     - target: {fileID: 3246288225628686417, guid: 9aced0d3e00d61c42a71edd6e62784f2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z

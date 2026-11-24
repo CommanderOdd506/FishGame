@@ -55,7 +55,7 @@ public class SceneLoader : MonoBehaviour
     private IEnumerator LoadWorldRoutine()
     {
         IsLoading = true;
-
+        yield return new WaitForSeconds(1f);
         yield return LoadSceneIfNeeded(environmentSceneName);
         yield return LoadSceneIfNeeded(gameplaySceneName);
 

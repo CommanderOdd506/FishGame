@@ -13,6 +13,7 @@ public class SaveSystem : MonoBehaviour
     public float minSaveInterval = 1f;
     private float lastSaveTime = float.NegativeInfinity;
     private bool savePending;
+    public static string SaveFilePath => Path.Combine(Application.persistentDataPath, "savefile.json");
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
@@ -28,7 +29,22 @@ public class SaveSystem : MonoBehaviour
             Destroy(this);
         }
     }
+    public static void DeleteSaveFile()
+    {
+        try
+        {
+            if (File.Exists(SaveFilePath)) File.Delete(SaveFilePath);
 
+            string tempFilePath = SaveFilePath + ".tmp";   // leftover from atomic write
+            if (File.Exists(tempFilePath)) File.Delete(tempFilePath);
+
+            Debug.Log("Save file deleted.");
+        }
+        catch (System.Exception exception)
+        {
+            Debug.LogError($"Failed to delete save: {exception.Message}");
+        }
+    }
     void Start()
     {
         saveables = FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None).OfType<ISaveable>().ToArray();
