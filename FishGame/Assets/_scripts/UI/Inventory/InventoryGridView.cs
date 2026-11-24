@@ -11,6 +11,9 @@ public class InventoryGridView : MonoBehaviour
     public int maxInventorySize = 20;
     public GameObject inventorySlotPrefab;
 
+    // Turn on for grids that should only show Star variant fish (casino picker)
+    public bool starOnly = false;
+
     private InventorySlot selectedSlot;
 
     public event Action<InventorySlot> SlotSelected;
@@ -19,20 +22,37 @@ public class InventoryGridView : MonoBehaviour
     List<InventorySlot> slots = new List<InventorySlot>();
     void Start()
     {
-        inventory = FishingManager.instance.GetFishInventory();
-        inventory.OnChanged += DisplayInventoryGrid;
+        Refresh();
+    }
 
-        InitializeSlots();
+    // Safe to call any time, even before Start has run.
+    // The casino picker calls this every time it opens.
+    public void Refresh()
+    {
+        if (inventory == null)
+        {
+            inventory = FishingManager.instance.GetFishInventory();
+            if (inventory == null)
+            {
+                Debug.LogWarning(name + ": no inventory found on FishingManager");
+                return;
+            }
+            inventory.OnChanged += DisplayInventoryGrid;
+            InitializeSlots();
+        }
+
         DisplayInventoryGrid(inventory);
     }
 
     private void OnDestroy()
     {
-        inventory.OnChanged -= DisplayInventoryGrid;
+        if (inventory != null)
+            inventory.OnChanged -= DisplayInventoryGrid;
 
         foreach (InventorySlot slot in slots)
         {
-            slot.SlotSelected -= UpdateSelectedSlot;
+            if (slot != null)
+                slot.SlotSelected -= UpdateSelectedSlot;
         }
     }
 
@@ -61,6 +81,13 @@ public class InventoryGridView : MonoBehaviour
         {
             InitializeSlots();
         }
+
+        if (starOnly)
+        {
+            DisplayStarFishOnly(inventory);
+            return;
+        }
+
         for (int i = 0; i < inventory.inventoryCap; i++)
         {
             if (i < inventory.inventoryCap)
@@ -82,6 +109,29 @@ public class InventoryGridView : MonoBehaviour
                 slots[i].gameObject.SetActive(false);
             }
         }
+    }
+
+    // Packs Star fish into the first slots and hides the rest
+    void DisplayStarFishOnly(FishInventory inventory)
+    {
+        int slotIndex = 0;
+        for (int i = 0; i < inventory.inventoryCap; i++)
+        {
+            Fish fish = inventory.GetFishByIndex(i);
+            if (fish != null && fish.variant == FishVariant.Star)
+            {
+                slots[slotIndex].gameObject.SetActive(true);
+                slots[slotIndex].Draw(SlotState.Occupied, fish);
+                slotIndex++;
+            }
+        }
+
+        for (int i = slotIndex; i < slots.Count; i++)
+        {
+            slots[i].gameObject.SetActive(false);
+        }
+
+        Debug.Log(name + ": star fish drawn = " + slotIndex);
     }
 
     private void UpdateSelectedSlot(InventorySlot slot)
