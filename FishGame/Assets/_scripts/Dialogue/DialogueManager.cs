@@ -29,6 +29,7 @@ public class DialogueManager : MonoBehaviour
     public event Action DialogueStarted;
     public event Action DialogueEnded;
     public event Action<DialogueNode> NodeStarted;
+    public event Action<DialogueData> DialogueFinished; // fires after EACH dialogue in the queue
 
     private readonly Queue<DialogueData> dialogueQueue = new Queue<DialogueData>();
     private DialogueData currentDialogue;
@@ -115,6 +116,8 @@ public class DialogueManager : MonoBehaviour
                 yield return TypeText(node.text);
                 yield return WaitForNodeToFinish(node);
             }
+
+            DialogueFinished?.Invoke(currentDialogue);
         }
 
         currentDialogue = null;

@@ -14,6 +14,8 @@ public class SaveData
     public string[] caughtFishIds;
     public int lastDock = 0;
     public bool tutorialComplete;
+    public MilestoneCounterSave[] milestoneCounters;
+    public string[] completedMilestones;
 }
 
 [System.Serializable]
