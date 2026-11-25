@@ -18,7 +18,7 @@ MonoBehaviour:
   - speaker: 0
     text: 'Hello... Hello... is this thing working? '
     isSkippable: 1
-    useAutoSkip: 0
+    useAutoSkip: 1
     autoSkipTime: 5
     completionKey: 
     requiredCount: 1

@@ -18,14 +18,14 @@ MonoBehaviour:
   - speaker: 0
     text: Alright you've eaten enough of my time.
     isSkippable: 1
-    useAutoSkip: 0
+    useAutoSkip: 1
     autoSkipTime: 3
     completionKey: 
     requiredCount: 1
   - speaker: 0
     text: Go catch some more fish, I'll be in touch.
     isSkippable: 1
-    useAutoSkip: 1
+    useAutoSkip: 0
     autoSkipTime: 10
     completionKey: 
     requiredCount: 1

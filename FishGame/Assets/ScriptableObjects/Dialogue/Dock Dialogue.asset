@@ -18,8 +18,8 @@ MonoBehaviour:
   - speaker: 0
     text: Not bad for your first time out.
     isSkippable: 1
-    useAutoSkip: 0
-    autoSkipTime: 3
+    useAutoSkip: 1
+    autoSkipTime: 6
     completionKey: 
     requiredCount: 1
   - speaker: 0
