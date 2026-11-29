@@ -14,7 +14,8 @@ public enum ScreenID
     Beastiary = 8,
     BossPopup = 9,
     BossReward = 10,
-    Casino = 11
+    Plinko = 11,
+    Wheel = 12
 }
 
 public interface IScreen

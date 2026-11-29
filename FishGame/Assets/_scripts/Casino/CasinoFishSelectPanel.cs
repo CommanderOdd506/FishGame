@@ -1,10 +1,13 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 // Put this on the select-fish popup root (a child of the casino panel).
 // Its InventoryGridView should have starOnly turned on.
+// Works with any casino game (PlinkoUI, WheelUI). Each game needs its own picker.
 public class CasinoFishSelectPanel : MonoBehaviour
 {
-    public CasinoUI casinoUI;
+    [FormerlySerializedAs("casinoUI")]
+    public CasinoGameUI casinoGame;
     public InventoryGridView inventoryGridView;
     public GameObject panel;
 
@@ -40,13 +43,13 @@ public class CasinoFishSelectPanel : MonoBehaviour
     {
         if (inventorySlot == null || inventorySlot.fish == null) return;
 
-        // CasinoUI hides this popup.
-        casinoUI.SelectFish(inventorySlot.fish);
+        // The casino game hides this popup.
+        casinoGame.SelectFish(inventorySlot.fish);
     }
 
     // Hook up to a close/X button on the popup.
     public void CloseButton()
     {
-        casinoUI.CancelSelectFish();
+        casinoGame.CancelSelectFish();
     }
 }

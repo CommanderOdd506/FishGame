@@ -1,12 +1,10 @@
 using UnityEngine;
 
-public enum PlinkoRewardType { Multiplier, Nothing, CasinoFish }
-
 // Put this on each trigger collider at the bottom of the board.
 [RequireComponent(typeof(Collider))]
 public class PlinkoSlot : MonoBehaviour
 {
-    public PlinkoRewardType rewardType = PlinkoRewardType.Multiplier;
+    public CasinoRewardType rewardType = CasinoRewardType.Multiplier;
 
     // Only used when rewardType is Multiplier. 0.5 = half the fish price back, 2 = double.
     public float multiplier = 2f;
