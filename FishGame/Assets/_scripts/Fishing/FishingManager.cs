@@ -89,20 +89,19 @@ public class FishingManager : MonoBehaviour, ISaveable
         }
     }
 
-    public void AddFish(int amount, FishData fish = null)
+    public void AddFish(int amount, FishData fish = null, FishVariant variant = FishVariant.Normal)
     {
         if (fish == null)
         {
             for (int i = 0; i < amount; i++)
             {
-                inventory.TryAddFish(allFishData[UnityEngine.Random.Range(0, allFishData.Length)], FishVariant.Normal, 1);
+                inventory.TryAddFish(allFishData[UnityEngine.Random.Range(0, allFishData.Length)], variant, 1);
             }
         }
         else
         {
-            inventory.TryAddFish(fish, FishVariant.Normal, 1);
+            inventory.TryAddFish(fish, variant, 1);
         }
-
     }
 
     public void HandleMinigameCompletion(bool conclusion)

@@ -18,7 +18,10 @@ public class DebugMenu : MonoBehaviour
     {
         SaveSystem.instance.SaveGame();
     }
-
+    public void AddStarFish(int amount)
+    {
+        FishingManager.instance.AddFish(amount, null, FishVariant.Star);
+    }
     public void ClearSave()
     {
         SaveSystem.instance.ResetGame();

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 // Plinko version of the casino. All shared stuff lives in CasinoGameUI.
 public class PlinkoUI : CasinoGameUI
@@ -6,6 +7,10 @@ public class PlinkoUI : CasinoGameUI
     [Header("Plinko")]
     public PlinkoDropper dropper;
     public float stuckTimeout = 8f;
+
+    [Header("Selected Fish Image (static)")]
+    public Image fishImage;
+    public Material starFoilMat;
 
     private float dropTimer;
 
@@ -37,6 +42,7 @@ public class PlinkoUI : CasinoGameUI
     protected override void ShowSelectedFish(Fish fish)
     {
         dropper.ShowFish(fish);
+        ShowStaticFishImage(fish);
     }
 
     protected override void StartGame()
@@ -48,10 +54,33 @@ public class PlinkoUI : CasinoGameUI
     protected override void ClearGame()
     {
         dropper.Hide();
+        HideStaticFishImage();
     }
 
     void OnLandedInSlot(PlinkoSlot slot)
     {
+        // Fish image stays up for the whole drop, then disappears with the result
+        HideStaticFishImage();
         FinishRound(slot.rewardType, slot.multiplier);
+    }
+
+    void ShowStaticFishImage(Fish fish)
+    {
+        if (fishImage == null) return;
+
+        fishImage.sprite = fish.data.image;
+
+        bool isStar = fish.variant == FishVariant.Star;
+        fishImage.material = isStar ? starFoilMat : null;
+
+        StarFoilEffect foil = fishImage.GetComponent<StarFoilEffect>();
+        if (foil != null) foil.enabled = isStar;
+
+        fishImage.gameObject.SetActive(true);
+    }
+
+    void HideStaticFishImage()
+    {
+        if (fishImage != null) fishImage.gameObject.SetActive(false);
     }
 }

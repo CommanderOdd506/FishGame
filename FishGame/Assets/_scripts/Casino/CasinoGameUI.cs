@@ -24,6 +24,11 @@ public abstract class CasinoGameUI : MonoBehaviour, IScreen
     public GameObject resultPanel;
     public TextMeshProUGUI resultText;
 
+    [Header("Result Popup Extras (optional)")]
+    public Image resultFishImage;          // shows the casino fish you won
+    public GameObject resultCoinGroup;     // parent of the coin image + coin text
+    public TextMeshProUGUI resultCoinText; // shows the coins you won
+
     [Header("Rewards")]
     public PlayerWallet playerWallet;
     public FishData[] casinoFishPool;
@@ -138,6 +143,8 @@ public abstract class CasinoGameUI : MonoBehaviour, IScreen
     {
         if (state != CasinoState.Playing) return;
 
+        // Hide both extras first, GiveReward turns on the one that matches the reward
+        HideResultExtras();
         resultText.text = GiveReward(rewardType, multiplier);
         resultPanel.SetActive(true);
         SetState(CasinoState.Result);
@@ -150,23 +157,52 @@ public abstract class CasinoGameUI : MonoBehaviour, IScreen
             case CasinoRewardType.Multiplier:
                 int payout = Mathf.RoundToInt(playedFishPrice * multiplier);
                 playerWallet.TryAdd(payout);
-                return "x" + multiplier + "! You won " + payout + "!";
+                ShowResultCoins(payout);
+                return "x" + multiplier + " Multiplier!";
 
             case CasinoRewardType.CasinoFish:
                 if (casinoFishPool == null || casinoFishPool.Length == 0)
-                    return "No casino fish set up!";
+                    return "No casino fish.";
 
                 FishData prizeFish = casinoFishPool[Random.Range(0, casinoFishPool.Length)];
                 bool wasAdded = FishingManager.instance.inventory.TryAddFish(prizeFish, casinoFishVariant);
+                ShowResultFish(prizeFish);
 
                 return wasAdded
                     ? "You won a " + prizeFish.name + "!"
-                    : "You won a " + prizeFish.name + "... but your inventory is full!";
+                    : "Inventory full!";
 
             case CasinoRewardType.Nothing:
             default:
-                return "Nothing this time...";
+                return "You Lose...";
         }
+    }
+
+    // ---------- Result popup extras ----------
+
+    void ShowResultCoins(int payout)
+    {
+        if (resultCoinText != null)
+        {
+            resultCoinText.text = "+" + payout;
+            resultCoinText.gameObject.SetActive(true);
+        }
+        if (resultCoinGroup != null) resultCoinGroup.SetActive(true);
+    }
+
+    void ShowResultFish(FishData prizeFish)
+    {
+        if (resultFishImage == null) return;
+
+        resultFishImage.sprite = prizeFish.image;
+        resultFishImage.gameObject.SetActive(true);
+    }
+
+    void HideResultExtras()
+    {
+        if (resultCoinGroup != null) resultCoinGroup.SetActive(false);
+        if (resultCoinText != null) resultCoinText.gameObject.SetActive(false);
+        if (resultFishImage != null) resultFishImage.gameObject.SetActive(false);
     }
 
     // ---------- Helpers ----------

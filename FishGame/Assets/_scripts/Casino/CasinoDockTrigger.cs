@@ -1,18 +1,15 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-// Same idea as DockTrigger: sail into the trigger, press Interact, and it opens the casino screen.
-// Put this on a trigger collider near the casino. Make one per casino game if you want
-// (set casinoScreen to ScreenID.Casino for plinko, ScreenID.CasinoWheel for the wheel).
+// Same as DockTrigger, but opens a casino screen.
+// Sail into the trigger, then press Interact OR tap the UIButton (hook its OnClick to Dock()).
+// Set casinoScreen to ScreenID.Casino for plinko, ScreenID.CasinoWheel for the wheel.
 public class CasinoDockTrigger : MonoBehaviour
 {
     public ScreenID casinoScreen;
-
-    // Optional: turns green when the player is in range, red when not
     public Renderer myRenderer;
-
-    // Optional extra hooks (sounds, camera moves, tutorial steps, etc)
     public UnityEvent playerDocked;
+    public GameObject UIButton;
 
     private IInputSource inputSource;
     private bool playerCollided;
@@ -20,12 +17,14 @@ public class CasinoDockTrigger : MonoBehaviour
 
     private void Start()
     {
-        SetRendererColor(Color.red);
+        if (myRenderer != null)
+            myRenderer.material.color = Color.red;
     }
 
     private void Update()
     {
-        if (inputSource == null) return;
+        if (inputSource == null)
+            return;
 
         InputState input = inputSource.ReadInput();
 
@@ -33,39 +32,53 @@ public class CasinoDockTrigger : MonoBehaviour
         bool interactPressed = input.Interact && !interactWasHeld;
         interactWasHeld = input.Interact;
 
-        if (!playerCollided || !interactPressed) return;
+        if (playerCollided && interactPressed)
+        {
+            Debug.Log("Player Tried to Dock at Casino");
+            Dock();
+        }
+    }
 
+    // Hook the UIButton's OnClick to this
+    public void Dock()
+    {
         // Don't reopen (and reset) the casino if a screen is already open, like mid-spin
-        if (UIManager.Instance.HasOpenScreen) return;
+        if (UIManager.Instance.HasOpenScreen)
+            return;
 
-        Debug.Log("Player docked at casino");
+        Debug.Log("Docked at Casino");
         UIManager.Instance.ShowScreen(casinoScreen);
         playerDocked?.Invoke();
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.CompareTag("Player"))
-        {
-            SetRendererColor(Color.green);
-            inputSource = other.GetComponentInParent<IInputSource>();
-            playerCollided = true;
-            interactWasHeld = true; // ignores an Interact that was already held when entering
-        }
+        if (!other.gameObject.CompareTag("Player"))
+            return;
+
+        if (myRenderer != null)
+            myRenderer.material.color = Color.green;
+
+        inputSource = other.GetComponentInParent<IInputSource>();
+        playerCollided = true;
+        interactWasHeld = true; // ignores an Interact that was already held when entering
+
+        if (UIButton != null)
+            UIButton.SetActive(true);
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.gameObject.CompareTag("Player"))
-        {
-            SetRendererColor(Color.red);
-            inputSource = null;
-            playerCollided = false;
-        }
-    }
+        if (!other.gameObject.CompareTag("Player"))
+            return;
 
-    void SetRendererColor(Color color)
-    {
-        if (myRenderer != null) myRenderer.material.color = color;
+        if (myRenderer != null)
+            myRenderer.material.color = Color.red;
+
+        inputSource = null;
+        playerCollided = false;
+
+        if (UIButton != null)
+            UIButton.SetActive(false);
     }
 }
