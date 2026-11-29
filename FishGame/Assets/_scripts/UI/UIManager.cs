@@ -9,7 +9,7 @@ public class UIManager : MonoBehaviour
 
     [Header("Audio")]
     public BoatEngineAudio boatEngineAudio;
-
+    public bool HasOpenScreen => _activeScreen != null;
     Dictionary<ScreenID, IScreen> _screens;
 
     IScreen _activeScreen;
