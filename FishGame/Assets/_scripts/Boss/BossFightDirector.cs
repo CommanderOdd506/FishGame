@@ -17,7 +17,6 @@ public class BossFightDirector : MonoBehaviour
     public GameObject caveCamera;
     public Animator boatAnimator;
     public CanvasGroup fadeGroup;
-    public AudioSource normalMusic;
     public AudioSource bossIntroMusic;
     public AudioSource bossLoopMusic;
     public AudioClip bossIntroClip;
@@ -26,7 +25,6 @@ public class BossFightDirector : MonoBehaviour
     public GameObject[] togglingObjects;
     public Animator[] animators;
 
-    float startingMusicVolume;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -77,8 +75,7 @@ public class BossFightDirector : MonoBehaviour
 
     private IEnumerator BossStartCoroutine()
     {
-        startingMusicVolume = normalMusic.volume;
-        StartCoroutine(FadeAudioVolume(normalMusic, 0, fadeDuration));
+        AudioManager.instance.StopMusic(fadeDuration);
         yield return FadeToAlpha(1, fadeDuration);
         yield return new WaitForSeconds(1);
         StartCoroutine(FadeToAlpha(0, fadeDuration));
@@ -114,7 +111,7 @@ public class BossFightDirector : MonoBehaviour
         yield return new WaitForSeconds(1);
         StartCoroutine(FadeToAlpha(0, fadeDuration));
         StartCoroutine(FadeAudioOut(bossLoopMusic, fadeDuration));
-        StartCoroutine(FadeAudioVolume(normalMusic, 0.5f, fadeDuration));
+        AudioManager.instance.ReturnToDefaultMusic(fadeDuration);
         StopBossSequence();
     }
 
@@ -126,7 +123,7 @@ public class BossFightDirector : MonoBehaviour
         yield return new WaitForSeconds(1);
         StartCoroutine(FadeToAlpha(0, fadeDuration));
         StartCoroutine(FadeAudioOut(bossLoopMusic, fadeDuration));
-        StartCoroutine(FadeAudioVolume(normalMusic, 0.5f, fadeDuration));
+        AudioManager.instance.ReturnToDefaultMusic(fadeDuration);
         UIManager.Instance.ShowScreen(10);
         StopBossSequence();
     }

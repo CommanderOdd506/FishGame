@@ -55,6 +55,7 @@ public class PlayerWallet : MonoBehaviour, ISaveable
     public void ChangeCoins(int amount)
     {
         coinAmount += amount;
+        AudioManager.instance.PlayOneShot(8);
         SaveSystem.instance.SaveGame();
         CoinsChanged?.Invoke(coinAmount);
     }
@@ -91,6 +92,7 @@ public class PlayerWallet : MonoBehaviour, ISaveable
     public void ChangeReputation(int amount)
     {
         reputationAmount += amount;
+        //AudioManager.instance.PlayOneShot(9);
         SaveSystem.instance.SaveGame();
         ReputationChanged?.Invoke(reputationAmount);
     }

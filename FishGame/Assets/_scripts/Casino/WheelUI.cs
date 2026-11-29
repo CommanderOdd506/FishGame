@@ -10,7 +10,8 @@ public class WheelUI : CasinoGameUI
     [Header("Selected Fish Image (static)")]
     public Image fishImage;
     public Material starFoilMat;
-
+    [Header("Sound")]
+    public int spinSoundIndex = -1;
     public override void OnShow()
     {
         wheel.SpinFinished -= OnSpinFinished; // stops a double subscribe if OnShow runs twice
@@ -42,6 +43,9 @@ public class WheelUI : CasinoGameUI
     protected override void StartGame()
     {
         wheel.Spin();
+
+        if (spinSoundIndex >= 0 && AudioManager.instance != null)
+            AudioManager.instance.PlayOneShot(spinSoundIndex);
     }
 
     protected override void ClearGame()

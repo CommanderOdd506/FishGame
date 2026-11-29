@@ -13,7 +13,6 @@ public class DebugMenu : MonoBehaviour
     {
         UIManager.Instance.ShowScreen(ScreenID.Dock);
     }
-
     public void Save()
     {
         SaveSystem.instance.SaveGame();
@@ -26,7 +25,6 @@ public class DebugMenu : MonoBehaviour
     {
         SaveSystem.instance.ResetGame();
     }
-
     public void ChangeCoins(int amount)
     {
         playerWallet.ChangeCoins(amount);

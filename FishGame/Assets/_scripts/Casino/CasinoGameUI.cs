@@ -34,6 +34,14 @@ public abstract class CasinoGameUI : MonoBehaviour, IScreen
     public FishData[] casinoFishPool;
     public FishVariant casinoFishVariant = FishVariant.Normal;
 
+    [Header("Result Sounds")]
+    public int winSoundIndex = -1;   // AudioManager entry ID, -1 = no sound
+    public int loseSoundIndex = -1;
+
+    [Header("Music")]
+    public AudioClip casinoMusic;
+    public float musicFadeTime = 1f;
+
     [Header("Testing (turn off for real builds)")]
     public bool openOnStart = false;
 
@@ -62,6 +70,8 @@ public abstract class CasinoGameUI : MonoBehaviour, IScreen
     public virtual void OnShow()
     {
         casinoPanel.SetActive(true);
+        if (casinoMusic != null && AudioManager.instance != null)
+            AudioManager.instance.PlayMusic(casinoMusic, musicFadeTime);
         ResetRound();
     }
 
@@ -69,6 +79,8 @@ public abstract class CasinoGameUI : MonoBehaviour, IScreen
     {
         ResetRound();
         casinoPanel.SetActive(false);
+        if (casinoMusic != null && AudioManager.instance != null)
+            AudioManager.instance.ReturnToDefaultMusic(musicFadeTime);
     }
 
     // Right-click the component header in Play mode
@@ -143,11 +155,12 @@ public abstract class CasinoGameUI : MonoBehaviour, IScreen
     {
         if (state != CasinoState.Playing) return;
 
-        // Hide both extras first, GiveReward turns on the one that matches the reward
         HideResultExtras();
         resultText.text = GiveReward(rewardType, multiplier);
         resultPanel.SetActive(true);
         SetState(CasinoState.Result);
+
+        PlayResultSound(rewardType != CasinoRewardType.Nothing);
     }
 
     string GiveReward(CasinoRewardType rewardType, float multiplier)
@@ -162,7 +175,7 @@ public abstract class CasinoGameUI : MonoBehaviour, IScreen
 
             case CasinoRewardType.CasinoFish:
                 if (casinoFishPool == null || casinoFishPool.Length == 0)
-                    return "No casino fish.";
+                    return "No casino fish!";
 
                 FishData prizeFish = casinoFishPool[Random.Range(0, casinoFishPool.Length)];
                 bool wasAdded = FishingManager.instance.inventory.TryAddFish(prizeFish, casinoFishVariant);
@@ -170,7 +183,7 @@ public abstract class CasinoGameUI : MonoBehaviour, IScreen
 
                 return wasAdded
                     ? "You won a " + prizeFish.name + "!"
-                    : "Inventory full!";
+                    : "inventory is full!";
 
             case CasinoRewardType.Nothing:
             default:
@@ -206,6 +219,13 @@ public abstract class CasinoGameUI : MonoBehaviour, IScreen
     }
 
     // ---------- Helpers ----------
+
+    void PlayResultSound(bool won)
+    {
+        int soundIndex = won ? winSoundIndex : loseSoundIndex;
+        if (soundIndex >= 0 && AudioManager.instance != null)
+            AudioManager.instance.PlayOneShot(soundIndex);
+    }
 
     void ResetRound()
     {

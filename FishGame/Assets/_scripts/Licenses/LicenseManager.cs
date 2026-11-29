@@ -9,7 +9,7 @@ public class LicenseManager : MonoBehaviour, ISaveable
     public int basicAmount = 100;
     public int intermediateAmount = 500;
     public int expertAmount = 1000;
-
+    public int unlockSoundIndex = 10;
     public int basicRepAmount = 20;
     public int intermediateRepAmount = 200;
     public int expertRepAmount = 500;
@@ -97,6 +97,8 @@ public class LicenseManager : MonoBehaviour, ISaveable
         {
             UnlockLicense(1);
             PlayerWallet.instance.TrySpend(basicAmount);
+            PlayUnlockSound();
+            return true;
         }
 
         //intermediate
@@ -104,6 +106,8 @@ public class LicenseManager : MonoBehaviour, ISaveable
         {
             PlayerWallet.instance.TrySpend(intermediateAmount);
             UnlockLicense(2);
+            PlayUnlockSound();
+            return true;
         }
 
         //expert
@@ -111,11 +115,17 @@ public class LicenseManager : MonoBehaviour, ISaveable
         {
             PlayerWallet.instance.TrySpend(expertAmount);
             UnlockLicense(3);
+            PlayUnlockSound();
+            return true;
         }
 
         return false;
     }
-
+    private void PlayUnlockSound()
+    {
+        if (unlockSoundIndex >= 0 && AudioManager.instance != null)
+            AudioManager.instance.PlayOneShot(unlockSoundIndex);
+    }
     private void UnlockLicense(int licenseInt)
     {
         currentLicense = (LicenseType)licenseInt;

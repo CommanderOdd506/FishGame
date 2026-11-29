@@ -86,7 +86,7 @@ public class TutorialManager : MonoBehaviour, ISaveable
         TryBeginTutorial();
     }
 
-    private void TryBeginTutorial()
+    public void TryBeginTutorial()
     {
         if (!hasStarted || !hasLoaded || tutorialBegun) return;
         tutorialBegun = true;

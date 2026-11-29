@@ -27,7 +27,7 @@ public class SpinWheel : MonoBehaviour
     public float pointerAngleOffset = 0f;
     // Tick this if results come out in the opposite order around the wheel
     public bool reverseSegmentOrder = false;
-
+    public bool IsSpinning => isSpinning;
     public event Action<CasinoReward> SpinFinished;
 
     private Rigidbody body;

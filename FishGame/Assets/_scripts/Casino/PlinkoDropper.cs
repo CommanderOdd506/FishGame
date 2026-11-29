@@ -11,6 +11,10 @@ public class PlinkoDropper : MonoBehaviour
     public Image fishImage;
     public Material starFoilMat;
 
+    // Shows and hides together with fishImage. Make it a SIBLING placed ABOVE fishImage
+    // in the Hierarchy (not a child) so it draws behind the fish.
+    public GameObject fishBackgroundImage;
+
     [Header("Swing")]
     public float swingDistance = 2f;
     public float swingSpeed = 2f;
@@ -18,6 +22,13 @@ public class PlinkoDropper : MonoBehaviour
     [Header("Drop")]
     public float dropNudgeStrength = 0.3f;
     public float stuckNudgeStrength = 1.5f;
+
+    [Header("Peg Sound")]
+    public int pegHitSoundIndex = 11;        // AudioManager entry ID, -1 = no sound
+    public float minHitSpeed = 0.5f;         // ignores tiny touches and rolling contact
+    public float minTimeBetweenHits = 0.05f; // stops a burst of sounds from one bounce
+
+    private float lastHitSoundTime;
 
     public event Action<PlinkoSlot> LandedInSlot;
 
@@ -38,6 +49,15 @@ public class PlinkoDropper : MonoBehaviour
 
     // Safe to call more than once. Methods call this in case they run before Awake
     // (for example if the board starts inactive).
+    void OnCollisionEnter(Collision collision)
+    {
+        if (!isDropping || pegHitSoundIndex < 0 || AudioManager.instance == null) return;
+        if (collision.relativeVelocity.magnitude < minHitSpeed) return;
+        if (Time.time - lastHitSoundTime < minTimeBetweenHits) return;
+
+        lastHitSoundTime = Time.time;
+        AudioManager.instance.PlayOneShot(pegHitSoundIndex);
+    }
     void SetUp()
     {
         if (isSetUp) return;
@@ -135,6 +155,7 @@ public class PlinkoDropper : MonoBehaviour
     void SetVisible(bool visible)
     {
         if (fishImage != null) fishImage.gameObject.SetActive(visible);
+        if (fishBackgroundImage != null) fishBackgroundImage.SetActive(visible);
     }
 
     Vector3 SideDirection()
