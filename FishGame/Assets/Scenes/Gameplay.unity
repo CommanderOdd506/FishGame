@@ -739,7 +739,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StarFoilEffect
   randomPhase: 1
-  phase: 40.490692
+  phase: 21.974993
 --- !u!114 &48635801
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6799,7 +6799,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StarFoilEffect
   randomPhase: 1
-  phase: 66.48245
+  phase: 68.96229
 --- !u!114 &299196661
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10724,7 +10724,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StarFoilEffect
   randomPhase: 1
-  phase: 59.624226
+  phase: 13.889313
 --- !u!114 &458975579
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15859,7 +15859,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StarFoilEffect
   randomPhase: 1
-  phase: 91.86507
+  phase: 20.868301
 --- !u!114 &698396132
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20730,7 +20730,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &876663989
 RectTransform:
   m_ObjectHideFlags: 0
@@ -25532,7 +25532,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StarFoilEffect
   randomPhase: 1
-  phase: 70.367836
+  phase: 33.618683
 --- !u!1 &1081726571
 GameObject:
   m_ObjectHideFlags: 0
@@ -39218,7 +39218,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StarFoilEffect
   randomPhase: 1
-  phase: 31.784218
+  phase: 4.2340636
 --- !u!114 &1554173580
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40957,7 +40957,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StarFoilEffect
   randomPhase: 1
-  phase: 86.99349
+  phase: 82.17094
 --- !u!114 &1582928694
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -45645,7 +45645,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StarFoilEffect
   randomPhase: 1
-  phase: 90.3877
+  phase: 15.086126
 --- !u!114 &1757688040
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -51057,7 +51057,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StarFoilEffect
   randomPhase: 1
-  phase: 13.6804695
+  phase: 38.347214
 --- !u!1 &2009678543
 GameObject:
   m_ObjectHideFlags: 0
