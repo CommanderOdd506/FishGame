@@ -63,7 +63,7 @@ Material:
     - _RefractionGradientNoise: 1
     - _RefractionScale: 8.28
     - _RefractionSpeed: 0.1
-    - _RefractionStrength: 0.02
+    - _RefractionStrength: 0
     - _VisabilityDepth: 4.41
     - _WaterAlpha: 0.19
     - _WaveGradientNoise: 2
