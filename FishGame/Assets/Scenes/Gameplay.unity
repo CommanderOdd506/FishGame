@@ -3476,6 +3476,7 @@ RectTransform:
   - {fileID: 935878410}
   - {fileID: 1642463495}
   - {fileID: 1152035587}
+  - {fileID: 1185999851}
   - {fileID: 852335778}
   m_Father: {fileID: 911566260}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
@@ -6563,6 +6564,7 @@ RectTransform:
   - {fileID: 1758156326}
   - {fileID: 2002612717}
   - {fileID: 725480113}
+  - {fileID: 1064824981}
   - {fileID: 432411742}
   - {fileID: 1356349692}
   m_Father: {fileID: 0}
@@ -10817,9 +10819,8 @@ MonoBehaviour:
   resultCoinText: {fileID: 1272609162}
   playerWallet: {fileID: 2119669758}
   casinoFishPool:
-  - {fileID: 11400000, guid: a029ec5acb58a374b981362020a670e7, type: 2}
-  - {fileID: 11400000, guid: 5780d062b5e36934394f3c2364aa635f, type: 2}
-  - {fileID: 11400000, guid: 75f6b4a8d291b6a4db0516ac09439377, type: 2}
+  - {fileID: 11400000, guid: ae8f8355760b684488a56e45bd9b20c8, type: 2}
+  - {fileID: 11400000, guid: c3343e92e5fe9b249b86cdfc6269b53c, type: 2}
   casinoFishVariant: 0
   winSoundIndex: 12
   loseSoundIndex: -1
@@ -29305,9 +29306,8 @@ MonoBehaviour:
   resultCoinText: {fileID: 1738177916}
   playerWallet: {fileID: 2119669758}
   casinoFishPool:
-  - {fileID: 11400000, guid: 3014d3e644fa02a42a1e710e47ff6546, type: 2}
-  - {fileID: 11400000, guid: 0b085d0054ad43d4da848119fecbc892, type: 2}
-  - {fileID: 11400000, guid: a029ec5acb58a374b981362020a670e7, type: 2}
+  - {fileID: 11400000, guid: a9ffc798cd9828b488787a1b73e14fcb, type: 2}
+  - {fileID: 11400000, guid: 7379c0784c8269e46bc80822459c025a, type: 2}
   casinoFishVariant: 0
   winSoundIndex: 12
   loseSoundIndex: -1
@@ -29930,12 +29930,12 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1771791873}
+  m_Father: {fileID: 257393118}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -121.948685, y: 278.3746}
-  m_SizeDelta: {x: 915.6028, y: 330.4546}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 20, y: 20.000015}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1064824982
 MonoBehaviour:
@@ -32348,8 +32348,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 79.4
-  m_fontSizeBase: 79.4
+  m_fontSize: 64
+  m_fontSizeBase: 64
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -33107,7 +33107,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1179898363
 Transform:
   m_ObjectHideFlags: 0
@@ -33356,6 +33356,81 @@ RectTransform:
   m_AnchoredPosition: {x: 1060, y: 543.6019}
   m_SizeDelta: {x: 20, y: 183}
   m_Pivot: {x: 1, y: 1}
+--- !u!1 &1185999850
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1185999851}
+  - component: {fileID: 1185999853}
+  - component: {fileID: 1185999852}
+  m_Layer: 6
+  m_Name: Image
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1185999851
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1185999850}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -0.6495188}
+  m_LocalScale: {x: 0.16702165, y: 0.16702163, z: 0.16702165}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 135782027}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1185999852
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1185999850}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 11e25b7e039119748848941810ceadae, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1185999853
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1185999850}
+  m_CullTransparentMesh: 1
 --- !u!1001 &1188727090
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -36129,9 +36204,13 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0b085d0054ad43d4da848119fecbc892, type: 2}
   - {fileID: 11400000, guid: 75f6b4a8d291b6a4db0516ac09439377, type: 2}
   - {fileID: 11400000, guid: e5c22582077fdff4ba3141e89753ddf3, type: 2}
+  - {fileID: 11400000, guid: a9ffc798cd9828b488787a1b73e14fcb, type: 2}
+  - {fileID: 11400000, guid: 7379c0784c8269e46bc80822459c025a, type: 2}
   - {fileID: 11400000, guid: 5780d062b5e36934394f3c2364aa635f, type: 2}
   - {fileID: 11400000, guid: 3014d3e644fa02a42a1e710e47ff6546, type: 2}
   - {fileID: 11400000, guid: a029ec5acb58a374b981362020a670e7, type: 2}
+  - {fileID: 11400000, guid: c3343e92e5fe9b249b86cdfc6269b53c, type: 2}
+  - {fileID: 11400000, guid: ae8f8355760b684488a56e45bd9b20c8, type: 2}
   - {fileID: 11400000, guid: 7bb1e74ebf17ab848b4a535b792e7300, type: 2}
   tier1Fish:
   - {fileID: 11400000, guid: 480b2b66908fd6a40bc0066aac42eb3e, type: 2}
@@ -36141,10 +36220,14 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 75f6b4a8d291b6a4db0516ac09439377, type: 2}
   - {fileID: 11400000, guid: e5c22582077fdff4ba3141e89753ddf3, type: 2}
   - {fileID: 11400000, guid: 0b085d0054ad43d4da848119fecbc892, type: 2}
+  - {fileID: 11400000, guid: 7379c0784c8269e46bc80822459c025a, type: 2}
+  - {fileID: 11400000, guid: a9ffc798cd9828b488787a1b73e14fcb, type: 2}
   tier3Fish:
   - {fileID: 11400000, guid: a029ec5acb58a374b981362020a670e7, type: 2}
   - {fileID: 11400000, guid: 5780d062b5e36934394f3c2364aa635f, type: 2}
   - {fileID: 11400000, guid: 3014d3e644fa02a42a1e710e47ff6546, type: 2}
+  - {fileID: 11400000, guid: ae8f8355760b684488a56e45bd9b20c8, type: 2}
+  - {fileID: 11400000, guid: c3343e92e5fe9b249b86cdfc6269b53c, type: 2}
   starPriceMultiplier: 1.3
   starChance: 0.1
   mingameObject: {fileID: 1265005579}
@@ -37724,7 +37807,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1310725001
 RectTransform:
   m_ObjectHideFlags: 0
@@ -50420,7 +50503,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1663396396
 RectTransform:
   m_ObjectHideFlags: 0
@@ -50686,8 +50769,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 79.4
-  m_fontSizeBase: 79.4
+  m_fontSize: 64
+  m_fontSizeBase: 64
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -54704,7 +54787,6 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1064824981}
   - {fileID: 952838957}
   - {fileID: 2094861839}
   - {fileID: 1321944663}
@@ -60310,7 +60392,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StarFoilEffect
   randomPhase: 1
-  phase: 77.030205
+  phase: 48.583168
 --- !u!1 &2009678543
 GameObject:
   m_ObjectHideFlags: 0
@@ -61720,7 +61802,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StarFoilEffect
   randomPhase: 1
-  phase: 72.07743
+  phase: 32.383736
 --- !u!114 &2052653492
 MonoBehaviour:
   m_ObjectHideFlags: 0
