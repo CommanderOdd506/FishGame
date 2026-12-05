@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AugmentData
   id: inventory
   name: Inventory Uprade
-  description: 
+  description: Don't Use this one - See Boat Augment for Inventory
   cost: 100
   type: 1
   upgrades:
@@ -28,3 +28,4 @@ MonoBehaviour:
       cost: 280
     - statValue: 16
       cost: 500
+  rootNodeSprite: {fileID: 0}

@@ -123,6 +123,10 @@ public class BossFight : MonoBehaviour, IFishingMinigame
         {
             hitsToLose = 5;
         }
+        else if (currentBoat == 3)
+        {
+            hitsToLose = 8;
+        }
         reticle.localPosition = new Vector3(0, 0, 0);
         directionRight = true;
         targetBound = gameBounds;

@@ -16,14 +16,14 @@ MonoBehaviour:
   npcPortrait: {fileID: 21300000, guid: dec892eeb16a512418be7ee4837d1dfd, type: 3}
   nodes:
   - speaker: 0
-    text: Alright you've eaten enough of my time.
+    text: Alright, that's enough for now.
     isSkippable: 1
     useAutoSkip: 1
     autoSkipTime: 3
     completionKey: 
     requiredCount: 1
   - speaker: 0
-    text: Go catch some more fish, I'll be in touch.
+    text: Go catch more fish, I'll be in touch.
     isSkippable: 1
     useAutoSkip: 0
     autoSkipTime: 10

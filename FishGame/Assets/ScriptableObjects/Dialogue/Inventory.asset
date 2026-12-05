@@ -23,7 +23,7 @@ MonoBehaviour:
     completionKey: 
     requiredCount: 1
   - speaker: 0
-    text: Open up your invetory to inspect your catch.
+    text: Open up your inventory to inspect your catch.
     isSkippable: 0
     useAutoSkip: 0
     autoSkipTime: 5

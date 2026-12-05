@@ -22,28 +22,32 @@ MonoBehaviour:
     statName: Inv. Size
     description: Increases Player Inventory.
     levelEntries:
-    - statValue: 8
+    - statValue: 7
       cost: 100
-    - statValue: 12
-      cost: 312
+    - statValue: 10
+      cost: 180
+    - statValue: 13
+      cost: 380
     - statValue: 15
-      cost: 424
+      cost: 400
   - key: 6
     statName: Hull
-    description: Visual Upgrades.
+    description: 'Stronger, new boat. '
     levelEntries:
+    - statValue: 0
+      cost: 160
     - statValue: 0
       cost: 200
     - statValue: 0
-      cost: 300
+      cost: 400
   - key: 5
     statName: Engine
     description: Increases base speed.
     levelEntries:
     - statValue: 5
-      cost: 100
+      cost: 80
     - statValue: 6.5
-      cost: 200
+      cost: 160
     - statValue: 8
-      cost: 300
+      cost: 240
   rootNodeSprite: {fileID: 21300000, guid: cf40942d51c4bf046a3a23d3699a4847, type: 3}

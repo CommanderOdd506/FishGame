@@ -13,7 +13,7 @@ public class InventoryAugment : AugmentBehaviour
         }
     }
 
-    public int startingUpgradeSize = 8;
+    public int startingUpgradeSize = 7;
 
     public override void Unlock()
     {

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AugmentData
   id: rod
   name: Fishing Rod
-  description: Unlock golden sweet-spot.
+  description: Unlock gold zone.
   cost: 80
   type: 0
   upgrades:
@@ -22,22 +22,24 @@ MonoBehaviour:
     statName: Cooldown
     description: Decrease fishing cooldown.
     levelEntries:
-    - statValue: 1.75
-      cost: 100
     - statValue: 1.5
-      cost: 200
-    - statValue: 1.25
-      cost: 300
+      cost: 20
+    - statValue: 1.2
+      cost: 40
     - statValue: 1
-      cost: 400
+      cost: 80
+    - statValue: 0.5
+      cost: 120
   - key: 10
     statName: Size
-    description: Increase golden size.
+    description: Increase gold zone.
     levelEntries:
     - statValue: 20
-      cost: 200
+      cost: 80
     - statValue: 25
-      cost: 400
+      cost: 120
     - statValue: 30
-      cost: 600
+      cost: 240
+    - statValue: 45
+      cost: 300
   rootNodeSprite: {fileID: 21300000, guid: bb030b1672fef8c44a96d4d369c1a4e5, type: 3}

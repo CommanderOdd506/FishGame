@@ -32,7 +32,7 @@ MonoBehaviour:
       cost: 100
   - key: 1
     statName: Duration
-    description: Icrease boost Duration.
+    description: Increase boost Duration.
     levelEntries:
     - statValue: 1.2
       cost: 20
