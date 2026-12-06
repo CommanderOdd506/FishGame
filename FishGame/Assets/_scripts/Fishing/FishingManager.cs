@@ -18,6 +18,8 @@ public class FishingManager : MonoBehaviour, ISaveable
     public FishData[] tier2Fish;
     public FishData[] tier3Fish;
 
+    public FishData[] casinoFish;
+
     [Header("Star Fish")]
     public float starPriceMultiplier = 1.3f;
     [Range(0f, 1f)] public float starChance = 0.1f;
