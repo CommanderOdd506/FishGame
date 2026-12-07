@@ -71,6 +71,7 @@ public class AugmentManager : MonoBehaviour, ISaveable
 
         if (playerWallet.TrySpend(augmentData.cost))
         {
+            AudioManager.instance.PlayOneShot(UnityEngine.Random.Range(18, 21));
             augmentBehavioursDict[augmentData].Unlock();
             unlockedAugments.Add(augmentData);
             OnAugmentUnlocked?.Invoke(augmentData);
@@ -90,6 +91,7 @@ public class AugmentManager : MonoBehaviour, ISaveable
             // Check if the upgrade key matches the provided statKey
             if (upgrade.key == statKey)
             {
+
                 // Get the current level for this augment and statKey
                 int currentLevel = unlockedLevels.TryGetValue((augmentData, statKey), out int level) ? level : 0;
                 if (levelIndex != currentLevel)
@@ -111,6 +113,7 @@ public class AugmentManager : MonoBehaviour, ISaveable
 
                     if (playerWallet.TrySpend(upgradeCost))
                     {
+                        AudioManager.instance.PlayOneShot(UnityEngine.Random.Range(18, 21));
                         augmentBehaviour.UnlockUpgrade(statKey, currentLevel + 1);
                         unlockedLevels[(augmentData, statKey)] = currentLevel + 1;
 

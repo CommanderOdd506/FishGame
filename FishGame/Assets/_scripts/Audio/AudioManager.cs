@@ -57,22 +57,21 @@ public class AudioManager : MonoBehaviour
 
     public void PlayOneShot(int audioID)
     {
-        AudioClip clip = GetClipByID(audioID);
+        AudioEntry entry = GetEntryByID(audioID);
 
-        if (clip != null)
+        if (entry != null && entry.clip != null)
         {
-            audioSource.PlayOneShot(clip);
+            audioSource.PlayOneShot(entry.clip, entry.volume);
         }
-
     }
 
-    private AudioClip GetClipByID(int clipID)
+    private AudioEntry GetEntryByID(int audioID)
     {
         foreach (AudioEntry entry in audioEntries)
         {
-            if (entry.audioID == clipID)
+            if (entry.audioID == audioID)
             {
-                return entry.clip;
+                return entry;
             }
         }
         return null;
@@ -178,9 +177,10 @@ public class AudioManager : MonoBehaviour
 }
 
 [Serializable]
-public struct AudioEntry
+public class AudioEntry
 {
     public int audioID;
     public string name;
     public AudioClip clip;
+    [Range(0f, 1f)] public float volume = 1f;
 }

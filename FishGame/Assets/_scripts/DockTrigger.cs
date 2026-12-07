@@ -33,6 +33,7 @@ public class DockTrigger : MonoBehaviour
     public void Dock()
     {
         Debug.Log("Docked");
+        AudioManager.instance.PlayOneShot(17);
         playerDocked?.Invoke();
     }
 

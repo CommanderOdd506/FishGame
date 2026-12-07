@@ -17016,94 +17016,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 601648801}
   m_CullTransparentMesh: 1
---- !u!1001 &602868551
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 3248286738373466040, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
-      propertyPath: phase
-      value: 21.741247
-      objectReference: {fileID: 0}
-    - target: {fileID: 8507007070130472972, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 654.4112
-      objectReference: {fileID: 0}
-    - target: {fileID: 8507007070130472972, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 2.86598
-      objectReference: {fileID: 0}
-    - target: {fileID: 8507007070130472972, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 5.69478
-      objectReference: {fileID: 0}
-    - target: {fileID: 8507007070130472972, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8507007070130472972, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8507007070130472972, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8507007070130472972, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8507007070130472972, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8507007070130472972, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8507007070130472972, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8891579405638160717, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
-      propertyPath: m_Name
-      value: Camera
-      objectReference: {fileID: 0}
-    - target: {fileID: 8891579405638160717, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 1152417919139820802, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
-    - {fileID: 1768137171322968385, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
-    - {fileID: 2314560952346238948, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
-    - {fileID: 7564147226469091387, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
-    - {fileID: 9141302908968549604, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
-    - {fileID: 6394946738540504803, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
-    - {fileID: 1797587942743934112, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
-    - {fileID: 6684737160730632743, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
-    - {fileID: 6186848480670147303, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
-    - {fileID: 8802988969718480360, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
-    - {fileID: 1603434889704696178, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
-    - {fileID: 7034283967128479575, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
-    - {fileID: 2672585299645404213, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
-    - {fileID: 8240073250400631537, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
-    - {fileID: 5679180238225500626, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
-    - {fileID: 769071080259704316, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
-    - {fileID: 6163784202625059387, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
-    - {fileID: 9005811576141894715, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
-    - {fileID: 1311174155112749896, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
-    - {fileID: 6116611141122686663, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
-    - {fileID: 8770025714451551132, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
-    - {fileID: 4248671241529808453, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
-    - {fileID: 7025151097434479127, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
 --- !u!1 &603599502
 GameObject:
   m_ObjectHideFlags: 0
@@ -20305,7 +20217,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &699526507
 RectTransform:
   m_ObjectHideFlags: 0
@@ -40080,7 +39992,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3248286738373466040, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
       propertyPath: phase
-      value: 9.545851
+      value: 73.95132
       objectReference: {fileID: 0}
     - target: {fileID: 4192415440369702052, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
       propertyPath: fishBackgroundImage
@@ -45256,69 +45168,91 @@ MonoBehaviour:
   - audioID: 0
     name: Cast
     clip: {fileID: 8300000, guid: 4c3bc58929ebef34980cf9156c29ff37, type: 3}
+    volume: 1
   - audioID: 1
     name: Back
     clip: {fileID: 8300000, guid: 13e1dd30be65d194d946fd7a6234d542, type: 3}
+    volume: 1
   - audioID: 2
     name: Back
     clip: {fileID: 8300000, guid: 7a6c5b6b2c0021e49b4180f7b4dbb68d, type: 3}
+    volume: 1
   - audioID: 3
     name: Open
     clip: {fileID: 8300000, guid: 417cd36eef279eb429fcb7b9cfd02a62, type: 3}
+    volume: 1
   - audioID: 4
     name: Pull
     clip: {fileID: 8300000, guid: a89ee1cf967e4f84987ab55b4504755d, type: 3}
+    volume: 1
   - audioID: 5
     name: Radar
     clip: {fileID: 8300000, guid: f113c1e4745d80a4db7169158d0135d9, type: 3}
+    volume: 1
   - audioID: 6
     name: Gun
     clip: {fileID: 8300000, guid: 44d8544250ed3ba418a15a9eeba385dc, type: 3}
+    volume: 1
   - audioID: 7
     name: Tick
     clip: {fileID: 8300000, guid: 175b8b0520e46374683d1be35a2c7450, type: 3}
+    volume: 1
   - audioID: 7
     name: Tick
     clip: {fileID: 8300000, guid: 175b8b0520e46374683d1be35a2c7450, type: 3}
+    volume: 1
   - audioID: 8
     name: Coins
     clip: {fileID: 8300000, guid: 9041c3293d6f908428db08c57e26db1f, type: 3}
+    volume: 1
   - audioID: 9
     name: Wheel Spin
     clip: {fileID: 8300000, guid: b0509e0b635fac44fb492112afb638a6, type: 3}
+    volume: 1
   - audioID: 10
     name: New License
     clip: {fileID: 8300000, guid: d12c4e04ed5b5494cb304f5c20f87daa, type: 3}
+    volume: 1
   - audioID: 11
     name: Plinko Hit
     clip: {fileID: 8300000, guid: e06592bdaf5bb5841a54e0215390e234, type: 3}
+    volume: 1
   - audioID: 12
     name: Casino Win
     clip: {fileID: 8300000, guid: 029e110832dc8594d822f59bac5ff31a, type: 3}
+    volume: 1
   - audioID: 13
     name: Casino Lose
     clip: {fileID: 8300000, guid: 0f813b1694648fe4bb805cc1b8c37318, type: 3}
+    volume: 1
   - audioID: 14
     name: Minigame Lose
     clip: {fileID: 8300000, guid: 0f813b1694648fe4bb805cc1b8c37318, type: 3}
+    volume: 1
   - audioID: 15
     name: 'Regular Fish '
     clip: {fileID: 8300000, guid: 6cafaef12214f454fa70766eb37a7337, type: 3}
+    volume: 1
   - audioID: 16
     name: 'Star Fish '
     clip: {fileID: 8300000, guid: 710f8e4c869346f4eac1de5255b645af, type: 3}
+    volume: 1
   - audioID: 17
     name: Dock
     clip: {fileID: 8300000, guid: c58d592cd4e327e4fb4485d7c021a880, type: 3}
+    volume: 0.579
   - audioID: 18
     name: Upgrade1
     clip: {fileID: 8300000, guid: 84b049bbee9aad247b642879c0d083c5, type: 3}
+    volume: 1
   - audioID: 19
     name: Upgrade2
     clip: {fileID: 8300000, guid: 62cf05c67a0d61644b74aca931a1bd6d, type: 3}
+    volume: 1
   - audioID: 20
     name: Upgrade3
     clip: {fileID: 8300000, guid: c5cf4210e4849fa4788aeb30c7da10c1, type: 3}
+    volume: 1
   defaultMusic: {fileID: 8300000, guid: 08d53be027441dd4089fed5f9d3e24b3, type: 3}
   musicMixerGroup: {fileID: -3905840213523376495, guid: d72812f0d5803f14d89982de391f0115, type: 2}
   musicVolume: 1
@@ -62893,7 +62827,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StarFoilEffect
   randomPhase: 1
-  phase: 82.001076
+  phase: 1.6259313
 --- !u!1 &2009678543
 GameObject:
   m_ObjectHideFlags: 0
@@ -64327,7 +64261,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StarFoilEffect
   randomPhase: 1
-  phase: 72.53963
+  phase: 82.78211
 --- !u!114 &2052653492
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -70151,6 +70085,5 @@ SceneRoots:
   - {fileID: 1181502799}
   - {fileID: 295304904}
   - {fileID: 1316533047}
-  - {fileID: 602868551}
   - {fileID: 263799561}
   - {fileID: 1316060068}
