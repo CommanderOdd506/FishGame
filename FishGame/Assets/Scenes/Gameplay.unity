@@ -7006,6 +7006,53 @@ MonoBehaviour:
   counterText:
   - {fileID: 610513231}
   - {fileID: 1384134166}
+--- !u!1 &263799560
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 263799561}
+  - component: {fileID: 263799562}
+  m_Layer: 0
+  m_Name: SceneLoader
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &263799561
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 263799560}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 337.4186, y: 0.72523, z: 79.33078}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &263799562
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 263799560}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c872bd1369ca6fd4baa9b1596e0c46ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneLoader
+  mainMenuSceneName: MainMenu
+  environmentSceneName: Environment
+  gameplaySceneName: Gameplay
 --- !u!1 &268414551
 GameObject:
   m_ObjectHideFlags: 0
@@ -20258,7 +20305,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &699526507
 RectTransform:
   m_ObjectHideFlags: 0
@@ -40033,7 +40080,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3248286738373466040, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
       propertyPath: phase
-      value: 1.6199827
+      value: 9.545851
       objectReference: {fileID: 0}
     - target: {fileID: 4192415440369702052, guid: bfc1052970ee0ac46b539ea55c19f19f, type: 3}
       propertyPath: fishBackgroundImage
@@ -45250,7 +45297,28 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 029e110832dc8594d822f59bac5ff31a, type: 3}
   - audioID: 13
     name: Casino Lose
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 0f813b1694648fe4bb805cc1b8c37318, type: 3}
+  - audioID: 14
+    name: Minigame Lose
+    clip: {fileID: 8300000, guid: 0f813b1694648fe4bb805cc1b8c37318, type: 3}
+  - audioID: 15
+    name: 'Regular Fish '
+    clip: {fileID: 8300000, guid: 6cafaef12214f454fa70766eb37a7337, type: 3}
+  - audioID: 16
+    name: 'Star Fish '
+    clip: {fileID: 8300000, guid: 710f8e4c869346f4eac1de5255b645af, type: 3}
+  - audioID: 17
+    name: Dock
+    clip: {fileID: 8300000, guid: c58d592cd4e327e4fb4485d7c021a880, type: 3}
+  - audioID: 18
+    name: Upgrade1
+    clip: {fileID: 8300000, guid: 84b049bbee9aad247b642879c0d083c5, type: 3}
+  - audioID: 19
+    name: Upgrade2
+    clip: {fileID: 8300000, guid: 62cf05c67a0d61644b74aca931a1bd6d, type: 3}
+  - audioID: 20
+    name: Upgrade3
+    clip: {fileID: 8300000, guid: c5cf4210e4849fa4788aeb30c7da10c1, type: 3}
   defaultMusic: {fileID: 8300000, guid: 08d53be027441dd4089fed5f9d3e24b3, type: 3}
   musicMixerGroup: {fileID: -3905840213523376495, guid: d72812f0d5803f14d89982de391f0115, type: 2}
   musicVolume: 1
@@ -52445,26 +52513,14 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1598916511}
-        m_TargetAssemblyTypeName: BossRewardPopup, Assembly-CSharp
-        m_MethodName: ButtonPressed
+      - m_Target: {fileID: 1706118973}
+        m_TargetAssemblyTypeName: CertificatePopupUI, Assembly-CSharp
+        m_MethodName: ResetGame
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 5000
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1734776090}
-        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
-        m_MethodName: CloseAllScreens
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -53686,6 +53742,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1703654363}
   m_CullTransparentMesh: 1
+--- !u!1 &1706118971
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1706118972}
+  - component: {fileID: 1706118973}
+  m_Layer: 0
+  m_Name: Certificate Popup
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1706118972
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1706118971}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2069993923}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1706118973
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1706118971}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a4990568c379de4789641f3ce77f58a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CertificatePopupUI
+  screenID: 13
+  certificatePopupPanel: {fileID: 2130150028}
 --- !u!1 &1706629852
 GameObject:
   m_ObjectHideFlags: 0
@@ -54899,6 +55001,7 @@ MonoBehaviour:
   - {fileID: 1598916511}
   - {fileID: 416488995}
   - {fileID: 1029196552}
+  - {fileID: 1706118973}
   boatEngineAudio: {fileID: 2119669775}
 --- !u!1 &1735288005
 GameObject:
@@ -62790,7 +62893,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StarFoilEffect
   randomPhase: 1
-  phase: 47.251312
+  phase: 82.001076
 --- !u!1 &2009678543
 GameObject:
   m_ObjectHideFlags: 0
@@ -64224,7 +64327,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StarFoilEffect
   randomPhase: 1
-  phase: 64.68729
+  phase: 72.53963
 --- !u!114 &2052653492
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -65011,6 +65114,7 @@ Transform:
   - {fileID: 1098621777}
   - {fileID: 451405695}
   - {fileID: 1598916510}
+  - {fileID: 1706118972}
   - {fileID: 416488990}
   - {fileID: 1029196548}
   m_Father: {fileID: 1734776089}
@@ -67826,7 +67930,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2130150029
 RectTransform:
   m_ObjectHideFlags: 0
@@ -70048,4 +70152,5 @@ SceneRoots:
   - {fileID: 295304904}
   - {fileID: 1316533047}
   - {fileID: 602868551}
+  - {fileID: 263799561}
   - {fileID: 1316060068}

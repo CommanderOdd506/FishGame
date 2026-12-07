@@ -2510,6 +2510,10 @@ MonoBehaviour:
   - audioID: 6
     name: Gun
     clip: {fileID: 8300000, guid: 44d8544250ed3ba418a15a9eeba385dc, type: 3}
+  defaultMusic: {fileID: 0}
+  musicMixerGroup: {fileID: 0}
+  musicVolume: 1
+  playDefaultMusicOnStart: 1
 --- !u!4 &55136153
 Transform:
   m_ObjectHideFlags: 0
@@ -45415,6 +45419,53 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 940eeaf1251373747aacf969f1a771f7, type: 3}
+--- !u!1 &1509593490
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1509593492}
+  - component: {fileID: 1509593491}
+  m_Layer: 0
+  m_Name: Scene Loader
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1509593491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1509593490}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c872bd1369ca6fd4baa9b1596e0c46ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneLoader
+  mainMenuSceneName: MainMenu
+  environmentSceneName: Environment
+  gameplaySceneName: Gameplay
+--- !u!4 &1509593492
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1509593490}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -8.07727, y: -2.4603, z: 6.37972}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1511428021
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -68819,3 +68870,4 @@ SceneRoots:
   - {fileID: 1409906881}
   - {fileID: 1214108407}
   - {fileID: 1345398746}
+  - {fileID: 1509593492}

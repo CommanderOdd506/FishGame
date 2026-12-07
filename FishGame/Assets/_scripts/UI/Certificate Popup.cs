@@ -1,21 +1,27 @@
 using UnityEngine;
-using UnityEngine.UI;
 public class CertificatePopupUI : MonoBehaviour, IScreen
 {
     [SerializeField] private ScreenID screenID;
     public ScreenID ScreenID => screenID;
 
     [SerializeField] private GameObject certificatePopupPanel;
-    [SerializeField] private Button enterButton;
-    [SerializeField] private int enterCost;
     bool panelActive;
 
-    public void ToggleBossPopupPanel()
+    public void ToggleCertificatePopupPanel()
     {
         panelActive = !panelActive;
         certificatePopupPanel.SetActive(panelActive);
     }
 
+    void Start()
+    {
+        BeastiaryManager.instance.BeastiaryComplete += Instance_BeastiaryComplete; ;
+    }
+
+    private void Instance_BeastiaryComplete()
+    {
+        UIManager.Instance.ShowScreen(ScreenID);
+    }
 
     void Update()
     {
@@ -25,13 +31,11 @@ public class CertificatePopupUI : MonoBehaviour, IScreen
     public void ResetGame()
     {
         SaveSystem.instance.ResetGame();
+        SceneLoader.Instance.ReturnToMainMenu();
     }
     public void ButtonPressed()
     {
-        if (PlayerWallet.instance.TrySpend(enterCost))
-        {
-            UIManager.Instance.CloseAllScreens();
-        }
+        UIManager.Instance.CloseAllScreens();
     }
 
     //interface

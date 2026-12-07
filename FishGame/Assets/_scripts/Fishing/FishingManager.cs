@@ -114,11 +114,20 @@ public class FishingManager : MonoBehaviour, ISaveable
             Debug.Log("Success");
             FishData fishToAdd = currentHotspot.fish[UnityEngine.Random.Range(0, currentHotspot.fish.Length)];
             FishVariant caughtVariant = UnityEngine.Random.value < starChance ? FishVariant.Star : FishVariant.Normal;
+            if (caughtVariant == FishVariant.Star)
+            {
+                AudioManager.instance.PlayOneShot(16);
+            }
+            else
+            {
+                AudioManager.instance.PlayOneShot(15);
+            }
             inventory.TryAddFish(fishToAdd, caughtVariant, 1);
             FishCaught?.Invoke(fishToAdd, caughtVariant);
         }
         else
         {
+            AudioManager.instance.PlayOneShot(14);
             Debug.Log("Fail");
         }
         StopFishing();

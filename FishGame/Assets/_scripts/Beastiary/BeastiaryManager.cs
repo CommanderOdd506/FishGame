@@ -9,6 +9,7 @@ public class BeastiaryManager : MonoBehaviour, ISaveable
 
     public event Action<FishData> NewFishCaught;
     public event Action BeastiaryLoaded;
+    public event Action BeastiaryComplete;
 
     private void Awake()
     {
@@ -44,6 +45,12 @@ public class BeastiaryManager : MonoBehaviour, ISaveable
         {
             return;
         }
+
+        if (caughtFish.Count + 1 == FishingManager.instance.allFishData.Length)
+        {
+            BeastiaryComplete?.Invoke();
+        }
+
         caughtFish.Add(fish);
         NewFishCaught?.Invoke(fish);
 
