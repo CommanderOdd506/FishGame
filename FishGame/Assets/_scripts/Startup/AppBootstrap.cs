@@ -11,7 +11,7 @@ public static class AppBootstrap
         QualitySettings.vSyncCount = 0;
 
         // Mobile defaults to 30 fps without this
-        Application.targetFrameRate = PlayerPrefs.GetInt(SettingsKeys.TargetFps, SettingsKeys.DefaultFps);
+        //Application.targetFrameRate = PlayerPrefs.GetInt(SettingsKeys.TargetFps, SettingsKeys.DefaultFps);
 
         // Keep the screen awake, UIManager can change this for menus if wanted
         Screen.sleepTimeout = SleepTimeout.NeverSleep;
